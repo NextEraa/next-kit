@@ -217,7 +217,7 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
           sumSq += sample * sample;
           nextWave.push(Math.max(-1, Math.min(1, sample * sens)));
         }
-        const rms = Math.min(1, Math.sqrt(sumSq / 64) * 2.8 * sens);
+        const rms = Math.tanh(Math.sqrt(sumSq / 64) * 2.2 * sens);
 
         const nextBands: number[] = [];
         const usableBins = 64;
@@ -229,7 +229,7 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
           for (let k = start; k < end; k++) {
             avg += freqData[k] / 255;
           }
-          nextBands.push(Math.min(1, (avg / (end - start)) * sens));
+          nextBands.push(Math.tanh((avg / (end - start)) * 1.15 * sens));
         }
 
         setLevel(rms);

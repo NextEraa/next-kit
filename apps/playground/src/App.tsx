@@ -347,10 +347,10 @@ export function NextDivePanel() {
           </div>
           <div className="pg-swatch">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
-              <span className="pg-swatch-chip" style={{ background: "#22D3EE" }} />
-              Voice Wave
+              <span className="pg-swatch-chip" style={{ background: "#C4B5FD" }} />
+              Soft Lilac
             </span>
-            <code style={{ fontFamily: "var(--nk-font-mono)", color: "var(--nk-cyan-400)" }}>#22D3EE</code>
+            <code style={{ fontFamily: "var(--nk-font-mono)", color: "var(--nk-purple-300)" }}>#C4B5FD</code>
           </div>
         </div>
       </aside>

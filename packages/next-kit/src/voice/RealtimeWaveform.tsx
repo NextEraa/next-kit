@@ -16,10 +16,11 @@ export const RealtimeWaveform: React.FC<RealtimeWaveformProps> = ({
   waveform,
   state = "idle",
   variant = "bars",
-  height = 68,
+  height = 64,
   className,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const smoothedBarsRef = useRef<number[]>([]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,23 +37,25 @@ export const RealtimeWaveform: React.FC<RealtimeWaveformProps> = ({
     ctx.clearRect(0, 0, width, height);
     const midY = height / 2;
 
+    // Soft monochrome lavender-violet gradient (calm dark theme, no harsh neon cyan)
     const grad = ctx.createLinearGradient(0, 0, width, 0);
-    grad.addColorStop(0, "rgba(56, 189, 248, 0.25)");
-    grad.addColorStop(0.22, "#38BDF8");
-    grad.addColorStop(0.5, "#8B5CF6");
-    grad.addColorStop(0.78, "#C084FC");
-    grad.addColorStop(1, "rgba(56, 189, 248, 0.25)");
+    grad.addColorStop(0, "rgba(139, 92, 246, 0.18)");
+    grad.addColorStop(0.25, "rgba(139, 92, 246, 0.72)");
+    grad.addColorStop(0.5, "#C4B5FD");
+    grad.addColorStop(0.75, "rgba(139, 92, 246, 0.72)");
+    grad.addColorStop(1, "rgba(139, 92, 246, 0.18)");
 
     if (variant === "line" && waveform && waveform.length > 0) {
       ctx.beginPath();
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 2.4;
-      ctx.shadowColor = "rgba(139, 92, 246, 0.65)";
-      ctx.shadowBlur = 12;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
 
       waveform.forEach((sample, i) => {
         const x = (i / Math.max(1, waveform.length - 1)) * width;
-        const y = midY + sample * (height * 0.42);
+        const clamped = Math.max(-0.85, Math.min(0.85, sample));
+        const y = midY + clamped * (height * 0.4);
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
@@ -60,23 +63,30 @@ export const RealtimeWaveform: React.FC<RealtimeWaveformProps> = ({
       return;
     }
 
-    const barCount = Math.max(24, bands.length * 2);
-    const gap = 3;
-    const barW = Math.max(2, (width - gap * (barCount - 1)) / barCount);
+    const barCount = 36;
+    const gap = 4;
+    const barW = Math.max(2.5, (width - gap * (barCount - 1)) / barCount);
+
+    if (smoothedBarsRef.current.length !== barCount) {
+      smoothedBarsRef.current = Array.from({ length: barCount }, () => 0.08);
+    }
 
     ctx.fillStyle = grad;
-    ctx.shadowColor = state === "speaking" ? "rgba(34, 211, 238, 0.55)" : "rgba(139, 92, 246, 0.55)";
-    ctx.shadowBlur = 10;
 
     for (let i = 0; i < barCount; i++) {
       const distFromCenter = Math.abs((i - (barCount - 1) / 2) / (barCount / 2));
-      const envelope = Math.pow(Math.max(0.08, 1 - distFromCenter * 0.92), 1.35);
+      const envelope = Math.pow(Math.max(0.12, 1 - distFromCenter * 0.88), 1.4);
       const bandIdx = Math.min(
         bands.length - 1,
         Math.floor(Math.abs(i - barCount / 2) * (bands.length / (barCount / 2)))
       );
-      const raw = bands[bandIdx] ?? 0.08;
-      const barH = Math.max(4, raw * envelope * (height - 8));
+      const target = Math.min(1, Math.max(0.06, bands[bandIdx] ?? 0.08));
+      const prev = smoothedBarsRef.current[i];
+      const next = prev + (target - prev) * (target > prev ? 0.35 : 0.18);
+      smoothedBarsRef.current[i] = next;
+
+      const maxBarH = height - 10;
+      const barH = Math.max(4, Math.min(maxBarH, next * envelope * maxBarH));
       const x = i * (barW + gap);
       const y = midY - barH / 2;
 

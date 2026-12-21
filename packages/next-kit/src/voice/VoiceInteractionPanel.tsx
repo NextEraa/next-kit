@@ -23,7 +23,7 @@ export const VoiceInteractionPanel: React.FC<VoiceInteractionPanelProps> = ({
   avatarMode = "orb",
   showEqualizer = true,
   showControls = true,
-  demoReplyText = "NextDive ses motoru aktif. Mikrofon seviyesi ve dalga formu canlı olarak çalışıyor.",
+  demoReplyText = "NextDive ses motoru aktif. Mikrofon seviyesi ve dalga formu yumuşak modda çalışıyor.",
   className,
 }) => {
   const states: VoiceState[] = ["idle", "listening", "thinking", "speaking"];
@@ -40,7 +40,7 @@ export const VoiceInteractionPanel: React.FC<VoiceInteractionPanelProps> = ({
         <VoiceAvatar
           state={engine.state}
           level={engine.level}
-          size={168}
+          size={184}
           onClick={() => void engine.toggleMic()}
         />
       ) : (
@@ -53,7 +53,7 @@ export const VoiceInteractionPanel: React.FC<VoiceInteractionPanelProps> = ({
         </div>
       )}
 
-      <RealtimeWaveform bands={engine.bands} waveform={engine.waveform} state={engine.state} height={60} />
+      <RealtimeWaveform bands={engine.bands} waveform={engine.waveform} state={engine.state} height={56} />
 
       {showEqualizer && <AudioLevelBars bands={engine.bands} columns={14} rows={7} />}
 

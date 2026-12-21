@@ -97,36 +97,35 @@ export default function Home() {
         display: grid;
         place-items: center;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-        color: #f8f7ff;
+        color: #f3f1fb;
         background:
-          radial-gradient(circle at 50% 25%, rgba(139, 92, 246, 0.42), transparent 55%),
-          radial-gradient(circle at 80% 85%, rgba(34, 211, 238, 0.2), transparent 50%),
-          #1B182C;
+          radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.16), transparent 58%),
+          #161326;
       }
       .card {
         text-align: center;
-        padding: 36px 28px;
+        padding: 34px 28px;
         border-radius: 18px;
-        background: rgba(27, 24, 44, 0.72);
-        border: 1px solid rgba(139, 92, 246, 0.45);
-        box-shadow: 0 0 40px rgba(139, 92, 246, 0.25);
-        max-width: 380px;
+        background: #1B182C;
+        border: 1px solid rgba(214, 206, 255, 0.1);
+        box-shadow: 0 12px 32px rgba(10, 8, 20, 0.35);
+        max-width: 360px;
       }
       .logo {
-        width: 48px; height: 48px; margin: 0 auto 14px;
-        border-radius: 14px; display: grid; place-items: center;
-        font-weight: 800; font-size: 22px;
-        background: linear-gradient(135deg, #38bdf8, #8b5cf6);
-        box-shadow: 0 0 24px rgba(139, 92, 246, 0.6);
+        width: 44px; height: 44px; margin: 0 auto 14px;
+        border-radius: 12px; display: grid; place-items: center;
+        font-weight: 700; font-size: 20px;
+        background: linear-gradient(145deg, #9d74f8, #7c3aed);
+        box-shadow: 0 6px 18px rgba(139, 92, 246, 0.28);
       }
-      h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 8px; }
-      h1 span { color: #a78bfa; }
-      p { font-size: 13px; color: #b2accf; margin-bottom: 18px; line-height: 1.5; }
+      h1 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 8px; }
+      h1 span { color: #c4b5fd; }
+      p { font-size: 13px; color: #a8a2c4; margin-bottom: 18px; line-height: 1.55; }
       button {
-        padding: 10px 20px; border-radius: 999px; border: 0;
-        color: #fff; font-weight: 600; cursor: pointer;
-        background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
+        padding: 9px 20px; border-radius: 10px; border: 0;
+        color: #fff; font-weight: 500; cursor: pointer;
+        background: #8B5CF6;
+        box-shadow: 0 4px 14px rgba(139, 92, 246, 0.25);
       }
     </style>
   </head>
