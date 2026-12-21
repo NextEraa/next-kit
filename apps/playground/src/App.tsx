@@ -51,7 +51,11 @@ export const App: React.FC = () => {
       <div className="pg-shell nk-root">
         <aside className="pg-sidebar">
           <div className="pg-brand">
-            <div className="pg-brand-mark" aria-hidden="true">N</div>
+            <img
+              src="/images/logo.png"
+              alt="NextDive logo"
+              style={{ width: 36, height: 36, objectFit: "contain" }}
+            />
             <div>
               <div style={{ fontFamily: "var(--nk-font-display)", fontWeight: 700, fontSize: "1rem" }}>
                 NextDive <span style={{ color: "var(--nk-text-muted)", fontWeight: 500 }}>Kit</span>
@@ -152,6 +156,7 @@ export const App: React.FC = () => {
                 <div className="pg-desktop-stage" data-nk-theme="light">
                   <DesktopAssistantWidget
                     theme="light"
+                    logoSrc="/images/logo.png"
                     state={voice.state}
                     level={voice.level}
                     statusText={voice.state === "idle" ? "Connecting..." : undefined}
@@ -161,6 +166,7 @@ export const App: React.FC = () => {
                 <div className="pg-desktop-stage" data-nk-theme="dark">
                   <DesktopAssistantWidget
                     theme="dark"
+                    logoSrc="/images/logo.png"
                     state={voice.state}
                     level={voice.level}
                     statusText={voice.state === "idle" ? "Connecting..." : undefined}
@@ -229,14 +235,14 @@ export const App: React.FC = () => {
               </Panel>
 
               <div className="pg-grid-2">
-                <VoiceInteractionPanel engine={voice} avatarMode="orb" />
+                <VoiceInteractionPanel engine={voice} avatarMode="orb" logoSrc="/images/logo.png" />
                 <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
                   <Panel padding="md" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
                     <AudioLevelBars bands={voice.bands} columns={14} rows={8} />
                     <RealtimeWaveform bands={voice.bands} state={voice.state} variant="bars" height={60} />
                   </Panel>
                   <Panel padding="md" style={{ display: "flex", alignItems: "center", justifyContent: "space-around", flexWrap: "wrap", gap: "1.25rem" }}>
-                    <VoiceAvatar state={voice.state} level={voice.level} variant="cloud" size={140} onClick={() => void voice.toggleMic()} />
+                    <VoiceAvatar state={voice.state} level={voice.level} logoSrc="/images/logo.png" size={144} onClick={() => void voice.toggleMic()} />
                     <MicrophoneButton state={voice.state} level={voice.level} onClick={() => void voice.toggleMic()} />
                   </Panel>
                 </div>

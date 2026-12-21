@@ -12,6 +12,7 @@ import type { VoiceEngineResult, VoiceState } from "./useVoiceEngine";
 export interface VoiceInteractionPanelProps {
   engine: VoiceEngineResult;
   avatarMode?: "orb" | "mic";
+  logoSrc?: string;
   showEqualizer?: boolean;
   showControls?: boolean;
   demoReplyText?: string;
@@ -21,6 +22,7 @@ export interface VoiceInteractionPanelProps {
 export const VoiceInteractionPanel: React.FC<VoiceInteractionPanelProps> = ({
   engine,
   avatarMode = "orb",
+  logoSrc,
   showEqualizer = true,
   showControls = true,
   demoReplyText = "NextDive ses motoru aktif. Mikrofon seviyesi ve dalga formu yumuşak modda çalışıyor.",
@@ -40,7 +42,8 @@ export const VoiceInteractionPanel: React.FC<VoiceInteractionPanelProps> = ({
         <VoiceAvatar
           state={engine.state}
           level={engine.level}
-          size={184}
+          size={172}
+          logoSrc={logoSrc}
           onClick={() => void engine.toggleMic()}
         />
       ) : (

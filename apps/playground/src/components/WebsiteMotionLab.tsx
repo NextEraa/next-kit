@@ -38,9 +38,9 @@ interface WebsiteMotionLabProps {
   onSelectFont: (id: FontPresetId) => void;
 }
 
-const IMG_DARK = "/images/hero-desktop-dark.jpg";
-const IMG_LIGHT = "/images/hero-desktop-light.jpg";
-const IMG_ORB = "/images/frosted-orb-studio.svg";
+const IMG_DARK = "/images/hero-desktop-dark.png";
+const IMG_LIGHT = "/images/hero-desktop-light.png";
+const IMG_ORB = "/images/orb-studio.png";
 
 export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
   activeFont,
@@ -69,6 +69,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
       <div style={{ display: "flex", justifyContent: "center" }}>
         <FloatingNavbar
           brandName="NextDive"
+          logoSrc="/images/logo.png"
           activeId={navActive}
           onSelect={setNavActive}
           links={[

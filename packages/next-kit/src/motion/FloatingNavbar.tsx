@@ -9,6 +9,7 @@ export interface WebsiteNavLink {
 
 export interface FloatingNavbarProps {
   brandName?: string;
+  logoSrc?: string;
   links: WebsiteNavLink[];
   activeId: string;
   onSelect: (id: string) => void;
@@ -22,6 +23,7 @@ export interface FloatingNavbarProps {
  */
 export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
   brandName = "NextDive",
+  logoSrc,
   links,
   activeId,
   onSelect,
@@ -35,7 +37,16 @@ export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
     <LayoutGroup id={groupId}>
       <nav className={cn("nk-web-nav", className)} aria-label="Website navigation">
         <span className="nk-web-nav-brand">
-          <span className="nk-web-nav-mark" aria-hidden="true">N</span>
+          {logoSrc ? (
+            <img
+              src={logoSrc}
+              alt=""
+              aria-hidden="true"
+              style={{ width: 26, height: 26, objectFit: "contain" }}
+            />
+          ) : (
+            <span className="nk-web-nav-mark" aria-hidden="true">N</span>
+          )}
           <span>{brandName}</span>
         </span>
 

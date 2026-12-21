@@ -142,6 +142,7 @@ export function OverlayOrb() {
 }`,
         render: () => (
           <DesktopAssistantWidget
+            logoSrc="/images/logo.png"
             state={voice.state}
             level={voice.level}
             statusText={voice.state === "idle" ? "Connecting..." : undefined}
@@ -304,11 +305,11 @@ export function OverlayOrb() {
         description: "Damped, non-clipping audio-reactive orb supporting frosted cloud and minimal ring styles.",
         code: `import { VoiceAvatar } from "@vsforce/next-kit/voice";
 
-<VoiceAvatar state="listening" level={0.55} variant="cloud" size={140} />
+<VoiceAvatar logoSrc="/images/logo.png" state="listening" level={0.55} size={140} />
 <VoiceAvatar state="speaking" level={0.65} variant="rings" size={140} />`,
         render: () => (
           <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", flexWrap: "wrap", justifyContent: "center" }}>
-            <VoiceAvatar state={voice.state} level={voice.level} variant="cloud" size={136} onClick={() => void voice.toggleMic()} />
+            <VoiceAvatar logoSrc="/images/logo.png" state={voice.state} level={voice.level} size={140} onClick={() => void voice.toggleMic()} />
             <VoiceAvatar state={voice.state} level={voice.level} variant="rings" size={136} onClick={() => void voice.toggleMic()} />
           </div>
         ),
@@ -842,13 +843,13 @@ const voice = useVoiceEngine();
         code: `import { ScrollTiltShowcase } from "@vsforce/next-kit/motion";
 
 <ScrollTiltShowcase
-  src="/images/hero-desktop-dark.jpg"
+  src="/images/hero-desktop-dark.png"
   alt="NextDive Desktop"
   caption="Scroll to see 3D perspective settle"
 />`,
         render: () => (
           <ScrollTiltShowcase
-            src="/images/hero-desktop-dark.jpg"
+            src="/images/hero-desktop-dark.png"
             alt="NextDive desktop dark render"
             caption="Scroll past this card to feel the 3D perspective tilt flatten smoothly"
           />
@@ -864,15 +865,15 @@ const voice = useVoiceEngine();
         code: `import { BeforeAfterSlider } from "@vsforce/next-kit/motion";
 
 <BeforeAfterSlider
-  beforeSrc="/images/hero-desktop-light.jpg"
-  afterSrc="/images/hero-desktop-dark.jpg"
+  beforeSrc="/images/hero-desktop-light.png"
+  afterSrc="/images/hero-desktop-dark.png"
   beforeLabel="Soft White"
   afterLabel="Soft Black"
 />`,
         render: () => (
           <BeforeAfterSlider
-            beforeSrc="/images/hero-desktop-light.jpg"
-            afterSrc="/images/hero-desktop-dark.jpg"
+            beforeSrc="/images/hero-desktop-light.png"
+            afterSrc="/images/hero-desktop-dark.png"
             beforeLabel="Soft White (Light)"
             afterLabel="Soft Black (Dark)"
           />
@@ -887,7 +888,7 @@ const voice = useVoiceEngine();
         code: `import { ParallaxImageCard } from "@vsforce/next-kit/motion";
 
 <ParallaxImageCard
-  src="/images/frosted-orb-studio.svg"
+  src="/images/orb-studio.png"
   alt="Frosted Cloud Orb"
   eyebrow="VOICE ENGINE"
   title="Damped Frosted Cloud Orb"
@@ -895,7 +896,7 @@ const voice = useVoiceEngine();
 />`,
         render: () => (
           <ParallaxImageCard
-            src="/images/frosted-orb-studio.svg"
+            src="/images/orb-studio.png"
             alt="Frosted Cloud Orb"
             eyebrow="VOICE ENGINE"
             title="Damped Frosted Cloud Orb"
@@ -913,13 +914,13 @@ const voice = useVoiceEngine();
         code: `import { ImageRevealCurtain } from "@vsforce/next-kit/motion";
 
 <ImageRevealCurtain
-  src="/images/hero-desktop-light.jpg"
+  src="/images/hero-desktop-light.png"
   alt="NextDive light workspace"
   caption="GPU clip-path curtain reveal"
 />`,
         render: () => (
           <ImageRevealCurtain
-            src="/images/hero-desktop-light.jpg"
+            src="/images/hero-desktop-light.png"
             alt="NextDive light workspace"
             caption="GPU clip-path curtain reveal"
           />
@@ -943,7 +944,7 @@ const voice = useVoiceEngine();
                 eyebrow: "Overlay",
                 title: "Soft Black Desktop Workspace",
                 description: "Whisper-quiet floating bar over native applications.",
-                imageSrc: "/images/hero-desktop-dark.jpg",
+                imageSrc: "/images/hero-desktop-dark.png",
                 imageAlt: "Dark desktop",
               },
               {
@@ -951,7 +952,7 @@ const voice = useVoiceEngine();
                 eyebrow: "Adaptive",
                 title: "Soft White Light Mode",
                 description: "Matches macOS & Windows light appearance automatically.",
-                imageSrc: "/images/hero-desktop-light.jpg",
+                imageSrc: "/images/hero-desktop-light.png",
                 imageAlt: "Light desktop",
               },
               {
@@ -959,7 +960,7 @@ const voice = useVoiceEngine();
                 eyebrow: "Acoustics",
                 title: "Frosted Cloud Orb",
                 description: "Smoothly responds to real microphone audio without clipping.",
-                imageSrc: "/images/frosted-orb-studio.svg",
+                imageSrc: "/images/orb-studio.png",
                 imageAlt: "Frosted orb",
               },
             ]}
@@ -984,7 +985,7 @@ const voice = useVoiceEngine();
                 eyebrow: "01 · OVERLAY",
                 title: "Floating Desktop Control",
                 description: "Guide or act seamlessly across any open desktop window.",
-                imageSrc: "/images/hero-desktop-dark.jpg",
+                imageSrc: "/images/hero-desktop-dark.png",
                 span: 2,
               },
               {
@@ -992,7 +993,7 @@ const voice = useVoiceEngine();
                 eyebrow: "02 · VOICE",
                 title: "Damped Cloud Orb",
                 description: "Zero-clipping Web Audio FFT visualizer.",
-                imageSrc: "/images/frosted-orb-studio.svg",
+                imageSrc: "/images/orb-studio.png",
                 span: 1,
               },
             ]}
@@ -1018,6 +1019,7 @@ const voice = useVoiceEngine();
           <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
             <FloatingNavbar
               brandName="NextDive"
+              logoSrc="/images/logo.png"
               activeId={demoTab}
               onSelect={setDemoTab}
               links={[

@@ -14,6 +14,8 @@ export interface DesktopAssistantWidgetProps {
   metaLabel?: string;
   /** Optional theme override for standalone embedding ("light" | "dark") */
   theme?: "light" | "dark";
+  /** Brand orb logo image URL (uses real translucent orb artwork intact) */
+  logoSrc?: string;
   onToggle?: () => void;
   className?: string;
 }
@@ -35,6 +37,7 @@ export const DesktopAssistantWidget: React.FC<DesktopAssistantWidgetProps> = ({
   level = 0,
   metaLabel = "Weekly limit · 88% left",
   theme,
+  logoSrc,
   onToggle,
   className,
 }) => {
@@ -52,7 +55,8 @@ export const DesktopAssistantWidget: React.FC<DesktopAssistantWidgetProps> = ({
         <VoiceAvatar
           state={state}
           level={level}
-          size={112}
+          size={118}
+          logoSrc={logoSrc}
           variant="cloud"
           glyph="pointer"
           onClick={onToggle}
