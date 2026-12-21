@@ -18,7 +18,7 @@ export interface PromptComposerProps {
 }
 
 export const PromptComposer: React.FC<PromptComposerProps> = ({
-  placeholder = "Ask NextEraa anything...",
+  placeholder = "Ask NextEra anything...",
   chips,
   isGenerating = false,
   onSend,

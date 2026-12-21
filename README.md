@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="apps/playground/public/images/logo.png" width="112" height="112" alt="NextEraa logo" />
+  <img src="apps/playground/public/images/logo.png" width="112" height="112" alt="NextEra logo" />
 </p>
 
 <h1 align="center">next-kit</h1>
 
 <p align="center">
-  <strong>Modular React + TypeScript UI component library &amp; interactive showcase for NextEraa.</strong><br/>
+  <strong>Modular React + TypeScript UI component library &amp; interactive showcase for NextEra.</strong><br/>
   Skydive-class Desktop Overlay · Real Web Audio Voice UI · Framer Motion Website Primitives · Soft Light &amp; Dark Themes
 </p>
 
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="apps/playground/public/images/hero-desktop-dark.png" alt="NextEraa Dark Desktop Overlay Showcase" width="100%" />
+  <img src="apps/playground/public/images/hero-desktop-dark.png" alt="NextEra Dark Desktop Overlay Showcase" width="100%" />
 </p>
 
 ---
@@ -36,7 +36,7 @@
 | ![Dark desktop](apps/playground/public/images/hero-desktop-dark.png) | ![Light desktop](apps/playground/public/images/hero-desktop-light.png) |
 
 <p align="center">
-  <img src="apps/playground/public/images/orb-studio.png" alt="NextEraa Frosted Voice Orb" width="100%" />
+  <img src="apps/playground/public/images/orb-studio.png" alt="NextEra Frosted Voice Orb" width="100%" />
 </p>
 
 ---
@@ -47,13 +47,13 @@ Every module is tree-shakeable with dedicated ESM/CJS subpath exports and `.d.ts
 
 | Module | Subpath | Key Components |
 | --- | --- | --- |
-| **Skydive Desktop Overlay** | `@nexteraa/next-kit/overlay` | `FloatingControlBar`, `AICursorOverlay`, `ScreenAnnotationOverlay`, `ActionConfirmationPill`, `ScreenContextPill`, `LiveSteeringFeed` |
-| **Voice Interaction UI** | `@nexteraa/next-kit/voice` | `useVoiceEngine` (real Web Audio API mic + FFT), `DesktopAssistantWidget`, `VoiceAvatar` (live dual-layer 6-lobe morphing orb), `AudioLevelBars`, `MicrophoneButton`, `RealtimeWaveform`, `VoiceStateBadge`, `VoiceInteractionPanel` |
-| **Website Framer Motion** | `@nexteraa/next-kit/motion` | `MotionProvider` (`LazyMotion` + `domAnimation`), `ScrollTiltShowcase`, `BeforeAfterSlider`, `StickyScrollShowcase`, `ParallaxImageCard`, `ImageRevealCurtain`, `BentoFeatureGrid`, `FloatingNavbar`, `BlurTextReveal`, `WordRotate`, `MagneticButton`, `SpotlightCard`, `AnimatedTabs`, `StaggerGrid`, `AnimatedCounter`, `PricingCards`, `AccordionFAQ`, `TestimonialGrid`, `CTASection`, `ScrollProgressBar`, `InfiniteMarquee` |
-| **Typography & Fonts** | `@nexteraa/next-kit/typography` | `FONT_PRESETS` (5 curated pairings), `applyFontPreset`, `DisplayHeading`, `SectionHeading`, `LeadText`, `BodyText`, `MonoLabel`, `KbdShortcut` |
-| **AI Chat Interface** | `@nexteraa/next-kit/chat` | `AIChatInterface`, `ChatMessage`, `StreamingText`, `MarkdownRenderer`, `ToolCallCard`, `ThinkingIndicator`, `MessageActions`, `PromptComposer` |
-| **Developer IDE** | `@nexteraa/next-kit/dev` | `FileExplorer`, `CodeEditor`, `TerminalPanel`, `DiffViewer`, `CodeGenerationPanel`, `LivePreview` |
-| **AI Agents** | `@nexteraa/next-kit/agent` | `AgentCard`, `AgentStatusBadge`, `WorkflowCanvas`, `TaskProgress`, `ToolExecutionTimeline` |
+| **Skydive Desktop Overlay** | `@nextera/next-kit/overlay` | `FloatingControlBar`, `AICursorOverlay`, `ScreenAnnotationOverlay`, `ActionConfirmationPill`, `ScreenContextPill`, `LiveSteeringFeed` |
+| **Voice Interaction UI** | `@nextera/next-kit/voice` | `useVoiceEngine` (real Web Audio API mic + FFT), `DesktopAssistantWidget`, `VoiceAvatar` (live dual-layer 6-lobe morphing orb), `AudioLevelBars`, `MicrophoneButton`, `RealtimeWaveform`, `VoiceStateBadge`, `VoiceInteractionPanel` |
+| **Website Framer Motion** | `@nextera/next-kit/motion` | `MotionProvider` (`LazyMotion` + `domAnimation`), `ScrollTiltShowcase`, `BeforeAfterSlider`, `StickyScrollShowcase`, `ParallaxImageCard`, `ImageRevealCurtain`, `BentoFeatureGrid`, `FloatingNavbar`, `BlurTextReveal`, `WordRotate`, `MagneticButton`, `SpotlightCard`, `AnimatedTabs`, `StaggerGrid`, `AnimatedCounter`, `PricingCards`, `AccordionFAQ`, `TestimonialGrid`, `CTASection`, `ScrollProgressBar`, `InfiniteMarquee` |
+| **Typography & Fonts** | `@nextera/next-kit/typography` | `FONT_PRESETS` (5 curated pairings), `applyFontPreset`, `DisplayHeading`, `SectionHeading`, `LeadText`, `BodyText`, `MonoLabel`, `KbdShortcut` |
+| **AI Chat Interface** | `@nextera/next-kit/chat` | `AIChatInterface`, `ChatMessage`, `StreamingText`, `MarkdownRenderer`, `ToolCallCard`, `ThinkingIndicator`, `MessageActions`, `PromptComposer` |
+| **Developer IDE** | `@nextera/next-kit/dev` | `FileExplorer`, `CodeEditor`, `TerminalPanel`, `DiffViewer`, `CodeGenerationPanel`, `LivePreview` |
+| **AI Agents** | `@nextera/next-kit/agent` | `AgentCard`, `AgentStatusBadge`, `WorkflowCanvas`, `TaskProgress`, `ToolExecutionTimeline` |
 
 ---
 
@@ -73,4 +73,4 @@ pnpm build      # Build library (ESM/CJS/d.ts/CSS) + production playground
 
 > [!CAUTION]
 > **Proprietary — All Rights Reserved.**  
-> Copyright © 2026 **NextEraa**. This repository and its hosted preview are made visible strictly for preview purposes prior to official product launch. **No permission or license is granted** to copy, modify, redistribute, or use any code, component, logo, or visual asset in any personal or commercial project without prior written authorization. See [LICENSE](LICENSE) for full legal terms.
+> Copyright © 2026 **NextEra**. This repository and its hosted preview are made visible strictly for preview purposes prior to official product launch. **No permission or license is granted** to copy, modify, redistribute, or use any code, component, logo, or visual asset in any personal or commercial project without prior written authorization. See [LICENSE](LICENSE) for full legal terms.

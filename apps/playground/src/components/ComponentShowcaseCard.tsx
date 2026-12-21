@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Check, Code2, Copy, Eye } from "lucide-react";
-import { tokenizeLine } from "@nexteraa/next-kit";
+import { tokenizeLine } from "@nextera/next-kit";
 
 export interface ComponentShowcaseCardProps {
   name: string;

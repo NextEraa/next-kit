@@ -15,7 +15,7 @@ const KEYWORDS = new Set([
 const TYPES = new Set([
   "string", "number", "boolean", "Promise", "Record", "Array", "Partial",
   "React", "FC", "JSX", "HTMLElement", "AudioContext", "AnalyserNode",
-  "NextEraaEngine", "AIResponse", "ToolCall", "AgentState",
+  "NextEraEngine", "AIResponse", "ToolCall", "AgentState",
 ]);
 
 const TOKEN_REGEX =

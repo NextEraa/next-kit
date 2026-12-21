@@ -10,9 +10,9 @@ export interface VoiceAvatarProps {
   size?: number;
   /** Optional static brand image override (omit to use live animated morphing orb) */
   logoSrc?: string;
-  /** Visual style: live dual-layer glossy NextEraa orb ("cloud") or minimal rings ("rings") */
+  /** Visual style: live dual-layer glossy NextEra orb ("cloud") or minimal rings ("rings") */
   variant?: "cloud" | "rings";
-  /** Center icon glyph ("pointer" matches NextEraa logo arrow, or "mic") */
+  /** Center icon glyph ("pointer" matches NextEra logo arrow, or "mic") */
   glyph?: "mic" | "pointer";
   onClick?: () => void;
   className?: string;
@@ -21,7 +21,7 @@ export interface VoiceAvatarProps {
 /**
  * Live 60fps audio-reactive Voice AI Avatar.
  * In default `cloud` mode, renders a living, morphing dual-layer frosted ice-blue
- * 6-lobe glass orb faithful to the NextEraa logo — strictly bounded so it never clips.
+ * 6-lobe glass orb faithful to the NextEra logo — strictly bounded so it never clips.
  */
 export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
   state,
@@ -84,7 +84,7 @@ export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
       }
 
       if (variant === "cloud") {
-        // Living, morphing dual-layer 6-lobe frosted glass orb faithful to NextEraa logo.png
+        // Living, morphing dual-layer 6-lobe frosted glass orb faithful to NextEra logo.png
         const speed =
           st === "thinking" ? 1.7 : st === "speaking" ? 1.35 : st === "listening" ? 1.05 : 0.42;
 

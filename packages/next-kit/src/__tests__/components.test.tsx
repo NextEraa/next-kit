@@ -37,7 +37,7 @@ import {
   WorkflowCanvas,
 } from "../index";
 
-describe("@nexteraa/next-kit component library", () => {
+describe("@nextera/next-kit component library", () => {
   it("renders Chat MarkdownRenderer, ThinkingIndicator, and expandable ToolCallCard", () => {
     render(
       <div>
@@ -52,7 +52,7 @@ describe("@nexteraa/next-kit component library", () => {
             result: "OK",
           }}
         />
-        <MarkdownRenderer content={"### Heading\n\nHello **NextEraa**\n\n```ts\nconst x = 42;\n```"} />
+        <MarkdownRenderer content={"### Heading\n\nHello **NextEra**\n\n```ts\nconst x = 42;\n```"} />
       </div>
     );
 
@@ -122,7 +122,7 @@ describe("@nexteraa/next-kit component library", () => {
             id: "a1",
             name: "Builder",
             role: "Synthesizer",
-            model: "NextEraa Ultra",
+            model: "NextEra Ultra",
             status: "running",
             currentTask: "Building voice engine",
             progress: 70,
@@ -177,7 +177,7 @@ describe("@nexteraa/next-kit component library", () => {
     const onTab = vi.fn();
     render(
       <MotionProvider>
-        <DisplayHeading>NextEraa</DisplayHeading>
+        <DisplayHeading>NextEra</DisplayHeading>
         <BlurTextReveal text="Fast desktop AI" />
         <WordRotate words={["Guide", "Act"]} />
         <MagneticButton>Launch</MagneticButton>

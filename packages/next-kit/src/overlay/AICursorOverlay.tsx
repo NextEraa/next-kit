@@ -18,7 +18,7 @@ export interface AICursorOverlayProps {
 export const AICursorOverlay: React.FC<AICursorOverlayProps> = ({
   x,
   y,
-  label = "NextEraa",
+  label = "NextEra",
   clicking = false,
   visible = true,
   className,

@@ -7,13 +7,13 @@ import type {
   TimelineToolEvent,
   WorkflowEdgeData,
   WorkflowNodeData,
-} from "@nexteraa/next-kit";
+} from "@nextera/next-kit";
 
 export const MOCK_FILE_TREE: FileNode[] = [
   {
     id: "root",
-    name: "my-NextEraa-app",
-    path: "my-NextEraa-app",
+    name: "my-NextEra-app",
+    path: "my-NextEra-app",
     kind: "folder",
     children: [
       {
@@ -68,13 +68,13 @@ export const INITIAL_EDITOR_FILES: EditorFileTab[] = [
     path: "src/components/Home.tsx",
     name: "Home.tsx",
     language: "tsx",
-    content: `import { VoiceAvatar, AudioLevelBars, useVoiceEngine } from "@nexteraa/next-kit/voice";
+    content: `import { VoiceAvatar, AudioLevelBars, useVoiceEngine } from "@nextera/next-kit/voice";
 
 export default function Home() {
   const voice = useVoiceEngine({ sensitivity: 1.4 });
 
   return (
-    <main className="NextEraa-stage">
+    <main className="NextEra-stage">
       <h1>Turn your ideas into reality.</h1>
       <p>The next-generation AI IDE for builders, dreamers, and creators.</p>
       <VoiceAvatar state={voice.state} level={voice.level} onClick={voice.toggleMic} />
@@ -140,7 +140,7 @@ export default function Home() {
     path: "src/components/VoiceOrb.tsx",
     name: "VoiceOrb.tsx",
     language: "tsx",
-    content: `import { VoiceInteractionPanel, useVoiceEngine } from "@nexteraa/next-kit/voice";
+    content: `import { VoiceInteractionPanel, useVoiceEngine } from "@nextera/next-kit/voice";
 
 export function VoiceOrbDemo() {
   const engine = useVoiceEngine({ bandCount: 24, lang: "tr-TR" });
@@ -152,10 +152,10 @@ export function VoiceOrbDemo() {
     name: "package.json",
     language: "json",
     content: `{
-  "name": "my-NextEraa-app",
+  "name": "my-NextEra-app",
   "version": "1.0.0",
   "dependencies": {
-    "@nexteraa/next-kit": "^0.1.0",
+    "@nextera/next-kit": "^0.1.0",
     "react": "^19.0.0"
   }
 }`,
@@ -166,7 +166,7 @@ export const INITIAL_CHAT_MESSAGES: ChatMessageData[] = [
   {
     id: "m1",
     role: "user",
-    content: "NextEraa için gerçek zamanlı mikrofon seviyesine tepki veren Voice Mode bileşeni oluştur.",
+    content: "NextEra için gerçek zamanlı mikrofon seviyesine tepki veren Voice Mode bileşeni oluştur.",
     timestamp: "01:12",
   },
   {
@@ -177,7 +177,7 @@ export const INITIAL_CHAT_MESSAGES: ChatMessageData[] = [
       mode: "done",
       durationSec: 1.3,
       trace:
-        "1. Inspecting @nexteraa/next-kit token palette (#1B182C Deep Space, #8B5CF6 Neon Purple).\n2. Binding Web Audio AnalyserNode FFT bands to AudioLevelBars and VoiceAvatar.\n3. Adding SpeechSynthesis fallback so voice states work without mic permission.",
+        "1. Inspecting @nextera/next-kit token palette (#1B182C Deep Space, #8B5CF6 Neon Purple).\n2. Binding Web Audio AnalyserNode FFT bands to AudioLevelBars and VoiceAvatar.\n3. Adding SpeechSynthesis fallback so voice states work without mic permission.",
     },
     toolCalls: [
       {
@@ -197,14 +197,14 @@ export const INITIAL_CHAT_MESSAGES: ChatMessageData[] = [
         result: "Exported VoiceInteractionPanel, VoiceAvatar, AudioLevelBars, RealtimeWaveform",
       },
     ],
-    content: `Hazır! **@nexteraa/next-kit/voice** altına gerçek Web Audio API destekli ses bileşenlerini ekledim:
+    content: `Hazır! **@nextera/next-kit/voice** altına gerçek Web Audio API destekli ses bileşenlerini ekledim:
 
 - **AudioLevelBars**: Ses seviyesine göre canlanan LED kutucukları
 - **VoiceAvatar**: Canlı frekans şeritli orbital AI avatarı
 - **RealtimeWaveform**: 60fps canvas dalga formu
 
 \`\`\`tsx
-import { VoiceInteractionPanel, useVoiceEngine } from "@nexteraa/next-kit/voice";
+import { VoiceInteractionPanel, useVoiceEngine } from "@nextera/next-kit/voice";
 
 export function StudioVoice() {
   const voice = useVoiceEngine({ sensitivity: 1.5 });
@@ -228,12 +228,12 @@ export const MOCK_DIFF_AFTER = `export function VoiceMeter({ bands }: { bands: n
       bands={bands}
       columns={14}
       rows={8}
-      className="NextEraa-eq"
+      className="NextEra-eq"
     />
   );
 }`;
 
-export const MOCK_GENERATED_CODE = `import { useVoiceEngine, RealtimeWaveform, VoiceStateBadge } from "@nexteraa/next-kit/voice";
+export const MOCK_GENERATED_CODE = `import { useVoiceEngine, RealtimeWaveform, VoiceStateBadge } from "@nextera/next-kit/voice";
 
 export function LiveAudioHUD() {
   const voice = useVoiceEngine({ bandCount: 24, sensitivity: 1.6 });
@@ -251,7 +251,7 @@ export const INITIAL_AGENTS: AgentCardData[] = [
     id: "planner",
     name: "Architect Agent",
     role: "Spec & Token Planner",
-    model: "NextEraa Ultra",
+    model: "NextEra Ultra",
     status: "completed",
     currentTask: "Mapped Deep Space (#1B182C) & Neon Purple (#8B5CF6) tokens across 4 modules.",
     progress: 100,
@@ -262,7 +262,7 @@ export const INITIAL_AGENTS: AgentCardData[] = [
     id: "coder",
     name: "Builder Agent",
     role: "UI Component Synthesis",
-    model: "NextEraa Coder 2.5",
+    model: "NextEra Coder 2.5",
     status: "running",
     currentTask: "Streaming AudioLevelBars + Web Audio AnalyserNode bindings...",
     progress: 72,
@@ -273,7 +273,7 @@ export const INITIAL_AGENTS: AgentCardData[] = [
     id: "verifier",
     name: "QA Verifier",
     role: "Typecheck & A11y Audit",
-    model: "NextEraa Fast",
+    model: "NextEra Fast",
     status: "waiting",
     currentTask: "Queued to run Vitest component assertions and keyboard focus checks.",
     progress: 20,

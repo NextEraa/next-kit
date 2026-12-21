@@ -31,7 +31,7 @@ import {
   TestimonialGrid,
   WordRotate,
   type FontPresetId,
-} from "@nexteraa/next-kit";
+} from "@nextera/next-kit";
 
 interface WebsiteMotionLabProps {
   activeFont: FontPresetId;
@@ -70,7 +70,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
       {/* 1. Floating Website Navbar Preview */}
       <div style={{ display: "flex", justifyContent: "center" }}>
         <FloatingNavbar
-          brandName="NextEraa"
+          brandName="NextEra"
           logoSrc={IMG_LOGO}
           activeId={navActive}
           onSelect={setNavActive}
@@ -139,8 +139,8 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
         </div>
         <ScrollTiltShowcase
           src={IMG_DARK}
-          alt="NextEraa soft black desktop workspace with frosted cloud orb"
-          caption="NextEraa Desktop Overlay — Soft Black Matte Surface + Floating Cloud Orb"
+          alt="NextEra soft black desktop workspace with frosted cloud orb"
+          caption="NextEra Desktop Overlay — Soft Black Matte Surface + Floating Cloud Orb"
         />
       </section>
 
@@ -192,7 +192,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
               eyebrow: "Vision & Overlay",
               title: "Floats calmly over every native app",
               description:
-                "No bulky sidebars blocking your workspace. NextEraa stays tucked into a whisper-quiet frosted bar until you speak or press Ctrl + Space.",
+                "No bulky sidebars blocking your workspace. NextEra stays tucked into a whisper-quiet frosted bar until you speak or press Ctrl + Space.",
               imageSrc: IMG_DARK,
               imageAlt: "Dark desktop workspace overlay",
             },
@@ -239,7 +239,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
           </div>
           <ImageRevealCurtain
             src={IMG_LIGHT}
-            alt="NextEraa light workspace render"
+            alt="NextEra light workspace render"
             caption="Smooth GPU clip-path curtain reveal when scrolled into view."
           />
         </div>
@@ -385,7 +385,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
             },
             {
               id: "t2",
-              quote: "Every scroll animation uses MotionValues without jank — we dropped @nexteraa/next-kit/motion straight into our launch page.",
+              quote: "Every scroll animation uses MotionValues without jank — we dropped @nextera/next-kit/motion straight into our launch page.",
               author: "Mert Demir",
               role: "Frontend Lead",
               initials: "MD",
@@ -410,7 +410,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
             {
               id: "q1",
               question: "Can I import only the website Framer Motion components?",
-              answer: "Yes. Import directly from @nexteraa/next-kit/motion with tree-shaking and LazyMotion domAnimation included.",
+              answer: "Yes. Import directly from @nextera/next-kit/motion with tree-shaking and LazyMotion domAnimation included.",
             },
             {
               id: "q2",
@@ -428,7 +428,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
 
       {/* 13. Closing CTA Section */}
       <CTASection
-        headline="Ready to ship your NextEraa landing page?"
+        headline="Ready to ship your NextEra landing page?"
         subtitle="Drop in modular Framer Motion blocks, scroll showcases, and curated typography in minutes."
       />
 
@@ -472,7 +472,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
                 </div>
 
                 <div style={{ fontFamily: preset.displayStack, fontSize: "1.45rem", lineHeight: 1.15 }}>
-                  NextEraa Studio
+                  NextEra Studio
                 </div>
                 <div style={{ fontFamily: preset.bodyStack, fontSize: "0.78rem", color: "var(--nk-text-muted)" }}>
                   {preset.vibe}
@@ -512,7 +512,7 @@ export const WebsiteMotionLab: React.FC<WebsiteMotionLabProps> = ({
           <BodyText>
             Body copy stays crisp and readable in both Soft White and Soft Black themes without eye strain.
           </BodyText>
-          <MonoLabel>const kit = "@nexteraa/next-kit"; // 13px monospace telemetry &amp; code</MonoLabel>
+          <MonoLabel>const kit = "@nextera/next-kit"; // 13px monospace telemetry &amp; code</MonoLabel>
         </div>
       </Panel>
     </div>

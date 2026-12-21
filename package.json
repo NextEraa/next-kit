@@ -3,13 +3,13 @@
   "private": true,
   "license": "UNLICENSED",
   "version": "0.1.0",
-  "description": "NextEraa UI Kit — Modular AI Chat, Voice Interaction, Developer IDE, and AI Agent React component library + interactive showcase.",
+  "description": "NextEra UI Kit — Modular AI Chat, Voice Interaction, Developer IDE, and AI Agent React component library + interactive showcase.",
   "scripts": {
-    "dev": "pnpm --filter @nexteraa/next-kit-playground dev",
-    "build": "pnpm --filter @nexteraa/next-kit build && pnpm --filter @nexteraa/next-kit-playground build",
-    "build:lib": "pnpm --filter @nexteraa/next-kit build",
+    "dev": "pnpm --filter @nextera/next-kit-playground dev",
+    "build": "pnpm --filter @nextera/next-kit build && pnpm --filter @nextera/next-kit-playground build",
+    "build:lib": "pnpm --filter @nextera/next-kit build",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm --filter @nexteraa/next-kit test"
+    "test": "pnpm --filter @nextera/next-kit test"
   },
   "devDependencies": {
     "typescript": "^5.8.2"

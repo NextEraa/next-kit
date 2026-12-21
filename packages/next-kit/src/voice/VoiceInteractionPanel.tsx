@@ -25,7 +25,7 @@ export const VoiceInteractionPanel: React.FC<VoiceInteractionPanelProps> = ({
   logoSrc,
   showEqualizer = true,
   showControls = true,
-  demoReplyText = "NextEraa ses motoru aktif. Mikrofon seviyesi ve dalga formu yumuşak modda çalışıyor.",
+  demoReplyText = "NextEra ses motoru aktif. Mikrofon seviyesi ve dalga formu yumuşak modda çalışıyor.",
   className,
 }) => {
   const states: VoiceState[] = ["idle", "listening", "thinking", "speaking"];

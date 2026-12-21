@@ -13,8 +13,8 @@
     "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
-      "@nexteraa/next-kit": ["../../packages/next-kit/src/index.ts"],
-      "@nexteraa/next-kit/*": ["../../packages/next-kit/src/*"]
+      "@nextera/next-kit": ["../../packages/next-kit/src/index.ts"],
+      "@nextera/next-kit/*": ["../../packages/next-kit/src/*"]
     }
   },
   "include": ["src"]

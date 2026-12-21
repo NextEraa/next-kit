@@ -16,7 +16,7 @@ import {
   applyFontPreset,
   useVoiceEngine,
   type FontPresetId,
-} from "@nexteraa/next-kit";
+} from "@nextera/next-kit";
 import { AllComponentsCatalog } from "./components/AllComponentsCatalog";
 import { SkydiveDesktopDemo } from "./components/SkydiveDesktopDemo";
 import { WebsiteMotionLab } from "./components/WebsiteMotionLab";
@@ -53,14 +53,14 @@ export const App: React.FC = () => {
           <div className="pg-brand">
             <img
               src={`${import.meta.env.BASE_URL}images/logo.png`}
-              alt="NextEraa logo"
+              alt="NextEra logo"
               style={{ width: 36, height: 36, objectFit: "contain" }}
             />
             <div>
               <div style={{ fontFamily: "var(--nk-font-display)", fontWeight: 700, fontSize: "1rem" }}>
-                NextEraa <span style={{ color: "var(--nk-text-muted)", fontWeight: 500 }}>Kit</span>
+                NextEra <span style={{ color: "var(--nk-text-muted)", fontWeight: 500 }}>Kit</span>
               </div>
-              <div style={{ fontSize: "0.72rem", color: "var(--nk-text-muted)" }}>@nexteraa/next-kit</div>
+              <div style={{ fontSize: "0.72rem", color: "var(--nk-text-muted)" }}>@nextera/next-kit</div>
             </div>
           </div>
 
@@ -117,12 +117,12 @@ export const App: React.FC = () => {
             <div>
               <h1 className="pg-title">
                 {section === "all" && "All Components"}
-                {section === "skydive" && "NextEraa Desktop Demo"}
+                {section === "skydive" && "NextEra Desktop Demo"}
                 {section === "voice" && "Voice Interaction Lab"}
                 {section === "website" && "Website Motion & Fonts"}
               </h1>
               <p className="pg-subtitle">
-                {section === "all" && "Every component in @nexteraa/next-kit — live preview with copy-pasteable code."}
+                {section === "all" && "Every component in @nextera/next-kit — live preview with copy-pasteable code."}
                 {section === "skydive" && "Test the floating control bar, cloud orb, AI cursor, screen annotations, and safety checkpoints."}
                 {section === "voice" && "Test real Web Audio microphone input, damped waveforms, LED level boxes, and speech states."}
                 {section === "website" && "Framer Motion landing-page primitives and 5 curated font pairings."}
@@ -194,7 +194,7 @@ export const App: React.FC = () => {
                       onClick={() =>
                         voice.state === "speaking"
                           ? voice.stopSpeaking()
-                          : voice.speakText("Merhaba, NextEraa ses motoru aktif ve canlı çalışıyor.")
+                          : voice.speakText("Merhaba, NextEra ses motoru aktif ve canlı çalışıyor.")
                       }
                     >
                       <Volume2 size={14} />
