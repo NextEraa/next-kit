@@ -1,0 +1,915 @@
+import React, { useMemo, useState } from "react";
+import { ArrowUpRight, Search } from "lucide-react";
+import {
+  AICursorOverlay,
+  ActionConfirmationPill,
+  AgentCard,
+  AgentStatusBadge,
+  AnimatedTabs,
+  AudioLevelBars,
+  BlurTextReveal,
+  BodyText,
+  CodeEditor,
+  CodeGenerationPanel,
+  DesktopAssistantWidget,
+  DiffViewer,
+  DisplayHeading,
+  FileExplorer,
+  FloatingControlBar,
+  InfiniteMarquee,
+  KbdShortcut,
+  LeadText,
+  LivePreview,
+  LiveSteeringFeed,
+  MagneticButton,
+  MarkdownRenderer,
+  MessageActions,
+  MicrophoneButton,
+  PromptComposer,
+  RealtimeWaveform,
+  ScreenAnnotationOverlay,
+  ScreenContextPill,
+  SpotlightCard,
+  StaggerGrid,
+  StaggerItem,
+  StreamingText,
+  TaskProgress,
+  TerminalPanel,
+  ThinkingIndicator,
+  ToolCallCard,
+  ToolExecutionTimeline,
+  VoiceAvatar,
+  VoiceStateBadge,
+  WordRotate,
+  WorkflowCanvas,
+  type EditorFileTab,
+  type VoiceEngineResult,
+} from "@vsforce/next-kit";
+import {
+  INITIAL_AGENTS,
+  INITIAL_EDITOR_FILES,
+  INITIAL_TASK_STEPS,
+  INITIAL_TIMELINE_EVENTS,
+  INITIAL_WF_EDGES,
+  INITIAL_WF_NODES,
+  MOCK_DIFF_AFTER,
+  MOCK_DIFF_BEFORE,
+  MOCK_FILE_TREE,
+  MOCK_GENERATED_CODE,
+} from "../data/mockData";
+import { ComponentShowcaseCard } from "./ComponentShowcaseCard";
+
+type CategoryFilter =
+  | "All"
+  | "Overlay"
+  | "Voice"
+  | "Chat"
+  | "Developer"
+  | "Agents"
+  | "Motion"
+  | "Typography";
+
+const CATEGORIES: CategoryFilter[] = [
+  "All",
+  "Overlay",
+  "Voice",
+  "Chat",
+  "Developer",
+  "Agents",
+  "Motion",
+  "Typography",
+];
+
+interface CatalogItem {
+  id: string;
+  name: string;
+  category: Exclude<CategoryFilter, "All">;
+  importPath: string;
+  description: string;
+  code: string;
+  wide?: boolean;
+  render: () => React.ReactNode;
+}
+
+interface AllComponentsCatalogProps {
+  voice: VoiceEngineResult;
+}
+
+export const AllComponentsCatalog: React.FC<AllComponentsCatalogProps> = ({ voice }) => {
+  const [category, setCategory] = useState<CategoryFilter>("All");
+  const [query, setQuery] = useState("");
+  const [demoTab, setDemoTab] = useState("overlay");
+  const [demoMode, setDemoMode] = useState<"guide" | "act">("act");
+  const [sharing, setSharing] = useState(true);
+  const [confirmMsg, setConfirmMsg] = useState<string | null>(null);
+  const [editorFiles, setEditorFiles] = useState<EditorFileTab[]>(INITIAL_EDITOR_FILES);
+  const [activeFile, setActiveFile] = useState("src/components/Home.tsx");
+
+  const items = useMemo<CatalogItem[]>(
+    () => [
+      // ===================== OVERLAY =====================
+      {
+        id: "desktop-assistant-widget",
+        name: "DesktopAssistantWidget",
+        category: "Overlay",
+        importPath: "@vsforce/next-kit/voice",
+        description: "Floating frosted cloud orb with status pill, stop button, and usage quota pill.",
+        code: `import { DesktopAssistantWidget, useVoiceEngine } from "@vsforce/next-kit/voice";
+
+export function OverlayOrb() {
+  const voice = useVoiceEngine();
+  return (
+    <DesktopAssistantWidget
+      state={voice.state}
+      level={voice.level}
+      statusText="Connecting..."
+      metaLabel="Weekly limit · 88% left"
+      onToggle={() => void voice.toggleMic()}
+    />
+  );
+}`,
+        render: () => (
+          <DesktopAssistantWidget
+            state={voice.state}
+            level={voice.level}
+            statusText={voice.state === "idle" ? "Connecting..." : undefined}
+            onToggle={() => void voice.toggleMic()}
+          />
+        ),
+      },
+      {
+        id: "floating-control-bar",
+        name: "FloatingControlBar",
+        category: "Overlay",
+        importPath: "@vsforce/next-kit/overlay",
+        description: "Top-center floating Skydive session bar with Guide/Act switch, mini waveform, and text steering.",
+        wide: true,
+        code: `import { FloatingControlBar } from "@vsforce/next-kit/overlay";
+
+<FloatingControlBar
+  state="listening"
+  mode="act"
+  bands={voice.bands}
+  onModeChange={setMode}
+  onToggleMic={voice.toggleMic}
+  onSendText={(text) => console.log(text)}
+/>`,
+        render: () => (
+          <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
+            <FloatingControlBar
+              state={voice.state}
+              mode={demoMode}
+              onModeChange={setDemoMode}
+              bands={voice.bands}
+              onToggleMic={() => void voice.toggleMic()}
+              onStop={() => voice.stopMic()}
+              onSendText={(t) => voice.setTranscript(t)}
+            />
+          </div>
+        ),
+      },
+      {
+        id: "screen-context-pill",
+        name: "ScreenContextPill",
+        category: "Overlay",
+        importPath: "@vsforce/next-kit/overlay",
+        description: "Shows the active desktop window streamed to the assistant with a privacy pause toggle.",
+        code: `import { ScreenContextPill } from "@vsforce/next-kit/overlay";
+
+<ScreenContextPill
+  windowTitle="NextDive Desktop — Settings"
+  sharing={sharing}
+  fps={2}
+  onToggleSharing={() => setSharing((s) => !s)}
+/>`,
+        render: () => (
+          <ScreenContextPill
+            windowTitle="NextDive Desktop — Settings"
+            sharing={sharing}
+            onToggleSharing={() => setSharing((s) => !s)}
+          />
+        ),
+      },
+      {
+        id: "action-confirmation-pill",
+        name: "ActionConfirmationPill",
+        category: "Overlay",
+        importPath: "@vsforce/next-kit/overlay",
+        description: "Inline safety checkpoint that pauses sensitive desktop actions for human approval.",
+        code: `import { ActionConfirmationPill } from "@vsforce/next-kit/overlay";
+
+<ActionConfirmationPill
+  title="Deploy v0.2.0 to production?"
+  detail="Paused before clicking Export & Deploy"
+  riskLevel="high"
+  onApprove={() => approve()}
+  onDeny={() => deny()}
+/>`,
+        render: () => (
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.6rem" }}>
+            <ActionConfirmationPill
+              title="Deploy v0.2.0 to production?"
+              detail="Paused before clicking Export & Deploy"
+              riskLevel="high"
+              onApprove={() => setConfirmMsg("Approved")}
+              onDeny={() => setConfirmMsg("Denied")}
+            />
+            {confirmMsg && (
+              <span style={{ fontSize: "0.75rem", color: "var(--nk-text-muted)" }}>
+                Last action: {confirmMsg}
+              </span>
+            )}
+          </div>
+        ),
+      },
+      {
+        id: "ai-cursor-and-annotations",
+        name: "AICursorOverlay & ScreenAnnotationOverlay",
+        category: "Overlay",
+        importPath: "@vsforce/next-kit/overlay",
+        description: "Autonomous AI cursor with click ripples paired with dynamic on-screen highlight callouts.",
+        wide: true,
+        code: `import { AICursorOverlay, ScreenAnnotationOverlay } from "@vsforce/next-kit/overlay";
+
+<div style={{ position: "relative", height: 180 }}>
+  <ScreenAnnotationOverlay
+    annotations={[{ id: "1", x: 10, y: 36, width: 32, height: 34, step: 1, label: "Click Export" }]}
+  />
+  <AICursorOverlay x={62} y={48} label="NextDive · Clicking" clicking />
+</div>`,
+        render: () => (
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              height: 170,
+              borderRadius: "var(--nk-radius-md)",
+              border: "1px solid var(--nk-border-subtle)",
+              background: "var(--nk-bg-base)",
+            }}
+          >
+            <ScreenAnnotationOverlay
+              annotations={[
+                { id: "a1", x: 8, y: 38, width: 34, height: 34, step: 1, label: "Target UI button" },
+              ]}
+            />
+            <AICursorOverlay x={58} y={46} label="NextDive · Clicking" clicking />
+          </div>
+        ),
+      },
+      {
+        id: "live-steering-feed",
+        name: "LiveSteeringFeed",
+        category: "Overlay",
+        importPath: "@vsforce/next-kit/overlay",
+        description: "Compact live stream of voice commands and executed desktop actions.",
+        code: `import { LiveSteeringFeed } from "@vsforce/next-kit/overlay";
+
+<LiveSteeringFeed
+  steps={[
+    { id: "1", kind: "voice", text: "“Open workspace settings”", status: "done", time: "01:40" },
+    { id: "2", kind: "action", text: "Clicking Export & Deploy", status: "active", time: "01:40" },
+  ]}
+/>`,
+        render: () => (
+          <div style={{ width: "100%", maxWidth: 420 }}>
+            <LiveSteeringFeed
+              steps={[
+                { id: "1", kind: "voice", text: "“Open workspace settings”", status: "done", time: "01:40" },
+                { id: "2", kind: "action", text: "Clicking Export & Deploy", status: "active", time: "01:40" },
+              ]}
+            />
+          </div>
+        ),
+      },
+
+      // ===================== VOICE =====================
+      {
+        id: "voice-avatar",
+        name: "VoiceAvatar",
+        category: "Voice",
+        importPath: "@vsforce/next-kit/voice",
+        description: "Damped, non-clipping audio-reactive orb supporting frosted cloud and minimal ring styles.",
+        code: `import { VoiceAvatar } from "@vsforce/next-kit/voice";
+
+<VoiceAvatar state="listening" level={0.55} variant="cloud" size={140} />
+<VoiceAvatar state="speaking" level={0.65} variant="rings" size={140} />`,
+        render: () => (
+          <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", flexWrap: "wrap", justifyContent: "center" }}>
+            <VoiceAvatar state={voice.state} level={voice.level} variant="cloud" size={136} onClick={() => void voice.toggleMic()} />
+            <VoiceAvatar state={voice.state} level={voice.level} variant="rings" size={136} onClick={() => void voice.toggleMic()} />
+          </div>
+        ),
+      },
+      {
+        id: "audio-level-bars",
+        name: "AudioLevelBars",
+        category: "Voice",
+        importPath: "@vsforce/next-kit/voice",
+        description: "Segmented audio-reactive level boxes driven by real Web Audio FFT frequency bands.",
+        code: `import { AudioLevelBars, useVoiceEngine } from "@vsforce/next-kit/voice";
+
+const voice = useVoiceEngine();
+<AudioLevelBars bands={voice.bands} columns={14} rows={7} />`,
+        render: () => <AudioLevelBars bands={voice.bands} columns={14} rows={7} />,
+      },
+      {
+        id: "microphone-button",
+        name: "MicrophoneButton",
+        category: "Voice",
+        importPath: "@vsforce/next-kit/voice",
+        description: "Interactive microphone toggle with dual concentric audio-reactive rings.",
+        code: `import { MicrophoneButton } from "@vsforce/next-kit/voice";
+
+<MicrophoneButton
+  state={voice.state}
+  level={voice.level}
+  onClick={() => void voice.toggleMic()}
+/>`,
+        render: () => (
+          <div style={{ padding: "1rem 0" }}>
+            <MicrophoneButton state={voice.state} level={voice.level} onClick={() => void voice.toggleMic()} />
+          </div>
+        ),
+      },
+      {
+        id: "realtime-waveform",
+        name: "RealtimeWaveform",
+        category: "Voice",
+        importPath: "@vsforce/next-kit/voice",
+        description: "60fps Canvas spectrum bar and oscilloscope waveform synced to Light/Dark tokens.",
+        code: `import { RealtimeWaveform } from "@vsforce/next-kit/voice";
+
+<RealtimeWaveform bands={voice.bands} state={voice.state} variant="bars" height={56} />`,
+        render: () => (
+          <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+            <RealtimeWaveform bands={voice.bands} state={voice.state} variant="bars" height={54} />
+            <RealtimeWaveform bands={voice.bands} waveform={voice.waveform} state={voice.state} variant="line" height={48} />
+          </div>
+        ),
+      },
+      {
+        id: "voice-state-badge",
+        name: "VoiceStateBadge",
+        category: "Voice",
+        importPath: "@vsforce/next-kit/voice",
+        description: "Single-indicator voice status pills for Idle, Listening, Thinking, and Speaking.",
+        code: `import { VoiceStateBadge } from "@vsforce/next-kit/voice";
+
+<VoiceStateBadge state="idle" />
+<VoiceStateBadge state="listening" liveMic />
+<VoiceStateBadge state="thinking" />
+<VoiceStateBadge state="speaking" />`,
+        render: () => (
+          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", justifyContent: "center" }}>
+            <VoiceStateBadge state="idle" />
+            <VoiceStateBadge state="listening" liveMic />
+            <VoiceStateBadge state="thinking" />
+            <VoiceStateBadge state="speaking" />
+          </div>
+        ),
+      },
+
+      // ===================== CHAT =====================
+      {
+        id: "streaming-text",
+        name: "StreamingText",
+        category: "Chat",
+        importPath: "@vsforce/next-kit/chat",
+        description: "Token-by-token streaming text renderer with subtle blinking cursor.",
+        code: `import { StreamingText } from "@vsforce/next-kit/chat";
+
+<StreamingText text="Streaming response tokens cleanly..." streaming intervalMs={30} />`,
+        render: () => (
+          <div className="nk-msg-bubble" style={{ width: "100%" }}>
+            <StreamingText text="NextDive streams responses smoothly with zero layout shift." streaming intervalMs={32} />
+          </div>
+        ),
+      },
+      {
+        id: "markdown-renderer",
+        name: "MarkdownRenderer",
+        category: "Chat",
+        importPath: "@vsforce/next-kit/chat",
+        description: "Renders markdown headings, lists, inline code, and syntax-highlighted code blocks with copy.",
+        code: `import { MarkdownRenderer } from "@vsforce/next-kit/chat";
+
+<MarkdownRenderer content={"### Ready\\n\\n\`\`\`ts\\nconst mode = 'act';\\n\`\`\`"} />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <MarkdownRenderer content={"### Syntax Highlighted\n\nSupports **bold**, `inline code`, and fences:\n\n```ts\nexport const nextDive = { theme: \"dark\", mode: \"act\" };\n```"} />
+          </div>
+        ),
+      },
+      {
+        id: "tool-call-card",
+        name: "ToolCallCard",
+        category: "Chat",
+        importPath: "@vsforce/next-kit/chat",
+        description: "Collapsible tool invocation card with running spinner, arguments, output, and latency.",
+        code: `import { ToolCallCard } from "@vsforce/next-kit/chat";
+
+<ToolCallCard
+  defaultExpanded
+  tool={{
+    id: "t1",
+    name: "read_active_window",
+    status: "success",
+    durationMs: 48,
+    args: { app: "VS Code" },
+    result: "Focused App.tsx (line 42)",
+  }}
+/>`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <ToolCallCard
+              defaultExpanded
+              tool={{
+                id: "t1",
+                name: "read_active_window",
+                status: "success",
+                durationMs: 48,
+                args: { app: "VS Code" },
+                result: "Focused App.tsx (line 42)",
+              }}
+            />
+          </div>
+        ),
+      },
+      {
+        id: "thinking-indicator",
+        name: "ThinkingIndicator & MessageActions",
+        category: "Chat",
+        importPath: "@vsforce/next-kit/chat",
+        description: "Shimmering reasoning indicator with expandable trace and message action toolbar.",
+        code: `import { ThinkingIndicator, MessageActions } from "@vsforce/next-kit/chat";
+
+<ThinkingIndicator mode="thinking" trace="Checking active UI tree..." defaultOpen />
+<MessageActions textToCopy="Hello" onRegenerate={() => {}} />`,
+        render: () => (
+          <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+            <ThinkingIndicator mode="thinking" trace="Checking active desktop UI tree..." defaultOpen />
+            <MessageActions textToCopy="Copied message!" onRegenerate={() => {}} />
+          </div>
+        ),
+      },
+      {
+        id: "prompt-composer",
+        name: "PromptComposer",
+        category: "Chat",
+        importPath: "@vsforce/next-kit/chat",
+        description: "Minimal prompt input bar with quick suggestion chips, voice trigger, and send/stop.",
+        wide: true,
+        code: `import { PromptComposer } from "@vsforce/next-kit/chat";
+
+<PromptComposer
+  placeholder="Ask NextDive anything..."
+  chips={[{ label: "Guide me", prompt: "Show me where export settings are" }]}
+  onSend={(p) => console.log(p)}
+/>`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <PromptComposer
+              placeholder="Ask NextDive anything..."
+              chips={[
+                { label: "Guide me", prompt: "Show me export settings" },
+                { label: "Inspect code", prompt: "Check unused imports" },
+              ]}
+              onSend={(p) => voice.setTranscript(p)}
+              onVoiceClick={() => void voice.toggleMic()}
+            />
+          </div>
+        ),
+      },
+
+      // ===================== DEVELOPER =====================
+      {
+        id: "file-explorer",
+        name: "FileExplorer",
+        category: "Developer",
+        importPath: "@vsforce/next-kit/dev",
+        description: "Collapsible workspace tree with search filter and git status indicators.",
+        code: `import { FileExplorer } from "@vsforce/next-kit/dev";
+
+<FileExplorer nodes={files} activePath="src/components/Home.tsx" onSelectFile={setFile} />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <FileExplorer
+              nodes={MOCK_FILE_TREE}
+              activePath={activeFile}
+              onSelectFile={(n) => {
+                if (editorFiles.some((f) => f.path === n.path)) setActiveFile(n.path);
+              }}
+            />
+          </div>
+        ),
+      },
+      {
+        id: "terminal-panel",
+        name: "TerminalPanel",
+        category: "Developer",
+        importPath: "@vsforce/next-kit/dev",
+        description: "Interactive sandbox terminal supporting commands (help, ls, build, test, clear) and Up/Down history.",
+        code: `import { TerminalPanel } from "@vsforce/next-kit/dev";
+
+<TerminalPanel cwd="~/nextdive" />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <TerminalPanel />
+          </div>
+        ),
+      },
+      {
+        id: "code-editor",
+        name: "CodeEditor",
+        category: "Developer",
+        importPath: "@vsforce/next-kit/dev",
+        description: "Tabbed editable code editor with syntax highlighting, line gutter, and cursor telemetry.",
+        wide: true,
+        code: `import { CodeEditor } from "@vsforce/next-kit/dev";
+
+<CodeEditor
+  files={files}
+  activePath={activePath}
+  onSelectTab={setActivePath}
+  onChangeContent={updateFile}
+/>`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <CodeEditor
+              files={editorFiles}
+              activePath={activeFile}
+              onSelectTab={setActiveFile}
+              onChangeContent={(p, content) =>
+                setEditorFiles((prev) => prev.map((f) => (f.path === p ? { ...f, content } : f)))
+              }
+            />
+          </div>
+        ),
+      },
+      {
+        id: "diff-viewer",
+        name: "DiffViewer",
+        category: "Developer",
+        importPath: "@vsforce/next-kit/dev",
+        description: "Unified and Split diff viewer with line numbers and Accept / Reject actions.",
+        wide: true,
+        code: `import { DiffViewer } from "@vsforce/next-kit/dev";
+
+<DiffViewer
+  fileName="src/VoiceMeter.tsx"
+  before={oldCode}
+  after={newCode}
+  onAccept={apply}
+  onReject={discard}
+/>`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <DiffViewer
+              fileName="src/components/VoiceMeter.tsx"
+              before={MOCK_DIFF_BEFORE}
+              after={MOCK_DIFF_AFTER}
+              onAccept={() => {}}
+              onReject={() => {}}
+            />
+          </div>
+        ),
+      },
+      {
+        id: "code-generation-panel",
+        name: "CodeGenerationPanel",
+        category: "Developer",
+        importPath: "@vsforce/next-kit/dev",
+        description: "Live streaming code synthesis panel with progress bar and Apply / Discard controls.",
+        wide: true,
+        code: `import { CodeGenerationPanel } from "@vsforce/next-kit/dev";
+
+<CodeGenerationPanel
+  fileName="src/LiveAudioHUD.tsx"
+  promptSummary="Generate audio-reactive HUD"
+  generatedCode={code}
+  onApply={applyCode}
+/>`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <CodeGenerationPanel
+              fileName="src/components/LiveAudioHUD.tsx"
+              promptSummary="Streaming generated Voice HUD component"
+              generatedCode={MOCK_GENERATED_CODE}
+              onApply={() => {}}
+              onDiscard={() => {}}
+            />
+          </div>
+        ),
+      },
+      {
+        id: "live-preview",
+        name: "LivePreview",
+        category: "Developer",
+        importPath: "@vsforce/next-kit/dev",
+        description: "Sandboxed HTML preview frame with Desktop, Tablet, and Mobile viewport switching.",
+        wide: true,
+        code: `import { LivePreview } from "@vsforce/next-kit/dev";
+
+<LivePreview html={htmlString} height={260} />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <LivePreview
+              html={editorFiles.find((f) => f.path === "src/preview.html")?.content ?? ""}
+              height={260}
+            />
+          </div>
+        ),
+      },
+
+      // ===================== AGENTS =====================
+      {
+        id: "agent-status-badge",
+        name: "AgentStatusBadge",
+        category: "Agents",
+        importPath: "@vsforce/next-kit/agent",
+        description: "Minimal single-indicator status badges (no redundant dot+icon stacking).",
+        code: `import { AgentStatusBadge } from "@vsforce/next-kit/agent";
+
+<AgentStatusBadge status="completed" />
+<AgentStatusBadge status="running" />
+<AgentStatusBadge status="planning" />
+<AgentStatusBadge status="waiting" />
+<AgentStatusBadge status="failed" />
+<AgentStatusBadge status="idle" />`,
+        render: () => (
+          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", justifyContent: "center" }}>
+            <AgentStatusBadge status="completed" />
+            <AgentStatusBadge status="running" />
+            <AgentStatusBadge status="planning" />
+            <AgentStatusBadge status="waiting" />
+            <AgentStatusBadge status="failed" />
+            <AgentStatusBadge status="idle" />
+          </div>
+        ),
+      },
+      {
+        id: "agent-card",
+        name: "AgentCard",
+        category: "Agents",
+        importPath: "@vsforce/next-kit/agent",
+        description: "Agent status & telemetry card with progress bar, token counter, and Run/Pause controls.",
+        code: `import { AgentCard } from "@vsforce/next-kit/agent";
+
+<AgentCard agent={agentData} onToggleRun={toggleAgent} />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <AgentCard agent={INITIAL_AGENTS[1]} onToggleRun={() => {}} />
+          </div>
+        ),
+      },
+      {
+        id: "task-progress",
+        name: "TaskProgress",
+        category: "Agents",
+        importPath: "@vsforce/next-kit/agent",
+        description: "Multi-step execution checklist with live completion percentage and step durations.",
+        code: `import { TaskProgress } from "@vsforce/next-kit/agent";
+
+<TaskProgress steps={steps} />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <TaskProgress steps={INITIAL_TASK_STEPS} />
+          </div>
+        ),
+      },
+      {
+        id: "tool-execution-timeline",
+        name: "ToolExecutionTimeline",
+        category: "Agents",
+        importPath: "@vsforce/next-kit/agent",
+        description: "Chronological tool execution trace with latency bars and expandable JSON payloads.",
+        code: `import { ToolExecutionTimeline } from "@vsforce/next-kit/agent";
+
+<ToolExecutionTimeline events={events} />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <ToolExecutionTimeline events={INITIAL_TIMELINE_EVENTS} />
+          </div>
+        ),
+      },
+      {
+        id: "workflow-canvas",
+        name: "WorkflowCanvas",
+        category: "Agents",
+        importPath: "@vsforce/next-kit/agent",
+        description: "Interactive agent workflow graph with animated SVG bezier edges and clickable nodes.",
+        wide: true,
+        code: `import { WorkflowCanvas } from "@vsforce/next-kit/agent";
+
+<WorkflowCanvas nodes={nodes} edges={edges} onSelectNode={setSelected} />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <WorkflowCanvas nodes={INITIAL_WF_NODES} edges={INITIAL_WF_EDGES} height={260} />
+          </div>
+        ),
+      },
+
+      // ===================== MOTION =====================
+      {
+        id: "blur-text-and-rotate",
+        name: "BlurTextReveal & WordRotate",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "GPU-accelerated hero text reveal and smooth AnimatePresence rotating words.",
+        code: `import { BlurTextReveal, WordRotate } from "@vsforce/next-kit/motion";
+
+<BlurTextReveal text="A quiet companion that" as="h2" />
+<WordRotate words={["guides.", "acts.", "steers."]} />`,
+        render: () => (
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem", alignItems: "center", textAlign: "center" }}>
+            <BlurTextReveal text="A quiet companion that" as="h2" className="nk-type-h2" />
+            <div className="nk-type-h2" style={{ color: "var(--nk-text-muted)" }}>
+              <WordRotate words={["guides every click.", "acts with precision.", "steers by voice."]} />
+            </div>
+          </div>
+        ),
+      },
+      {
+        id: "magnetic-button",
+        name: "MagneticButton",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Spring-physics magnetic CTA button with zero React re-renders on pointer move.",
+        code: `import { MagneticButton } from "@vsforce/next-kit/motion";
+
+<MagneticButton variant="primary">Download Desktop</MagneticButton>`,
+        render: () => (
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+            <MagneticButton variant="primary">
+              Download Desktop <ArrowUpRight size={14} />
+            </MagneticButton>
+            <MagneticButton variant="secondary">Read Docs</MagneticButton>
+          </div>
+        ),
+      },
+      {
+        id: "animated-tabs",
+        name: "AnimatedTabs",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Shared-element spring pill tabs using Framer Motion layoutId.",
+        code: `import { AnimatedTabs } from "@vsforce/next-kit/motion";
+
+<AnimatedTabs
+  activeId={tab}
+  onChange={setTab}
+  tabs={[{ id: "overlay", label: "Overlay" }, { id: "voice", label: "Voice" }]}
+/>`,
+        render: () => (
+          <AnimatedTabs
+            activeId={demoTab}
+            onChange={setDemoTab}
+            tabs={[
+              { id: "overlay", label: "Overlay" },
+              { id: "voice", label: "Voice" },
+              { id: "motion", label: "Motion" },
+            ]}
+          />
+        ),
+      },
+      {
+        id: "spotlight-card",
+        name: "SpotlightCard & StaggerGrid",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Zero-rerender radial pointer spotlight card inside a viewport-triggered stagger grid.",
+        wide: true,
+        code: `import { SpotlightCard, StaggerGrid, StaggerItem } from "@vsforce/next-kit/motion";
+
+<StaggerGrid>
+  <StaggerItem><SpotlightCard>Hover for pointer spotlight</SpotlightCard></StaggerItem>
+</StaggerGrid>`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <StaggerGrid>
+              {["Zero re-renders", "Spring physics", "LazyMotion"].map((title) => (
+                <StaggerItem key={title}>
+                  <SpotlightCard>
+                    <strong style={{ fontSize: "0.9rem" }}>{title}</strong>
+                    <BodyText style={{ fontSize: "0.8rem", marginTop: "0.3rem" }}>
+                      Move your cursor across this card to feel the soft radial highlight.
+                    </BodyText>
+                  </SpotlightCard>
+                </StaggerItem>
+              ))}
+            </StaggerGrid>
+          </div>
+        ),
+      },
+      {
+        id: "infinite-marquee",
+        name: "InfiniteMarquee",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Seamless GPU-translated marquee ribbon that pauses cleanly on hover.",
+        wide: true,
+        code: `import { InfiniteMarquee } from "@vsforce/next-kit/motion";
+
+<InfiniteMarquee items={["Screen Vision", "Cloud Orb", "AI Cursor", "Safety Pills"]} />`,
+        render: () => (
+          <div style={{ width: "100%" }}>
+            <InfiniteMarquee
+              items={["Screen Vision", "Cloud Orb", "AI Cursor", "Safety Pills", "Light & Dark", "Web Audio FFT"]}
+            />
+          </div>
+        ),
+      },
+
+      // ===================== TYPOGRAPHY =====================
+      {
+        id: "typography-scale",
+        name: "Typography & KbdShortcut",
+        category: "Typography",
+        importPath: "@vsforce/next-kit/typography",
+        description: "DisplayHeading, LeadText, BodyText, and keyboard shortcut badges wired to FONT_PRESETS.",
+        wide: true,
+        code: `import { DisplayHeading, LeadText, KbdShortcut } from "@vsforce/next-kit/typography";
+
+<DisplayHeading>Control your desktop by voice.</DisplayHeading>
+<LeadText>Calm typography scaled for dark and light themes.</LeadText>
+<KbdShortcut keys={["Ctrl", "Space"]} />`,
+        render: () => (
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem", width: "100%" }}>
+            <DisplayHeading style={{ fontSize: "2rem" }}>Control your desktop by voice.</DisplayHeading>
+            <LeadText>Calm typographic rhythm calibrated for both Soft White and Soft Black themes.</LeadText>
+            <KbdShortcut keys={["Ctrl", "Space"]} />
+          </div>
+        ),
+      },
+    ],
+    [voice, demoTab, demoMode, sharing, confirmMsg, editorFiles, activeFile]
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter((item) => {
+      const catOk = category === "All" || item.category === category;
+      const qOk =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+  }, [items, category, query]);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+      {/* Clean Filter & Search Toolbar */}
+      <div className="pg-catalog-bar">
+        <div style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap" }}>
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`nk-btn nk-btn--sm ${category === cat ? "nk-btn--primary" : ""}`}
+              onClick={() => setCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <label className="pg-search-box">
+          <Search size={14} color="var(--nk-text-muted)" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Search ${items.length} components...`}
+            aria-label="Search components"
+          />
+        </label>
+      </div>
+
+      {/* Spacious 2-column (or full-width for wide components) Registry Grid */}
+      {filtered.length === 0 ? (
+        <div className="nk-panel nk-pad--lg" style={{ textAlign: "center", color: "var(--nk-text-muted)" }}>
+          No components matched “{query}”.
+        </div>
+      ) : (
+        <div className="pg-doc-grid">
+          {filtered.map((item) => (
+            <ComponentShowcaseCard
+              key={item.id}
+              name={item.name}
+              category={item.category}
+              importPath={item.importPath}
+              description={item.description}
+              code={item.code}
+              wide={item.wide}
+            >
+              {item.render()}
+            </ComponentShowcaseCard>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};

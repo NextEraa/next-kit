@@ -1334,3 +1334,36 @@
 @media (prefers-reduced-motion: reduce) {
   .nk-marquee-track { animation: none; }
 }
+
+
+/* Minimal Single-Indicator Status Pill (Linear / shadcn style) */
+.nk-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--nk-radius-full);
+  background: var(--nk-bg-surface);
+  border: 1px solid var(--nk-border-subtle);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--nk-text-secondary);
+  white-space: nowrap;
+}
+.nk-status-pill-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nk-text-muted);
+}
+.nk-status-pill--completed { color: var(--nk-text-primary); }
+.nk-status-pill--completed .nk-status-pill-indicator { color: var(--nk-status-success); }
+.nk-status-pill--running { border-color: var(--nk-border-default); color: var(--nk-text-primary); }
+.nk-status-pill--running .nk-status-pill-indicator { color: var(--nk-text-primary); }
+.nk-status-pill--failed .nk-status-pill-indicator { color: var(--nk-status-error); }
+.nk-status-pill--waiting .nk-status-pill-indicator { color: var(--nk-status-warning); }
+.nk-status-pill--voice-listening { border-color: var(--nk-border-default); color: var(--nk-text-primary); }
+.nk-status-pill--voice-listening .nk-status-pill-indicator { color: var(--nk-status-success); }
+.nk-status-pill--voice-speaking .nk-status-pill-indicator { color: var(--nk-status-info); }
+.nk-status-pill--voice-thinking .nk-status-pill-indicator { color: var(--nk-text-primary); }
