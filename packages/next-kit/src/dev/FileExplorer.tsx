@@ -53,7 +53,7 @@ export const FileExplorer: React.FC<FileExplorerProps> = ({
   className,
 }) => {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({
-    "my-nextdive-app": true,
+    "my-NextEraa-app": true,
     src: true,
     "src/components": true,
     app: true,

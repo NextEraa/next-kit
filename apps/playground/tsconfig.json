@@ -13,8 +13,8 @@
     "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
-      "@vsforce/next-kit": ["../../packages/next-kit/src/index.ts"],
-      "@vsforce/next-kit/*": ["../../packages/next-kit/src/*"]
+      "@nexteraa/next-kit": ["../../packages/next-kit/src/index.ts"],
+      "@nexteraa/next-kit/*": ["../../packages/next-kit/src/*"]
     }
   },
   "include": ["src"]

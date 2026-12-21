@@ -62,7 +62,7 @@ export interface CTASectionProps {
 export const CTASection: React.FC<CTASectionProps> = ({
   headline,
   subtitle,
-  primaryLabel = "Download NextDive",
+  primaryLabel = "Download NextEraa",
   secondaryLabel = "Browse Documentation",
   onPrimaryClick,
   onSecondaryClick,

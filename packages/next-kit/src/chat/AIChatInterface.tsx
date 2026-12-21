@@ -21,8 +21,8 @@ export interface AIChatInterfaceProps {
 }
 
 export const AIChatInterface: React.FC<AIChatInterfaceProps> = ({
-  title = "NextDive Assistant",
-  modelLabel = "NextDive Ultra",
+  title = "NextEraa Assistant",
+  modelLabel = "NextEraa Ultra",
   messages,
   chips,
   isGenerating = false,

@@ -14,7 +14,7 @@ importers:
 
   apps/playground:
     dependencies:
-      '@vsforce/next-kit':
+      '@nexteraa/next-kit':
         specifier: workspace:*
         version: link:../../packages/next-kit
       framer-motion:

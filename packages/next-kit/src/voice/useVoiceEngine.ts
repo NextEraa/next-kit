@@ -54,7 +54,7 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
   const [bands, setBands] = useState<number[]>(() => makeZeroArray(bandCount));
   const [waveform, setWaveform] = useState<number[]>(() => makeZeroArray(64));
   const [transcript, setTranscript] = useState(
-    "NextDive, bir AI IDE projesi için modern bir tasarım öner..."
+    "NextEraa, bir AI IDE projesi için modern bir tasarım öner..."
   );
   const [sensitivity, setSensitivity] = useState(options.sensitivity ?? 1.4);
 

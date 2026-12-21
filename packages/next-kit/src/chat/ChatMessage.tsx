@@ -68,7 +68,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
         )}
 
         <div className="nk-msg-meta">
-          <span>{isUser ? "You" : "NextDive AI"}</span>
+          <span>{isUser ? "You" : "NextEraa AI"}</span>
           {message.timestamp && <span>· {message.timestamp}</span>}
           {!isUser && !message.streaming && message.content.length > 0 && (
             <MessageActions

@@ -1,5 +1,5 @@
 {
-  "name": "@vsforce/next-kit-playground",
+  "name": "@nexteraa/next-kit-playground",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@vsforce/next-kit": "workspace:*",
+    "@nexteraa/next-kit": "workspace:*",
     "framer-motion": "^15.0.3",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",

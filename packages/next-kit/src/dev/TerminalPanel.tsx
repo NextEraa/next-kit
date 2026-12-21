@@ -19,15 +19,15 @@ export interface TerminalPanelProps {
 }
 
 const DEFAULT_LINES: TerminalLine[] = [
-  { id: "1", kind: "info", text: "NextDive Runtime v0.1.0 — local sandbox ready" },
-  { id: "2", kind: "cmd", text: "pnpm --filter @vsforce/next-kit build" },
+  { id: "1", kind: "info", text: "NextEraa Runtime v0.1.0 — local sandbox ready" },
+  { id: "2", kind: "cmd", text: "pnpm --filter @nexteraa/next-kit build" },
   { id: "3", kind: "success", text: "✓ Built ESM + CJS + d.ts in 420ms" },
   { id: "4", kind: "info", text: "Type 'help' to inspect interactive commands." },
 ];
 
 export const TerminalPanel: React.FC<TerminalPanelProps> = ({
   title = "Terminal",
-  cwd = "~/nextdive",
+  cwd = "~/NextEraa",
   initialLines = DEFAULT_LINES,
   onExecuteCommand,
   className,

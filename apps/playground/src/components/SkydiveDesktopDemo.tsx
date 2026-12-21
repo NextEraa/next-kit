@@ -12,7 +12,7 @@ import {
   type ScreenAnnotationItem,
   type SteeringStep,
   type VoiceEngineResult,
-} from "@vsforce/next-kit";
+} from "@nexteraa/next-kit";
 
 interface SkydiveDesktopDemoProps {
   voice: VoiceEngineResult;
@@ -46,13 +46,13 @@ export const SkydiveDesktopDemo: React.FC<SkydiveDesktopDemoProps> = ({ voice })
   const [paused, setPaused] = useState(false);
   const [sharing, setSharing] = useState(true);
   const [annotations, setAnnotations] = useState<ScreenAnnotationItem[]>([]);
-  const [cursor, setCursor] = useState({ x: 34, y: 46, label: "NextDive · Idle", clicking: false, visible: false });
+  const [cursor, setCursor] = useState({ x: 34, y: 46, label: "NextEraa · Idle", clicking: false, visible: false });
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [visionToggle, setVisionToggle] = useState(true);
   const [deployStatus, setDeployStatus] = useState("Ready to publish v0.2.0");
   const [steps, setSteps] = useState<SteeringStep[]>([
     { id: "1", kind: "voice", text: "“Open Settings and prepare the production release”", status: "done", time: "01:36" },
-    { id: "2", kind: "action", text: "Focused window: NextDive Desktop", status: "done", time: "01:36" },
+    { id: "2", kind: "action", text: "Focused window: NextEraa Desktop", status: "done", time: "01:36" },
   ]);
 
   const appendStep = (kind: SteeringStep["kind"], text: string, status: SteeringStep["status"] = "done") => {
@@ -76,21 +76,21 @@ export const SkydiveDesktopDemo: React.FC<SkydiveDesktopDemoProps> = ({ voice })
     setAnnotations([]);
     setConfirmOpen(false);
     setPaused(false);
-    setCursor({ x: 24, y: 44, label: "NextDive · Moving to toggle", clicking: false, visible: true });
+    setCursor({ x: 24, y: 44, label: "NextEraa · Moving to toggle", clicking: false, visible: true });
     appendStep("action", "Navigating AI cursor to Screen Vision toggle", "active");
 
     window.setTimeout(() => {
-      setCursor({ x: 26, y: 46, label: "NextDive · Clicking", clicking: true, visible: true });
+      setCursor({ x: 26, y: 46, label: "NextEraa · Clicking", clicking: true, visible: true });
       setVisionToggle((v) => !v);
     }, 750);
 
     window.setTimeout(() => {
-      setCursor({ x: 66, y: 72, label: "NextDive · Inspecting Deploy", clicking: false, visible: true });
+      setCursor({ x: 66, y: 72, label: "NextEraa · Inspecting Deploy", clicking: false, visible: true });
       appendStep("action", "Reached sensitive action: Deploy v0.2.0", "active");
     }, 1550);
 
     window.setTimeout(() => {
-      setCursor({ x: 66, y: 72, label: "NextDive · Waiting confirmation", clicking: false, visible: true });
+      setCursor({ x: 66, y: 72, label: "NextEraa · Waiting confirmation", clicking: false, visible: true });
       setConfirmOpen(true);
       appendStep("confirm", "Paused for user confirmation before deploy", "waiting");
     }, 2200);
@@ -153,7 +153,7 @@ export const SkydiveDesktopDemo: React.FC<SkydiveDesktopDemoProps> = ({ voice })
         {/* Top-Left Screen Context Vision Pill */}
         <div style={{ display: "flex", justifyContent: "flex-start", marginTop: "0.75rem", position: "relative", zIndex: 18 }}>
           <ScreenContextPill
-            windowTitle="NextDive Desktop — Settings"
+            windowTitle="NextEraa Desktop — Settings"
             sharing={sharing}
             onToggleSharing={() => setSharing((s) => !s)}
           />
@@ -168,7 +168,7 @@ export const SkydiveDesktopDemo: React.FC<SkydiveDesktopDemoProps> = ({ voice })
               <span className="pg-win-dot" />
             </span>
             <span style={{ fontSize: "0.74rem", color: "var(--nk-text-muted)", fontWeight: 500 }}>
-              Workspace Preferences — NextDive
+              Workspace Preferences — NextEraa
             </span>
             <span style={{ width: 32 }} />
           </div>
@@ -227,13 +227,13 @@ export const SkydiveDesktopDemo: React.FC<SkydiveDesktopDemoProps> = ({ voice })
         {confirmOpen && (
           <div style={{ display: "flex", justifyContent: "center", position: "relative", zIndex: 24, marginTop: "-14px" }}>
             <ActionConfirmationPill
-              title="Deploy NextDive v0.2.0 to production?"
+              title="Deploy NextEraa v0.2.0 to production?"
               detail="Skydive paused before clicking Export & Deploy"
               riskLevel="high"
               onApprove={() => {
                 setConfirmOpen(false);
                 setDeployStatus("Published v0.2.0 cleanly!");
-                setCursor((c) => ({ ...c, label: "NextDive · Done", clicking: true }));
+                setCursor((c) => ({ ...c, label: "NextEraa · Done", clicking: true }));
                 appendStep("action", "User approved — deployed v0.2.0", "done");
               }}
               onDeny={() => {

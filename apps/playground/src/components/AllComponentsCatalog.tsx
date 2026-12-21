@@ -56,7 +56,7 @@ import {
   WorkflowCanvas,
   type EditorFileTab,
   type VoiceEngineResult,
-} from "@vsforce/next-kit";
+} from "@nexteraa/next-kit";
 import {
   INITIAL_AGENTS,
   INITIAL_EDITOR_FILES,
@@ -126,9 +126,9 @@ export const AllComponentsCatalog: React.FC<AllComponentsCatalogProps> = ({ voic
         id: "desktop-assistant-widget",
         name: "DesktopAssistantWidget",
         category: "Overlay",
-        importPath: "@vsforce/next-kit/voice",
+        importPath: "@nexteraa/next-kit/voice",
         description: "Floating frosted cloud orb with status pill, stop button, and usage quota pill.",
-        code: `import { DesktopAssistantWidget, useVoiceEngine } from "@vsforce/next-kit/voice";
+        code: `import { DesktopAssistantWidget, useVoiceEngine } from "@nexteraa/next-kit/voice";
 
 export function OverlayOrb() {
   const voice = useVoiceEngine();
@@ -155,10 +155,10 @@ export function OverlayOrb() {
         id: "floating-control-bar",
         name: "FloatingControlBar",
         category: "Overlay",
-        importPath: "@vsforce/next-kit/overlay",
+        importPath: "@nexteraa/next-kit/overlay",
         description: "Top-center floating Skydive session bar with Guide/Act switch, mini waveform, and text steering.",
         wide: true,
-        code: `import { FloatingControlBar } from "@vsforce/next-kit/overlay";
+        code: `import { FloatingControlBar } from "@nexteraa/next-kit/overlay";
 
 <FloatingControlBar
   state="listening"
@@ -186,19 +186,19 @@ export function OverlayOrb() {
         id: "screen-context-pill",
         name: "ScreenContextPill",
         category: "Overlay",
-        importPath: "@vsforce/next-kit/overlay",
+        importPath: "@nexteraa/next-kit/overlay",
         description: "Shows the active desktop window streamed to the assistant with a privacy pause toggle.",
-        code: `import { ScreenContextPill } from "@vsforce/next-kit/overlay";
+        code: `import { ScreenContextPill } from "@nexteraa/next-kit/overlay";
 
 <ScreenContextPill
-  windowTitle="NextDive Desktop — Settings"
+  windowTitle="NextEraa Desktop — Settings"
   sharing={sharing}
   fps={2}
   onToggleSharing={() => setSharing((s) => !s)}
 />`,
         render: () => (
           <ScreenContextPill
-            windowTitle="NextDive Desktop — Settings"
+            windowTitle="NextEraa Desktop — Settings"
             sharing={sharing}
             onToggleSharing={() => setSharing((s) => !s)}
           />
@@ -208,9 +208,9 @@ export function OverlayOrb() {
         id: "action-confirmation-pill",
         name: "ActionConfirmationPill",
         category: "Overlay",
-        importPath: "@vsforce/next-kit/overlay",
+        importPath: "@nexteraa/next-kit/overlay",
         description: "Inline safety checkpoint that pauses sensitive desktop actions for human approval.",
-        code: `import { ActionConfirmationPill } from "@vsforce/next-kit/overlay";
+        code: `import { ActionConfirmationPill } from "@nexteraa/next-kit/overlay";
 
 <ActionConfirmationPill
   title="Deploy v0.2.0 to production?"
@@ -240,16 +240,16 @@ export function OverlayOrb() {
         id: "ai-cursor-and-annotations",
         name: "AICursorOverlay & ScreenAnnotationOverlay",
         category: "Overlay",
-        importPath: "@vsforce/next-kit/overlay",
+        importPath: "@nexteraa/next-kit/overlay",
         description: "Autonomous AI cursor with click ripples paired with dynamic on-screen highlight callouts.",
         wide: true,
-        code: `import { AICursorOverlay, ScreenAnnotationOverlay } from "@vsforce/next-kit/overlay";
+        code: `import { AICursorOverlay, ScreenAnnotationOverlay } from "@nexteraa/next-kit/overlay";
 
 <div style={{ position: "relative", height: 180 }}>
   <ScreenAnnotationOverlay
     annotations={[{ id: "1", x: 10, y: 36, width: 32, height: 34, step: 1, label: "Click Export" }]}
   />
-  <AICursorOverlay x={62} y={48} label="NextDive · Clicking" clicking />
+  <AICursorOverlay x={62} y={48} label="NextEraa · Clicking" clicking />
 </div>`,
         render: () => (
           <div
@@ -267,7 +267,7 @@ export function OverlayOrb() {
                 { id: "a1", x: 8, y: 38, width: 34, height: 34, step: 1, label: "Target UI button" },
               ]}
             />
-            <AICursorOverlay x={58} y={46} label="NextDive · Clicking" clicking />
+            <AICursorOverlay x={58} y={46} label="NextEraa · Clicking" clicking />
           </div>
         ),
       },
@@ -275,9 +275,9 @@ export function OverlayOrb() {
         id: "live-steering-feed",
         name: "LiveSteeringFeed",
         category: "Overlay",
-        importPath: "@vsforce/next-kit/overlay",
+        importPath: "@nexteraa/next-kit/overlay",
         description: "Compact live stream of voice commands and executed desktop actions.",
-        code: `import { LiveSteeringFeed } from "@vsforce/next-kit/overlay";
+        code: `import { LiveSteeringFeed } from "@nexteraa/next-kit/overlay";
 
 <LiveSteeringFeed
   steps={[
@@ -302,9 +302,9 @@ export function OverlayOrb() {
         id: "voice-avatar",
         name: "VoiceAvatar",
         category: "Voice",
-        importPath: "@vsforce/next-kit/voice",
+        importPath: "@nexteraa/next-kit/voice",
         description: "Damped, non-clipping audio-reactive orb supporting frosted cloud and minimal ring styles.",
-        code: `import { VoiceAvatar } from "@vsforce/next-kit/voice";
+        code: `import { VoiceAvatar } from "@nexteraa/next-kit/voice";
 
 <VoiceAvatar state="listening" level={0.55} variant="cloud" glyph="pointer" size={140} />
 <VoiceAvatar state="speaking" level={0.65} variant="rings" size={140} />`,
@@ -319,9 +319,9 @@ export function OverlayOrb() {
         id: "audio-level-bars",
         name: "AudioLevelBars",
         category: "Voice",
-        importPath: "@vsforce/next-kit/voice",
+        importPath: "@nexteraa/next-kit/voice",
         description: "Segmented audio-reactive level boxes driven by real Web Audio FFT frequency bands.",
-        code: `import { AudioLevelBars, useVoiceEngine } from "@vsforce/next-kit/voice";
+        code: `import { AudioLevelBars, useVoiceEngine } from "@nexteraa/next-kit/voice";
 
 const voice = useVoiceEngine();
 <AudioLevelBars bands={voice.bands} columns={14} rows={7} />`,
@@ -331,9 +331,9 @@ const voice = useVoiceEngine();
         id: "microphone-button",
         name: "MicrophoneButton",
         category: "Voice",
-        importPath: "@vsforce/next-kit/voice",
+        importPath: "@nexteraa/next-kit/voice",
         description: "Interactive microphone toggle with dual concentric audio-reactive rings.",
-        code: `import { MicrophoneButton } from "@vsforce/next-kit/voice";
+        code: `import { MicrophoneButton } from "@nexteraa/next-kit/voice";
 
 <MicrophoneButton
   state={voice.state}
@@ -350,9 +350,9 @@ const voice = useVoiceEngine();
         id: "realtime-waveform",
         name: "RealtimeWaveform",
         category: "Voice",
-        importPath: "@vsforce/next-kit/voice",
+        importPath: "@nexteraa/next-kit/voice",
         description: "60fps Canvas spectrum bar and oscilloscope waveform synced to Light/Dark tokens.",
-        code: `import { RealtimeWaveform } from "@vsforce/next-kit/voice";
+        code: `import { RealtimeWaveform } from "@nexteraa/next-kit/voice";
 
 <RealtimeWaveform bands={voice.bands} state={voice.state} variant="bars" height={56} />`,
         render: () => (
@@ -366,9 +366,9 @@ const voice = useVoiceEngine();
         id: "voice-state-badge",
         name: "VoiceStateBadge",
         category: "Voice",
-        importPath: "@vsforce/next-kit/voice",
+        importPath: "@nexteraa/next-kit/voice",
         description: "Single-indicator voice status pills for Idle, Listening, Thinking, and Speaking.",
-        code: `import { VoiceStateBadge } from "@vsforce/next-kit/voice";
+        code: `import { VoiceStateBadge } from "@nexteraa/next-kit/voice";
 
 <VoiceStateBadge state="idle" />
 <VoiceStateBadge state="listening" liveMic />
@@ -389,14 +389,14 @@ const voice = useVoiceEngine();
         id: "streaming-text",
         name: "StreamingText",
         category: "Chat",
-        importPath: "@vsforce/next-kit/chat",
+        importPath: "@nexteraa/next-kit/chat",
         description: "Token-by-token streaming text renderer with subtle blinking cursor.",
-        code: `import { StreamingText } from "@vsforce/next-kit/chat";
+        code: `import { StreamingText } from "@nexteraa/next-kit/chat";
 
 <StreamingText text="Streaming response tokens cleanly..." streaming intervalMs={30} />`,
         render: () => (
           <div className="nk-msg-bubble" style={{ width: "100%" }}>
-            <StreamingText text="NextDive streams responses smoothly with zero layout shift." streaming intervalMs={32} />
+            <StreamingText text="NextEraa streams responses smoothly with zero layout shift." streaming intervalMs={32} />
           </div>
         ),
       },
@@ -404,14 +404,14 @@ const voice = useVoiceEngine();
         id: "markdown-renderer",
         name: "MarkdownRenderer",
         category: "Chat",
-        importPath: "@vsforce/next-kit/chat",
+        importPath: "@nexteraa/next-kit/chat",
         description: "Renders markdown headings, lists, inline code, and syntax-highlighted code blocks with copy.",
-        code: `import { MarkdownRenderer } from "@vsforce/next-kit/chat";
+        code: `import { MarkdownRenderer } from "@nexteraa/next-kit/chat";
 
 <MarkdownRenderer content={"### Ready\\n\\n\`\`\`ts\\nconst mode = 'act';\\n\`\`\`"} />`,
         render: () => (
           <div style={{ width: "100%" }}>
-            <MarkdownRenderer content={"### Syntax Highlighted\n\nSupports **bold**, `inline code`, and fences:\n\n```ts\nexport const nextDive = { theme: \"dark\", mode: \"act\" };\n```"} />
+            <MarkdownRenderer content={"### Syntax Highlighted\n\nSupports **bold**, `inline code`, and fences:\n\n```ts\nexport const NextEraa = { theme: \"dark\", mode: \"act\" };\n```"} />
           </div>
         ),
       },
@@ -419,9 +419,9 @@ const voice = useVoiceEngine();
         id: "tool-call-card",
         name: "ToolCallCard",
         category: "Chat",
-        importPath: "@vsforce/next-kit/chat",
+        importPath: "@nexteraa/next-kit/chat",
         description: "Collapsible tool invocation card with running spinner, arguments, output, and latency.",
-        code: `import { ToolCallCard } from "@vsforce/next-kit/chat";
+        code: `import { ToolCallCard } from "@nexteraa/next-kit/chat";
 
 <ToolCallCard
   defaultExpanded
@@ -454,9 +454,9 @@ const voice = useVoiceEngine();
         id: "thinking-indicator",
         name: "ThinkingIndicator & MessageActions",
         category: "Chat",
-        importPath: "@vsforce/next-kit/chat",
+        importPath: "@nexteraa/next-kit/chat",
         description: "Shimmering reasoning indicator with expandable trace and message action toolbar.",
-        code: `import { ThinkingIndicator, MessageActions } from "@vsforce/next-kit/chat";
+        code: `import { ThinkingIndicator, MessageActions } from "@nexteraa/next-kit/chat";
 
 <ThinkingIndicator mode="thinking" trace="Checking active UI tree..." defaultOpen />
 <MessageActions textToCopy="Hello" onRegenerate={() => {}} />`,
@@ -471,20 +471,20 @@ const voice = useVoiceEngine();
         id: "prompt-composer",
         name: "PromptComposer",
         category: "Chat",
-        importPath: "@vsforce/next-kit/chat",
+        importPath: "@nexteraa/next-kit/chat",
         description: "Minimal prompt input bar with quick suggestion chips, voice trigger, and send/stop.",
         wide: true,
-        code: `import { PromptComposer } from "@vsforce/next-kit/chat";
+        code: `import { PromptComposer } from "@nexteraa/next-kit/chat";
 
 <PromptComposer
-  placeholder="Ask NextDive anything..."
+  placeholder="Ask NextEraa anything..."
   chips={[{ label: "Guide me", prompt: "Show me where export settings are" }]}
   onSend={(p) => console.log(p)}
 />`,
         render: () => (
           <div style={{ width: "100%" }}>
             <PromptComposer
-              placeholder="Ask NextDive anything..."
+              placeholder="Ask NextEraa anything..."
               chips={[
                 { label: "Guide me", prompt: "Show me export settings" },
                 { label: "Inspect code", prompt: "Check unused imports" },
@@ -501,9 +501,9 @@ const voice = useVoiceEngine();
         id: "file-explorer",
         name: "FileExplorer",
         category: "Developer",
-        importPath: "@vsforce/next-kit/dev",
+        importPath: "@nexteraa/next-kit/dev",
         description: "Collapsible workspace tree with search filter and git status indicators.",
-        code: `import { FileExplorer } from "@vsforce/next-kit/dev";
+        code: `import { FileExplorer } from "@nexteraa/next-kit/dev";
 
 <FileExplorer nodes={files} activePath="src/components/Home.tsx" onSelectFile={setFile} />`,
         render: () => (
@@ -522,11 +522,11 @@ const voice = useVoiceEngine();
         id: "terminal-panel",
         name: "TerminalPanel",
         category: "Developer",
-        importPath: "@vsforce/next-kit/dev",
+        importPath: "@nexteraa/next-kit/dev",
         description: "Interactive sandbox terminal supporting commands (help, ls, build, test, clear) and Up/Down history.",
-        code: `import { TerminalPanel } from "@vsforce/next-kit/dev";
+        code: `import { TerminalPanel } from "@nexteraa/next-kit/dev";
 
-<TerminalPanel cwd="~/nextdive" />`,
+<TerminalPanel cwd="~/NextEraa" />`,
         render: () => (
           <div style={{ width: "100%" }}>
             <TerminalPanel />
@@ -537,10 +537,10 @@ const voice = useVoiceEngine();
         id: "code-editor",
         name: "CodeEditor",
         category: "Developer",
-        importPath: "@vsforce/next-kit/dev",
+        importPath: "@nexteraa/next-kit/dev",
         description: "Tabbed editable code editor with syntax highlighting, line gutter, and cursor telemetry.",
         wide: true,
-        code: `import { CodeEditor } from "@vsforce/next-kit/dev";
+        code: `import { CodeEditor } from "@nexteraa/next-kit/dev";
 
 <CodeEditor
   files={files}
@@ -565,10 +565,10 @@ const voice = useVoiceEngine();
         id: "diff-viewer",
         name: "DiffViewer",
         category: "Developer",
-        importPath: "@vsforce/next-kit/dev",
+        importPath: "@nexteraa/next-kit/dev",
         description: "Unified and Split diff viewer with line numbers and Accept / Reject actions.",
         wide: true,
-        code: `import { DiffViewer } from "@vsforce/next-kit/dev";
+        code: `import { DiffViewer } from "@nexteraa/next-kit/dev";
 
 <DiffViewer
   fileName="src/VoiceMeter.tsx"
@@ -593,10 +593,10 @@ const voice = useVoiceEngine();
         id: "code-generation-panel",
         name: "CodeGenerationPanel",
         category: "Developer",
-        importPath: "@vsforce/next-kit/dev",
+        importPath: "@nexteraa/next-kit/dev",
         description: "Live streaming code synthesis panel with progress bar and Apply / Discard controls.",
         wide: true,
-        code: `import { CodeGenerationPanel } from "@vsforce/next-kit/dev";
+        code: `import { CodeGenerationPanel } from "@nexteraa/next-kit/dev";
 
 <CodeGenerationPanel
   fileName="src/LiveAudioHUD.tsx"
@@ -620,10 +620,10 @@ const voice = useVoiceEngine();
         id: "live-preview",
         name: "LivePreview",
         category: "Developer",
-        importPath: "@vsforce/next-kit/dev",
+        importPath: "@nexteraa/next-kit/dev",
         description: "Sandboxed HTML preview frame with Desktop, Tablet, and Mobile viewport switching.",
         wide: true,
-        code: `import { LivePreview } from "@vsforce/next-kit/dev";
+        code: `import { LivePreview } from "@nexteraa/next-kit/dev";
 
 <LivePreview html={htmlString} height={260} />`,
         render: () => (
@@ -641,9 +641,9 @@ const voice = useVoiceEngine();
         id: "agent-status-badge",
         name: "AgentStatusBadge",
         category: "Agents",
-        importPath: "@vsforce/next-kit/agent",
+        importPath: "@nexteraa/next-kit/agent",
         description: "Minimal single-indicator status badges (no redundant dot+icon stacking).",
-        code: `import { AgentStatusBadge } from "@vsforce/next-kit/agent";
+        code: `import { AgentStatusBadge } from "@nexteraa/next-kit/agent";
 
 <AgentStatusBadge status="completed" />
 <AgentStatusBadge status="running" />
@@ -666,9 +666,9 @@ const voice = useVoiceEngine();
         id: "agent-card",
         name: "AgentCard",
         category: "Agents",
-        importPath: "@vsforce/next-kit/agent",
+        importPath: "@nexteraa/next-kit/agent",
         description: "Agent status & telemetry card with progress bar, token counter, and Run/Pause controls.",
-        code: `import { AgentCard } from "@vsforce/next-kit/agent";
+        code: `import { AgentCard } from "@nexteraa/next-kit/agent";
 
 <AgentCard agent={agentData} onToggleRun={toggleAgent} />`,
         render: () => (
@@ -681,9 +681,9 @@ const voice = useVoiceEngine();
         id: "task-progress",
         name: "TaskProgress",
         category: "Agents",
-        importPath: "@vsforce/next-kit/agent",
+        importPath: "@nexteraa/next-kit/agent",
         description: "Multi-step execution checklist with live completion percentage and step durations.",
-        code: `import { TaskProgress } from "@vsforce/next-kit/agent";
+        code: `import { TaskProgress } from "@nexteraa/next-kit/agent";
 
 <TaskProgress steps={steps} />`,
         render: () => (
@@ -696,9 +696,9 @@ const voice = useVoiceEngine();
         id: "tool-execution-timeline",
         name: "ToolExecutionTimeline",
         category: "Agents",
-        importPath: "@vsforce/next-kit/agent",
+        importPath: "@nexteraa/next-kit/agent",
         description: "Chronological tool execution trace with latency bars and expandable JSON payloads.",
-        code: `import { ToolExecutionTimeline } from "@vsforce/next-kit/agent";
+        code: `import { ToolExecutionTimeline } from "@nexteraa/next-kit/agent";
 
 <ToolExecutionTimeline events={events} />`,
         render: () => (
@@ -711,10 +711,10 @@ const voice = useVoiceEngine();
         id: "workflow-canvas",
         name: "WorkflowCanvas",
         category: "Agents",
-        importPath: "@vsforce/next-kit/agent",
+        importPath: "@nexteraa/next-kit/agent",
         description: "Interactive agent workflow graph with animated SVG bezier edges and clickable nodes.",
         wide: true,
-        code: `import { WorkflowCanvas } from "@vsforce/next-kit/agent";
+        code: `import { WorkflowCanvas } from "@nexteraa/next-kit/agent";
 
 <WorkflowCanvas nodes={nodes} edges={edges} onSelectNode={setSelected} />`,
         render: () => (
@@ -729,9 +729,9 @@ const voice = useVoiceEngine();
         id: "blur-text-and-rotate",
         name: "BlurTextReveal & WordRotate",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "GPU-accelerated hero text reveal and smooth AnimatePresence rotating words.",
-        code: `import { BlurTextReveal, WordRotate } from "@vsforce/next-kit/motion";
+        code: `import { BlurTextReveal, WordRotate } from "@nexteraa/next-kit/motion";
 
 <BlurTextReveal text="A quiet companion that" as="h2" />
 <WordRotate words={["guides.", "acts.", "steers."]} />`,
@@ -748,9 +748,9 @@ const voice = useVoiceEngine();
         id: "magnetic-button",
         name: "MagneticButton",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Spring-physics magnetic CTA button with zero React re-renders on pointer move.",
-        code: `import { MagneticButton } from "@vsforce/next-kit/motion";
+        code: `import { MagneticButton } from "@nexteraa/next-kit/motion";
 
 <MagneticButton variant="primary">Download Desktop</MagneticButton>`,
         render: () => (
@@ -766,9 +766,9 @@ const voice = useVoiceEngine();
         id: "animated-tabs",
         name: "AnimatedTabs",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Shared-element spring pill tabs using Framer Motion layoutId.",
-        code: `import { AnimatedTabs } from "@vsforce/next-kit/motion";
+        code: `import { AnimatedTabs } from "@nexteraa/next-kit/motion";
 
 <AnimatedTabs
   activeId={tab}
@@ -791,10 +791,10 @@ const voice = useVoiceEngine();
         id: "spotlight-card",
         name: "SpotlightCard & StaggerGrid",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Zero-rerender radial pointer spotlight card inside a viewport-triggered stagger grid.",
         wide: true,
-        code: `import { SpotlightCard, StaggerGrid, StaggerItem } from "@vsforce/next-kit/motion";
+        code: `import { SpotlightCard, StaggerGrid, StaggerItem } from "@nexteraa/next-kit/motion";
 
 <StaggerGrid>
   <StaggerItem><SpotlightCard>Hover for pointer spotlight</SpotlightCard></StaggerItem>
@@ -820,10 +820,10 @@ const voice = useVoiceEngine();
         id: "infinite-marquee",
         name: "InfiniteMarquee",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Seamless GPU-translated marquee ribbon that pauses cleanly on hover.",
         wide: true,
-        code: `import { InfiniteMarquee } from "@vsforce/next-kit/motion";
+        code: `import { InfiniteMarquee } from "@nexteraa/next-kit/motion";
 
 <InfiniteMarquee items={["Screen Vision", "Cloud Orb", "AI Cursor", "Safety Pills"]} />`,
         render: () => (
@@ -838,20 +838,20 @@ const voice = useVoiceEngine();
         id: "scroll-tilt-showcase",
         name: "ScrollTiltShowcase",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Scroll-driven 3D perspective product frame that flattens smoothly into view.",
         wide: true,
-        code: `import { ScrollTiltShowcase } from "@vsforce/next-kit/motion";
+        code: `import { ScrollTiltShowcase } from "@nexteraa/next-kit/motion";
 
 <ScrollTiltShowcase
   src="/images/hero-desktop-dark.png"
-  alt="NextDive Desktop"
+  alt="NextEraa Desktop"
   caption="Scroll to see 3D perspective settle"
 />`,
         render: () => (
           <ScrollTiltShowcase
             src={ASSET("hero-desktop-dark.png")}
-            alt="NextDive desktop dark render"
+            alt="NextEraa desktop dark render"
             caption="Scroll past this card to feel the 3D perspective tilt flatten smoothly"
           />
         ),
@@ -860,10 +860,10 @@ const voice = useVoiceEngine();
         id: "before-after-slider",
         name: "BeforeAfterSlider",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Draggable pointer & keyboard image comparison slider (ideal for Light vs Dark previews).",
         wide: true,
-        code: `import { BeforeAfterSlider } from "@vsforce/next-kit/motion";
+        code: `import { BeforeAfterSlider } from "@nexteraa/next-kit/motion";
 
 <BeforeAfterSlider
   beforeSrc="/images/hero-desktop-light.png"
@@ -884,9 +884,9 @@ const voice = useVoiceEngine();
         id: "parallax-image-card",
         name: "ParallaxImageCard",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Scroll-linked parallax image container with editorial bottom gradient caption.",
-        code: `import { ParallaxImageCard } from "@vsforce/next-kit/motion";
+        code: `import { ParallaxImageCard } from "@nexteraa/next-kit/motion";
 
 <ParallaxImageCard
   src="/images/orb-studio.png"
@@ -910,19 +910,19 @@ const voice = useVoiceEngine();
         id: "image-reveal-curtain",
         name: "ImageRevealCurtain",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Viewport-triggered GPU clip-path curtain reveal with gentle scale settle.",
-        code: `import { ImageRevealCurtain } from "@vsforce/next-kit/motion";
+        code: `import { ImageRevealCurtain } from "@nexteraa/next-kit/motion";
 
 <ImageRevealCurtain
   src="/images/hero-desktop-light.png"
-  alt="NextDive light workspace"
+  alt="NextEraa light workspace"
   caption="GPU clip-path curtain reveal"
 />`,
         render: () => (
           <ImageRevealCurtain
             src={ASSET("hero-desktop-light.png")}
-            alt="NextDive light workspace"
+            alt="NextEraa light workspace"
             caption="GPU clip-path curtain reveal"
           />
         ),
@@ -931,10 +931,10 @@ const voice = useVoiceEngine();
         id: "sticky-scroll-showcase",
         name: "StickyScrollShowcase",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Split-screen narrative where clicking or scrolling steps crossfades sticky product visuals.",
         wide: true,
-        code: `import { StickyScrollShowcase } from "@vsforce/next-kit/motion";
+        code: `import { StickyScrollShowcase } from "@nexteraa/next-kit/motion";
 
 <StickyScrollShowcase steps={featureSteps} />`,
         render: () => (
@@ -972,10 +972,10 @@ const voice = useVoiceEngine();
         id: "bento-feature-grid",
         name: "BentoFeatureGrid",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Asymmetric website bento layout with staggered scroll entrance and visual frames.",
         wide: true,
-        code: `import { BentoFeatureGrid } from "@vsforce/next-kit/motion";
+        code: `import { BentoFeatureGrid } from "@nexteraa/next-kit/motion";
 
 <BentoFeatureGrid items={bentoItems} />`,
         render: () => (
@@ -1005,13 +1005,13 @@ const voice = useVoiceEngine();
         id: "floating-navbar",
         name: "FloatingNavbar",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Frosted-glass floating website navbar with layoutId active link highlight.",
         wide: true,
-        code: `import { FloatingNavbar } from "@vsforce/next-kit/motion";
+        code: `import { FloatingNavbar } from "@nexteraa/next-kit/motion";
 
 <FloatingNavbar
-  brandName="NextDive"
+  brandName="NextEraa"
   activeId={active}
   onSelect={setActive}
   links={[{ id: "product", label: "Product" }, { id: "pricing", label: "Pricing" }]}
@@ -1019,7 +1019,7 @@ const voice = useVoiceEngine();
         render: () => (
           <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
             <FloatingNavbar
-              brandName="NextDive"
+              brandName="NextEraa"
               logoSrc={ASSET("logo.png")}
               activeId={demoTab}
               onSelect={setDemoTab}
@@ -1037,9 +1037,9 @@ const voice = useVoiceEngine();
         id: "animated-counter",
         name: "AnimatedCounter",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Viewport-triggered eased numeric counter for landing-page KPI metrics.",
-        code: `import { AnimatedCounter } from "@vsforce/next-kit/motion";
+        code: `import { AnimatedCounter } from "@nexteraa/next-kit/motion";
 
 <AnimatedCounter value={99.9} decimals={1} suffix="%" label="Local privacy" />`,
         render: () => (
@@ -1053,9 +1053,9 @@ const voice = useVoiceEngine();
         id: "accordion-faq",
         name: "AccordionFAQ",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Smooth Framer Motion website FAQ accordion with rotating toggle icon.",
-        code: `import { AccordionFAQ } from "@vsforce/next-kit/motion";
+        code: `import { AccordionFAQ } from "@nexteraa/next-kit/motion";
 
 <AccordionFAQ items={[{ id: "1", question: "Does it support Light & Dark?", answer: "Yes!" }]} />`,
         render: () => (
@@ -1068,7 +1068,7 @@ const voice = useVoiceEngine();
               },
               {
                 id: "f2",
-                question: "Can I import only @vsforce/next-kit/motion?",
+                question: "Can I import only @nexteraa/next-kit/motion?",
                 answer: "Yes, every module ships with clean ESM/CJS subpath exports.",
               },
             ]}
@@ -1079,10 +1079,10 @@ const voice = useVoiceEngine();
         id: "pricing-cards",
         name: "PricingCards",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Website pricing section with Framer Motion billing toggle and animated price transitions.",
         wide: true,
-        code: `import { PricingCards } from "@vsforce/next-kit/motion";
+        code: `import { PricingCards } from "@nexteraa/next-kit/motion";
 
 <PricingCards tiers={tiers} onSelectTier={(id, billing) => console.log(id, billing)} />`,
         render: () => (
@@ -1113,13 +1113,13 @@ const voice = useVoiceEngine();
         id: "testimonial-grid-and-cta",
         name: "TestimonialGrid & CTASection",
         category: "Motion",
-        importPath: "@vsforce/next-kit/motion",
+        importPath: "@nexteraa/next-kit/motion",
         description: "Staggered social proof cards and closing editorial CTA banner with magnetic buttons.",
         wide: true,
-        code: `import { TestimonialGrid, CTASection } from "@vsforce/next-kit/motion";
+        code: `import { TestimonialGrid, CTASection } from "@nexteraa/next-kit/motion";
 
 <TestimonialGrid items={testimonials} />
-<CTASection headline="Ship NextDive today" subtitle="Drop in modular Framer Motion blocks." />`,
+<CTASection headline="Ship NextEraa today" subtitle="Drop in modular Framer Motion blocks." />`,
         render: () => (
           <div style={{ display: "flex", flexDirection: "column", gap: "1rem", width: "100%" }}>
             <TestimonialGrid
@@ -1141,10 +1141,10 @@ const voice = useVoiceEngine();
         id: "typography-scale",
         name: "Typography & KbdShortcut",
         category: "Typography",
-        importPath: "@vsforce/next-kit/typography",
+        importPath: "@nexteraa/next-kit/typography",
         description: "DisplayHeading, LeadText, BodyText, and keyboard shortcut badges wired to FONT_PRESETS.",
         wide: true,
-        code: `import { DisplayHeading, LeadText, KbdShortcut } from "@vsforce/next-kit/typography";
+        code: `import { DisplayHeading, LeadText, KbdShortcut } from "@nexteraa/next-kit/typography";
 
 <DisplayHeading>Control your desktop by voice.</DisplayHeading>
 <LeadText>Calm typography scaled for dark and light themes.</LeadText>

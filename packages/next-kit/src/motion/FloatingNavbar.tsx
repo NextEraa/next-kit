@@ -22,7 +22,7 @@ export interface FloatingNavbarProps {
  * Minimal frosted-glass floating website navbar with layoutId active indicator.
  */
 export const FloatingNavbar: React.FC<FloatingNavbarProps> = ({
-  brandName = "NextDive",
+  brandName = "NextEraa",
   logoSrc,
   links,
   activeId,
