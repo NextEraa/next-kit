@@ -3,22 +3,28 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
   AICursorOverlay,
+  AccordionFAQ,
   ActionConfirmationPill,
   AgentCard,
   AgentStatusBadge,
+  AnimatedCounter,
   AnimatedTabs,
   AudioLevelBars,
+  BeforeAfterSlider,
   BlurTextReveal,
+  CTASection,
   DesktopAssistantWidget,
   DiffViewer,
   DisplayHeading,
   FONT_PRESETS,
   FileExplorer,
   FloatingControlBar,
+  FloatingNavbar,
   MagneticButton,
   MarkdownRenderer,
   MicrophoneButton,
   MotionProvider,
+  PricingCards,
   ScreenAnnotationOverlay,
   ScreenContextPill,
   SpotlightCard,
@@ -192,5 +198,38 @@ describe("@vsforce/next-kit component library", () => {
     expect(screen.getByRole("button", { name: "Launch" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: "Tab B" }));
     expect(onTab).toHaveBeenCalledWith("b");
+  });
+
+  it("renders extended Website Motion components (Navbar, Slider, Counter, FAQ, Pricing, CTA)", () => {
+    render(
+      <MotionProvider>
+        <FloatingNavbar
+          activeId="p"
+          onSelect={() => {}}
+          links={[{ id: "p", label: "Product" }]}
+        />
+        <BeforeAfterSlider beforeSrc="/a.jpg" afterSrc="/b.jpg" beforeLabel="Light" afterLabel="Dark" />
+        <AnimatedCounter value={42} suffix="+" label="Components" />
+        <AccordionFAQ items={[{ id: "q1", question: "Ready?", answer: "Yes, production ready." }]} />
+        <PricingCards
+          tiers={[
+            {
+              id: "pro",
+              name: "Pro",
+              description: "Full kit",
+              monthlyPrice: 20,
+              yearlyPrice: 16,
+              features: ["Everything"],
+            },
+          ]}
+        />
+        <CTASection headline="Ship faster" subtitle="Ready out of the box" />
+      </MotionProvider>
+    );
+
+    expect(screen.getByRole("slider", { name: "Comparison slider" })).toBeInTheDocument();
+    expect(screen.getByText("Yes, production ready.")).toBeInTheDocument();
+    expect(screen.getByText("$16")).toBeInTheDocument();
+    expect(screen.getByText("Ship faster")).toBeInTheDocument();
   });
 });

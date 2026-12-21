@@ -2,13 +2,18 @@ import React, { useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import {
   AICursorOverlay,
+  AccordionFAQ,
   ActionConfirmationPill,
   AgentCard,
   AgentStatusBadge,
+  AnimatedCounter,
   AnimatedTabs,
   AudioLevelBars,
+  BeforeAfterSlider,
+  BentoFeatureGrid,
   BlurTextReveal,
   BodyText,
+  CTASection,
   CodeEditor,
   CodeGenerationPanel,
   DesktopAssistantWidget,
@@ -16,6 +21,8 @@ import {
   DisplayHeading,
   FileExplorer,
   FloatingControlBar,
+  FloatingNavbar,
+  ImageRevealCurtain,
   InfiniteMarquee,
   KbdShortcut,
   LeadText,
@@ -25,16 +32,21 @@ import {
   MarkdownRenderer,
   MessageActions,
   MicrophoneButton,
+  ParallaxImageCard,
+  PricingCards,
   PromptComposer,
   RealtimeWaveform,
   ScreenAnnotationOverlay,
   ScreenContextPill,
+  ScrollTiltShowcase,
   SpotlightCard,
   StaggerGrid,
   StaggerItem,
+  StickyScrollShowcase,
   StreamingText,
   TaskProgress,
   TerminalPanel,
+  TestimonialGrid,
   ThinkingIndicator,
   ToolCallCard,
   ToolExecutionTimeline,
@@ -816,6 +828,306 @@ const voice = useVoiceEngine();
           <div style={{ width: "100%" }}>
             <InfiniteMarquee
               items={["Screen Vision", "Cloud Orb", "AI Cursor", "Safety Pills", "Light & Dark", "Web Audio FFT"]}
+            />
+          </div>
+        ),
+      },
+      {
+        id: "scroll-tilt-showcase",
+        name: "ScrollTiltShowcase",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Scroll-driven 3D perspective product frame that flattens smoothly into view.",
+        wide: true,
+        code: `import { ScrollTiltShowcase } from "@vsforce/next-kit/motion";
+
+<ScrollTiltShowcase
+  src="/images/hero-desktop-dark.jpg"
+  alt="NextDive Desktop"
+  caption="Scroll to see 3D perspective settle"
+/>`,
+        render: () => (
+          <ScrollTiltShowcase
+            src="/images/hero-desktop-dark.jpg"
+            alt="NextDive desktop dark render"
+            caption="Scroll past this card to feel the 3D perspective tilt flatten smoothly"
+          />
+        ),
+      },
+      {
+        id: "before-after-slider",
+        name: "BeforeAfterSlider",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Draggable pointer & keyboard image comparison slider (ideal for Light vs Dark previews).",
+        wide: true,
+        code: `import { BeforeAfterSlider } from "@vsforce/next-kit/motion";
+
+<BeforeAfterSlider
+  beforeSrc="/images/hero-desktop-light.jpg"
+  afterSrc="/images/hero-desktop-dark.jpg"
+  beforeLabel="Soft White"
+  afterLabel="Soft Black"
+/>`,
+        render: () => (
+          <BeforeAfterSlider
+            beforeSrc="/images/hero-desktop-light.jpg"
+            afterSrc="/images/hero-desktop-dark.jpg"
+            beforeLabel="Soft White (Light)"
+            afterLabel="Soft Black (Dark)"
+          />
+        ),
+      },
+      {
+        id: "parallax-image-card",
+        name: "ParallaxImageCard",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Scroll-linked parallax image container with editorial bottom gradient caption.",
+        code: `import { ParallaxImageCard } from "@vsforce/next-kit/motion";
+
+<ParallaxImageCard
+  src="/images/frosted-orb-studio.svg"
+  alt="Frosted Cloud Orb"
+  eyebrow="VOICE ENGINE"
+  title="Damped Frosted Cloud Orb"
+  height={260}
+/>`,
+        render: () => (
+          <ParallaxImageCard
+            src="/images/frosted-orb-studio.svg"
+            alt="Frosted Cloud Orb"
+            eyebrow="VOICE ENGINE"
+            title="Damped Frosted Cloud Orb"
+            description="Smooth scroll-linked vertical parallax."
+            height={250}
+          />
+        ),
+      },
+      {
+        id: "image-reveal-curtain",
+        name: "ImageRevealCurtain",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Viewport-triggered GPU clip-path curtain reveal with gentle scale settle.",
+        code: `import { ImageRevealCurtain } from "@vsforce/next-kit/motion";
+
+<ImageRevealCurtain
+  src="/images/hero-desktop-light.jpg"
+  alt="NextDive light workspace"
+  caption="GPU clip-path curtain reveal"
+/>`,
+        render: () => (
+          <ImageRevealCurtain
+            src="/images/hero-desktop-light.jpg"
+            alt="NextDive light workspace"
+            caption="GPU clip-path curtain reveal"
+          />
+        ),
+      },
+      {
+        id: "sticky-scroll-showcase",
+        name: "StickyScrollShowcase",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Split-screen narrative where clicking or scrolling steps crossfades sticky product visuals.",
+        wide: true,
+        code: `import { StickyScrollShowcase } from "@vsforce/next-kit/motion";
+
+<StickyScrollShowcase steps={featureSteps} />`,
+        render: () => (
+          <StickyScrollShowcase
+            steps={[
+              {
+                id: "k1",
+                eyebrow: "Overlay",
+                title: "Soft Black Desktop Workspace",
+                description: "Whisper-quiet floating bar over native applications.",
+                imageSrc: "/images/hero-desktop-dark.jpg",
+                imageAlt: "Dark desktop",
+              },
+              {
+                id: "k2",
+                eyebrow: "Adaptive",
+                title: "Soft White Light Mode",
+                description: "Matches macOS & Windows light appearance automatically.",
+                imageSrc: "/images/hero-desktop-light.jpg",
+                imageAlt: "Light desktop",
+              },
+              {
+                id: "k3",
+                eyebrow: "Acoustics",
+                title: "Frosted Cloud Orb",
+                description: "Smoothly responds to real microphone audio without clipping.",
+                imageSrc: "/images/frosted-orb-studio.svg",
+                imageAlt: "Frosted orb",
+              },
+            ]}
+          />
+        ),
+      },
+      {
+        id: "bento-feature-grid",
+        name: "BentoFeatureGrid",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Asymmetric website bento layout with staggered scroll entrance and visual frames.",
+        wide: true,
+        code: `import { BentoFeatureGrid } from "@vsforce/next-kit/motion";
+
+<BentoFeatureGrid items={bentoItems} />`,
+        render: () => (
+          <BentoFeatureGrid
+            items={[
+              {
+                id: "bg1",
+                eyebrow: "01 · OVERLAY",
+                title: "Floating Desktop Control",
+                description: "Guide or act seamlessly across any open desktop window.",
+                imageSrc: "/images/hero-desktop-dark.jpg",
+                span: 2,
+              },
+              {
+                id: "bg2",
+                eyebrow: "02 · VOICE",
+                title: "Damped Cloud Orb",
+                description: "Zero-clipping Web Audio FFT visualizer.",
+                imageSrc: "/images/frosted-orb-studio.svg",
+                span: 1,
+              },
+            ]}
+          />
+        ),
+      },
+      {
+        id: "floating-navbar",
+        name: "FloatingNavbar",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Frosted-glass floating website navbar with layoutId active link highlight.",
+        wide: true,
+        code: `import { FloatingNavbar } from "@vsforce/next-kit/motion";
+
+<FloatingNavbar
+  brandName="NextDive"
+  activeId={active}
+  onSelect={setActive}
+  links={[{ id: "product", label: "Product" }, { id: "pricing", label: "Pricing" }]}
+/>`,
+        render: () => (
+          <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
+            <FloatingNavbar
+              brandName="NextDive"
+              activeId={demoTab}
+              onSelect={setDemoTab}
+              links={[
+                { id: "overlay", label: "Product" },
+                { id: "voice", label: "Voice" },
+                { id: "motion", label: "Pricing" },
+              ]}
+              ctaLabel="Download"
+            />
+          </div>
+        ),
+      },
+      {
+        id: "animated-counter",
+        name: "AnimatedCounter",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Viewport-triggered eased numeric counter for landing-page KPI metrics.",
+        code: `import { AnimatedCounter } from "@vsforce/next-kit/motion";
+
+<AnimatedCounter value={99.9} decimals={1} suffix="%" label="Local privacy" />`,
+        render: () => (
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", width: "100%" }}>
+            <AnimatedCounter value={14} suffix="ms" label="Audio latency" />
+            <AnimatedCounter value={99.9} decimals={1} suffix="%" label="Local privacy" />
+          </div>
+        ),
+      },
+      {
+        id: "accordion-faq",
+        name: "AccordionFAQ",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Smooth Framer Motion website FAQ accordion with rotating toggle icon.",
+        code: `import { AccordionFAQ } from "@vsforce/next-kit/motion";
+
+<AccordionFAQ items={[{ id: "1", question: "Does it support Light & Dark?", answer: "Yes!" }]} />`,
+        render: () => (
+          <AccordionFAQ
+            items={[
+              {
+                id: "f1",
+                question: "Does it support Light & Dark themes?",
+                answer: "Yes, toggle data-nk-theme='light' or 'dark' on any container.",
+              },
+              {
+                id: "f2",
+                question: "Can I import only @vsforce/next-kit/motion?",
+                answer: "Yes, every module ships with clean ESM/CJS subpath exports.",
+              },
+            ]}
+          />
+        ),
+      },
+      {
+        id: "pricing-cards",
+        name: "PricingCards",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Website pricing section with Framer Motion billing toggle and animated price transitions.",
+        wide: true,
+        code: `import { PricingCards } from "@vsforce/next-kit/motion";
+
+<PricingCards tiers={tiers} onSelectTier={(id, billing) => console.log(id, billing)} />`,
+        render: () => (
+          <PricingCards
+            tiers={[
+              {
+                id: "free",
+                name: "Starter",
+                description: "Core UI & voice kit.",
+                monthlyPrice: 0,
+                yearlyPrice: 0,
+                features: ["Light & Dark themes", "All motion primitives"],
+              },
+              {
+                id: "pro",
+                name: "Pro",
+                description: "Desktop automation suite.",
+                monthlyPrice: 24,
+                yearlyPrice: 19,
+                featured: true,
+                features: ["Skydive overlay", "Autonomous cursor", "Safety pills"],
+              },
+            ]}
+          />
+        ),
+      },
+      {
+        id: "testimonial-grid-and-cta",
+        name: "TestimonialGrid & CTASection",
+        category: "Motion",
+        importPath: "@vsforce/next-kit/motion",
+        description: "Staggered social proof cards and closing editorial CTA banner with magnetic buttons.",
+        wide: true,
+        code: `import { TestimonialGrid, CTASection } from "@vsforce/next-kit/motion";
+
+<TestimonialGrid items={testimonials} />
+<CTASection headline="Ship NextDive today" subtitle="Drop in modular Framer Motion blocks." />`,
+        render: () => (
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem", width: "100%" }}>
+            <TestimonialGrid
+              items={[
+                { id: "ts1", quote: "Cleanest monochrome dark & light UI kit we have used.", author: "Selin Kaya", role: "Design Engineer", initials: "SK" },
+                { id: "ts2", quote: "Scroll animations stay locked at 60fps with zero jank.", author: "Mert Demir", role: "Frontend Lead", initials: "MD" },
+              ]}
+            />
+            <CTASection
+              headline="Build calm AI experiences."
+              subtitle="Modular components ready for your desktop app and marketing site."
             />
           </div>
         ),
