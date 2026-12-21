@@ -4,6 +4,8 @@ export * from "./voice";
 export * from "./dev";
 export * from "./agent";
 export * from "./overlay";
+export * from "./motion";
+export * from "./typography";
 export { cn } from "./utils/cn";
 export { tokenizeLine } from "./utils/highlight";
 export type { HighlightToken } from "./utils/highlight";

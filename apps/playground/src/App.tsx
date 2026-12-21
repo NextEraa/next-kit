@@ -11,9 +11,11 @@ import {
   RotateCcw,
   Sparkles,
   Sun,
+  Type,
   Volume2,
 } from "lucide-react";
 import { SkydiveDesktopDemo } from "./components/SkydiveDesktopDemo";
+import { WebsiteMotionLab } from "./components/WebsiteMotionLab";
 import {
   AIChatInterface,
   AgentCard,
@@ -24,13 +26,16 @@ import {
   CodeGenerationPanel,
   DesktopAssistantWidget,
   DiffViewer,
+  FONT_PRESETS,
   FileExplorer,
   LivePreview,
   MarkdownRenderer,
   MessageActions,
   MicrophoneButton,
+  MotionProvider,
   Panel,
   RealtimeWaveform,
+  ScrollProgressBar,
   StreamingText,
   TaskProgress,
   TerminalPanel,
@@ -41,10 +46,12 @@ import {
   VoiceInteractionPanel,
   VoiceStateBadge,
   WorkflowCanvas,
+  applyFontPreset,
   useVoiceEngine,
   type AgentCardData,
   type ChatMessageData,
   type EditorFileTab,
+  type FontPresetId,
   type TaskStepItem,
   type TimelineToolEvent,
   type WorkflowEdgeData,
@@ -64,24 +71,30 @@ import {
   MOCK_GENERATED_CODE,
 } from "./data/mockData";
 
-type SectionKey = "overlay" | "overview" | "chat" | "voice" | "dev" | "agent";
+type SectionKey = "overlay" | "motion" | "overview" | "chat" | "voice" | "dev" | "agent";
 
 const NAV_ITEMS: Array<{ key: SectionKey; label: string; count: number; icon: React.FC<{ size?: number }> }> = [
   { key: "overlay", label: "Skydive Overlay", count: 7, icon: Monitor },
-  { key: "overview", label: "Full Studio", count: 29, icon: LayoutGrid },
+  { key: "motion", label: "Website & Fonts", count: 13, icon: Type },
   { key: "voice", label: "Voice Interaction", count: 7, icon: Mic },
   { key: "chat", label: "AI Chat Interface", count: 7, icon: MessageSquare },
   { key: "dev", label: "Developer IDE", count: 6, icon: Code2 },
   { key: "agent", label: "AI Agents", count: 5, icon: Bot },
+  { key: "overview", label: "Full Studio", count: 42, icon: LayoutGrid },
 ];
 
 export const App: React.FC = () => {
   const [section, setSection] = useState<SectionKey>("overlay");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [activeFont, setActiveFont] = useState<FontPresetId>("swiss-minimal");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-nk-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    applyFontPreset(activeFont);
+  }, [activeFont]);
 
   // Shared live Voice Engine (Real Mic + SpeechSynthesis + FFT bands!)
   const voice = useVoiceEngine({ bandCount: 24, sensitivity: 1.5, lang: "tr-TR" });
@@ -305,7 +318,9 @@ export function NextDivePanel() {
   const selectedNode = wfNodes.find((n) => n.id === selectedNodeId) ?? wfNodes[0];
 
   return (
-    <div className="pg-shell nk-root">
+    <MotionProvider>
+      <ScrollProgressBar />
+      <div className="pg-shell nk-root">
       <aside className="pg-sidebar">
         <div className="pg-brand">
           <div className="pg-brand-mark" aria-hidden="true">N</div>
@@ -340,8 +355,30 @@ export function NextDivePanel() {
 
         <div className="pg-swatch-row">
           <div style={{ fontWeight: 600, color: "var(--nk-text-primary)", marginBottom: "0.15rem" }}>
-            Theme System
+            Theme &amp; Typography
           </div>
+          <label style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
+            <span style={{ color: "var(--nk-text-muted)", fontSize: "0.7rem" }}>Active Font Pairing</span>
+            <select
+              value={activeFont}
+              onChange={(e) => setActiveFont(e.target.value as FontPresetId)}
+              aria-label="Select font pairing"
+              style={{
+                padding: "0.38rem 0.5rem",
+                borderRadius: "var(--nk-radius-sm)",
+                background: "var(--nk-bg-base)",
+                border: "1px solid var(--nk-border-default)",
+                color: "var(--nk-text-primary)",
+                fontSize: "0.76rem",
+              }}
+            >
+              {FONT_PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} ({p.displayLabel})
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="pg-swatch">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
               <span className="pg-swatch-chip" style={{ background: "#0B0B0D" }} />
@@ -364,6 +401,7 @@ export function NextDivePanel() {
           <div>
             <h1 className="pg-title">
               {section === "overlay" && "Skydive Desktop Overlay Kit"}
+              {section === "motion" && "Website Framer Motion & Typography"}
               {section === "overview" && "NextDive Full Studio"}
               {section === "chat" && "AI Chat Interface"}
               {section === "voice" && "Voice Interaction Lab"}
@@ -372,6 +410,7 @@ export function NextDivePanel() {
             </h1>
             <p className="pg-subtitle">
               {section === "overlay" && "Floating command bar, cloud orb, autonomous AI cursor, on-screen annotations, vision pill, and safety confirmation checkpoints."}
+              {section === "motion" && "60fps LazyMotion landing-page components (blur reveal, word rotate, magnetic CTA, spotlight cards, layoutId tabs) + 5 curated font pairings."}
               {section === "overview" && "Modular component library (@vsforce/next-kit) — test live chat streaming, real microphone audio, code preview, and agent workflows."}
               {section === "chat" && "Streaming AI responses, Markdown syntax highlighting, animated tool calling, thinking traces, and message actions."}
               {section === "voice" && "Real Web Audio API microphone input, audio-reactive LED boxes, pulsing mic, orbital avatar, and 60fps waveform."}
@@ -441,6 +480,11 @@ export function NextDivePanel() {
               </div>
             </div>
           </>
+        )}
+
+        {/* ===================== WEBSITE FRAMER MOTION & FONTS ===================== */}
+        {section === "motion" && (
+          <WebsiteMotionLab activeFont={activeFont} onSelectFont={setActiveFont} />
         )}
 
         {/* ===================== OVERVIEW / FULL STUDIO ===================== */}
@@ -898,5 +942,6 @@ export function NextDivePanel() {
         )}
       </main>
     </div>
+    </MotionProvider>
   );
 };

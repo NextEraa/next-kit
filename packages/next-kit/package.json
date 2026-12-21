@@ -40,6 +40,16 @@
       "import": "./dist/overlay/index.js",
       "require": "./dist/overlay/index.cjs"
     },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "import": "./dist/motion/index.js",
+      "require": "./dist/motion/index.cjs"
+    },
+    "./typography": {
+      "types": "./dist/typography/index.d.ts",
+      "import": "./dist/typography/index.js",
+      "require": "./dist/typography/index.cjs"
+    },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css"
   },
@@ -57,6 +67,7 @@
     "react-dom": ">=18.0.0"
   },
   "dependencies": {
+    "framer-motion": "^15.0.3",
     "lucide-react": "^0.475.0"
   },
   "devDependencies": {

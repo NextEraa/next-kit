@@ -12,6 +12,8 @@ export default defineConfig({
       "@vsforce/next-kit/dev": resolve(__dirname, "../../packages/next-kit/src/dev/index.ts"),
       "@vsforce/next-kit/agent": resolve(__dirname, "../../packages/next-kit/src/agent/index.ts"),
       "@vsforce/next-kit/overlay": resolve(__dirname, "../../packages/next-kit/src/overlay/index.ts"),
+      "@vsforce/next-kit/motion": resolve(__dirname, "../../packages/next-kit/src/motion/index.ts"),
+      "@vsforce/next-kit/typography": resolve(__dirname, "../../packages/next-kit/src/typography/index.ts"),
       "@vsforce/next-kit": resolve(__dirname, "../../packages/next-kit/src/index.ts"),
     },
   },

@@ -8,6 +8,8 @@ export default defineConfig({
     "dev/index": "src/dev/index.ts",
     "agent/index": "src/agent/index.ts",
     "overlay/index": "src/overlay/index.ts",
+    "motion/index": "src/motion/index.ts",
+    "typography/index": "src/typography/index.ts",
   },
   format: ["esm", "cjs"],
   dts: true,

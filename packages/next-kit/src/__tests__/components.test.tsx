@@ -6,20 +6,28 @@ import {
   ActionConfirmationPill,
   AgentCard,
   AgentStatusBadge,
+  AnimatedTabs,
   AudioLevelBars,
+  BlurTextReveal,
   DesktopAssistantWidget,
   DiffViewer,
+  DisplayHeading,
+  FONT_PRESETS,
   FileExplorer,
   FloatingControlBar,
+  MagneticButton,
   MarkdownRenderer,
   MicrophoneButton,
+  MotionProvider,
   ScreenAnnotationOverlay,
   ScreenContextPill,
+  SpotlightCard,
   TaskProgress,
   TerminalPanel,
   ThinkingIndicator,
   ToolCallCard,
   VoiceStateBadge,
+  WordRotate,
   WorkflowCanvas,
 } from "../index";
 
@@ -157,5 +165,32 @@ describe("@vsforce/next-kit component library", () => {
     expect(screen.getByText("Click here")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Allow/i }));
     expect(onApprove).toHaveBeenCalledOnce();
+  });
+
+  it("renders Framer Motion website components and Typography presets", () => {
+    const onTab = vi.fn();
+    render(
+      <MotionProvider>
+        <DisplayHeading>NextDive</DisplayHeading>
+        <BlurTextReveal text="Fast desktop AI" />
+        <WordRotate words={["Guide", "Act"]} />
+        <MagneticButton>Launch</MagneticButton>
+        <SpotlightCard>Zero rerender card</SpotlightCard>
+        <AnimatedTabs
+          activeId="a"
+          onChange={onTab}
+          tabs={[
+            { id: "a", label: "Tab A" },
+            { id: "b", label: "Tab B" },
+          ]}
+        />
+      </MotionProvider>
+    );
+
+    expect(FONT_PRESETS.length).toBe(5);
+    expect(screen.getByText("Zero rerender card")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Launch" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Tab B" }));
+    expect(onTab).toHaveBeenCalledWith("b");
   });
 });

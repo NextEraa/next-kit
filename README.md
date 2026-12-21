@@ -9,10 +9,13 @@ Modular React + TypeScript UI component library and interactive showcase built f
 
 ## Modules
 
-1. **AI Chat Interface (`@vsforce/next-kit/chat`)**: `AIChatInterface`, `ChatMessage`, `StreamingText`, `MarkdownRenderer`, `ToolCallCard`, `ThinkingIndicator`, `MessageActions`, `PromptComposer`
-2. **Voice Interaction UI (`@vsforce/next-kit/voice`)**: `useVoiceEngine` (real `getUserMedia` + `AnalyserNode` + `SpeechSynthesis` + `SpeechRecognition`), `AudioLevelBars`, `MicrophoneButton`, `VoiceStateBadge`, `RealtimeWaveform`, `VoiceAvatar`, `VoiceInteractionPanel`
-3. **Developer Components (`@vsforce/next-kit/dev`)**: `FileExplorer`, `CodeEditor`, `TerminalPanel`, `DiffViewer`, `CodeGenerationPanel`, `LivePreview`
-4. **AI Agent Components (`@vsforce/next-kit/agent`)**: `AgentCard`, `AgentStatusBadge`, `WorkflowCanvas`, `TaskProgress`, `ToolExecutionTimeline`
+1. **Skydive Desktop Overlay (`@vsforce/next-kit/overlay`)**: `FloatingControlBar`, `AICursorOverlay`, `ScreenAnnotationOverlay`, `ActionConfirmationPill`, `ScreenContextPill`, `LiveSteeringFeed`
+2. **Website Framer Motion (`@vsforce/next-kit/motion`)**: `MotionProvider` (`LazyMotion` + `domAnimation`), `BlurTextReveal`, `WordRotate`, `MagneticButton`, `SpotlightCard`, `AnimatedTabs`, `StaggerGrid`, `StaggerItem`, `ScrollProgressBar`, `InfiniteMarquee`
+3. **Typography & Font Pairings (`@vsforce/next-kit/typography`)**: `FONT_PRESETS` (5 curated pairings: Swiss Minimal, Editorial Tech, Geometric Studio, Soft Humanist, Neo Grotesque), `applyFontPreset`, `DisplayHeading`, `SectionHeading`, `LeadText`, `BodyText`, `MonoLabel`, `KbdShortcut`
+4. **Voice Interaction UI (`@vsforce/next-kit/voice`)**: `useVoiceEngine`, `DesktopAssistantWidget`, `AudioLevelBars`, `MicrophoneButton`, `VoiceStateBadge`, `RealtimeWaveform`, `VoiceAvatar`, `VoiceInteractionPanel`
+5. **AI Chat Interface (`@vsforce/next-kit/chat`)**: `AIChatInterface`, `ChatMessage`, `StreamingText`, `MarkdownRenderer`, `ToolCallCard`, `ThinkingIndicator`, `MessageActions`, `PromptComposer`
+6. **Developer Components (`@vsforce/next-kit/dev`)**: `FileExplorer`, `CodeEditor`, `TerminalPanel`, `DiffViewer`, `CodeGenerationPanel`, `LivePreview`
+7. **AI Agent Components (`@vsforce/next-kit/agent`)**: `AgentCard`, `AgentStatusBadge`, `WorkflowCanvas`, `TaskProgress`, `ToolExecutionTimeline`
 
 ## Quick Start
 

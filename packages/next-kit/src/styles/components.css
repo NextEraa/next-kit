@@ -1178,3 +1178,159 @@
   color: var(--nk-text-primary);
   flex-shrink: 0;
 }
+
+
+/* ==========================================================================
+   6. FRAMER MOTION WEBSITE COMPONENTS & TYPOGRAPHY SYSTEM
+   ========================================================================== */
+.nk-magnetic-btn {
+  will-change: transform;
+}
+
+.nk-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--nk-transition-fast);
+}
+.nk-spotlight-card:hover {
+  border-color: var(--nk-border-default);
+}
+.nk-spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nk-anim-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--nk-radius-full);
+  background: var(--nk-bg-surface);
+  border: 1px solid var(--nk-border-subtle);
+  flex-wrap: wrap;
+}
+.nk-anim-tab {
+  position: relative;
+  padding: 0.42rem 0.9rem;
+  border: 0;
+  border-radius: var(--nk-radius-full);
+  background: transparent;
+  color: var(--nk-text-muted);
+  font-family: var(--nk-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--nk-transition-fast);
+}
+.nk-anim-tab:hover { color: var(--nk-text-primary); }
+.nk-anim-tab--active { color: var(--nk-accent-fg); }
+.nk-anim-tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--nk-radius-full);
+  background: var(--nk-accent);
+  z-index: 0;
+}
+
+.nk-stagger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.nk-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--nk-accent);
+  transform-origin: 0% 50%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.nk-marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  padding: 0.45rem 0;
+}
+.nk-marquee-track {
+  display: inline-flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: nk-marquee-scroll 24s linear infinite;
+}
+.nk-marquee:hover .nk-marquee-track {
+  animation-play-state: paused;
+}
+.nk-marquee-pill {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--nk-radius-full);
+  background: var(--nk-bg-base);
+  border: 1px solid var(--nk-border-subtle);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--nk-text-secondary);
+  white-space: nowrap;
+}
+@keyframes nk-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Curated Typography Scale */
+.nk-type-display {
+  margin: 0;
+  font-family: var(--nk-font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--nk-text-primary);
+  max-width: 18ch;
+}
+.nk-type-h2 {
+  margin: 0;
+  font-family: var(--nk-font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--nk-text-primary);
+}
+.nk-type-lead {
+  margin: 0;
+  font-family: var(--nk-font-sans);
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--nk-text-muted);
+  max-width: 60ch;
+}
+.nk-type-body {
+  margin: 0;
+  font-family: var(--nk-font-sans);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--nk-text-secondary);
+  max-width: 68ch;
+}
+.nk-type-mono {
+  font-family: var(--nk-font-mono);
+  font-size: 0.76rem;
+  color: var(--nk-text-muted);
+}
+.nk-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nk-marquee-track { animation: none; }
+}
