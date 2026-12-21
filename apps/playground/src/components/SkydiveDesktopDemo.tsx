@@ -250,7 +250,6 @@ export const SkydiveDesktopDemo: React.FC<SkydiveDesktopDemoProps> = ({ voice })
         <div className="pg-skydive-footer">
           <LiveSteeringFeed steps={steps} />
           <DesktopAssistantWidget
-            logoSrc="/images/logo.png"
             state={voice.state}
             level={voice.level}
             statusText={

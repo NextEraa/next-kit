@@ -156,7 +156,6 @@ export const App: React.FC = () => {
                 <div className="pg-desktop-stage" data-nk-theme="light">
                   <DesktopAssistantWidget
                     theme="light"
-                    logoSrc="/images/logo.png"
                     state={voice.state}
                     level={voice.level}
                     statusText={voice.state === "idle" ? "Connecting..." : undefined}
@@ -166,7 +165,6 @@ export const App: React.FC = () => {
                 <div className="pg-desktop-stage" data-nk-theme="dark">
                   <DesktopAssistantWidget
                     theme="dark"
-                    logoSrc="/images/logo.png"
                     state={voice.state}
                     level={voice.level}
                     statusText={voice.state === "idle" ? "Connecting..." : undefined}
@@ -235,14 +233,14 @@ export const App: React.FC = () => {
               </Panel>
 
               <div className="pg-grid-2">
-                <VoiceInteractionPanel engine={voice} avatarMode="orb" logoSrc="/images/logo.png" />
+                <VoiceInteractionPanel engine={voice} avatarMode="orb" />
                 <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
                   <Panel padding="md" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
                     <AudioLevelBars bands={voice.bands} columns={14} rows={8} />
                     <RealtimeWaveform bands={voice.bands} state={voice.state} variant="bars" height={60} />
                   </Panel>
                   <Panel padding="md" style={{ display: "flex", alignItems: "center", justifyContent: "space-around", flexWrap: "wrap", gap: "1.25rem" }}>
-                    <VoiceAvatar state={voice.state} level={voice.level} logoSrc="/images/logo.png" size={144} onClick={() => void voice.toggleMic()} />
+                    <VoiceAvatar state={voice.state} level={voice.level} variant="cloud" glyph="pointer" size={144} onClick={() => void voice.toggleMic()} />
                     <MicrophoneButton state={voice.state} level={voice.level} onClick={() => void voice.toggleMic()} />
                   </Panel>
                 </div>

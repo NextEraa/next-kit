@@ -142,7 +142,6 @@ export function OverlayOrb() {
 }`,
         render: () => (
           <DesktopAssistantWidget
-            logoSrc="/images/logo.png"
             state={voice.state}
             level={voice.level}
             statusText={voice.state === "idle" ? "Connecting..." : undefined}
@@ -305,11 +304,11 @@ export function OverlayOrb() {
         description: "Damped, non-clipping audio-reactive orb supporting frosted cloud and minimal ring styles.",
         code: `import { VoiceAvatar } from "@vsforce/next-kit/voice";
 
-<VoiceAvatar logoSrc="/images/logo.png" state="listening" level={0.55} size={140} />
+<VoiceAvatar state="listening" level={0.55} variant="cloud" glyph="pointer" size={140} />
 <VoiceAvatar state="speaking" level={0.65} variant="rings" size={140} />`,
         render: () => (
           <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", flexWrap: "wrap", justifyContent: "center" }}>
-            <VoiceAvatar logoSrc="/images/logo.png" state={voice.state} level={voice.level} size={140} onClick={() => void voice.toggleMic()} />
+            <VoiceAvatar state={voice.state} level={voice.level} variant="cloud" glyph="pointer" size={140} onClick={() => void voice.toggleMic()} />
             <VoiceAvatar state={voice.state} level={voice.level} variant="rings" size={136} onClick={() => void voice.toggleMic()} />
           </div>
         ),
