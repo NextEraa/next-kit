@@ -54,6 +54,7 @@ export const DesktopAssistantWidget: React.FC<DesktopAssistantWidgetProps> = ({
           level={level}
           size={112}
           variant="cloud"
+          glyph="pointer"
           onClick={onToggle}
         />
       </div>

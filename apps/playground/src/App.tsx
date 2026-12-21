@@ -5,6 +5,7 @@ import {
   LayoutGrid,
   MessageSquare,
   Mic,
+  Monitor,
   Moon,
   Play,
   RotateCcw,
@@ -12,6 +13,7 @@ import {
   Sun,
   Volume2,
 } from "lucide-react";
+import { SkydiveDesktopDemo } from "./components/SkydiveDesktopDemo";
 import {
   AIChatInterface,
   AgentCard,
@@ -62,18 +64,19 @@ import {
   MOCK_GENERATED_CODE,
 } from "./data/mockData";
 
-type SectionKey = "overview" | "chat" | "voice" | "dev" | "agent";
+type SectionKey = "overlay" | "overview" | "chat" | "voice" | "dev" | "agent";
 
 const NAV_ITEMS: Array<{ key: SectionKey; label: string; count: number; icon: React.FC<{ size?: number }> }> = [
-  { key: "overview", label: "NextDive Studio", count: 22, icon: LayoutGrid },
+  { key: "overlay", label: "Skydive Overlay", count: 7, icon: Monitor },
+  { key: "overview", label: "Full Studio", count: 29, icon: LayoutGrid },
+  { key: "voice", label: "Voice Interaction", count: 7, icon: Mic },
   { key: "chat", label: "AI Chat Interface", count: 7, icon: MessageSquare },
-  { key: "voice", label: "Voice Interaction", count: 6, icon: Mic },
   { key: "dev", label: "Developer IDE", count: 6, icon: Code2 },
   { key: "agent", label: "AI Agents", count: 5, icon: Bot },
 ];
 
 export const App: React.FC = () => {
-  const [section, setSection] = useState<SectionKey>("overview");
+  const [section, setSection] = useState<SectionKey>("overlay");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
@@ -360,13 +363,15 @@ export function NextDivePanel() {
         <header className="pg-topbar">
           <div>
             <h1 className="pg-title">
-              {section === "overview" && "NextDive Interactive UI Kit"}
-              {section === "chat" && "1. AI Chat Interface"}
-              {section === "voice" && "2. Voice Interaction Lab"}
-              {section === "dev" && "3. Developer IDE Components"}
-              {section === "agent" && "4. AI Agent Components"}
+              {section === "overlay" && "Skydive Desktop Overlay Kit"}
+              {section === "overview" && "NextDive Full Studio"}
+              {section === "chat" && "AI Chat Interface"}
+              {section === "voice" && "Voice Interaction Lab"}
+              {section === "dev" && "Developer IDE Components"}
+              {section === "agent" && "AI Agent Components"}
             </h1>
             <p className="pg-subtitle">
+              {section === "overlay" && "Floating command bar, cloud orb, autonomous AI cursor, on-screen annotations, vision pill, and safety confirmation checkpoints."}
               {section === "overview" && "Modular component library (@vsforce/next-kit) — test live chat streaming, real microphone audio, code preview, and agent workflows."}
               {section === "chat" && "Streaming AI responses, Markdown syntax highlighting, animated tool calling, thinking traces, and message actions."}
               {section === "voice" && "Real Web Audio API microphone input, audio-reactive LED boxes, pulsing mic, orbital avatar, and 60fps waveform."}
@@ -403,6 +408,40 @@ export function NextDivePanel() {
             </button>
           </div>
         </header>
+
+        {/* ===================== SKYDIVE DESKTOP OVERLAY ===================== */}
+        {section === "overlay" && (
+          <>
+            <SkydiveDesktopDemo voice={voice} />
+
+            <div>
+              <div className="pg-section-head">
+                <h2>Floating Cloud Orb — Light vs Dark Side-by-Side</h2>
+                <Badge tone="neutral">DesktopAssistantWidget</Badge>
+              </div>
+              <div className="pg-grid-2">
+                <div className="pg-desktop-stage" data-nk-theme="light">
+                  <DesktopAssistantWidget
+                    theme="light"
+                    state={voice.state}
+                    level={voice.level}
+                    statusText={voice.state === "idle" ? "Connecting..." : undefined}
+                    onToggle={() => void voice.toggleMic()}
+                  />
+                </div>
+                <div className="pg-desktop-stage" data-nk-theme="dark">
+                  <DesktopAssistantWidget
+                    theme="dark"
+                    state={voice.state}
+                    level={voice.level}
+                    statusText={voice.state === "idle" ? "Connecting..." : undefined}
+                    onToggle={() => void voice.toggleMic()}
+                  />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
 
         {/* ===================== OVERVIEW / FULL STUDIO ===================== */}
         {section === "overview" && (

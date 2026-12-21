@@ -10,6 +10,8 @@ export interface VoiceAvatarProps {
   size?: number;
   /** Visual style: soft floating cloud blob (desktop) or minimal concentric rings */
   variant?: "cloud" | "rings";
+  /** Center icon glyph: microphone or Skydive-style directional pointer */
+  glyph?: "mic" | "pointer";
   onClick?: () => void;
   className?: string;
 }
@@ -23,6 +25,7 @@ export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
   level = 0,
   size = 160,
   variant = "cloud",
+  glyph = "mic",
   onClick,
   className,
 }) => {
@@ -215,6 +218,15 @@ export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
           <Loader2 size={Math.round(size * 0.17)} className="nk-spin" />
         ) : state === "speaking" ? (
           <Volume2 size={Math.round(size * 0.17)} />
+        ) : glyph === "pointer" ? (
+          <svg
+            width={Math.round(size * 0.22)}
+            height={Math.round(size * 0.22)}
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M5.2 4.6c-.9-.4-1.8.4-1.5 1.3l3.6 12.1c.3 1 1.7 1.1 2.2.2l2.9-4.7 5.2-1.8c1-.3 1.1-1.7.2-2.1L5.2 4.6z" />
+          </svg>
         ) : (
           <Mic size={Math.round(size * 0.17)} />
         )}

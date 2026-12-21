@@ -35,6 +35,11 @@
       "import": "./dist/agent/index.js",
       "require": "./dist/agent/index.cjs"
     },
+    "./overlay": {
+      "types": "./dist/overlay/index.d.ts",
+      "import": "./dist/overlay/index.js",
+      "require": "./dist/overlay/index.cjs"
+    },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css"
   },

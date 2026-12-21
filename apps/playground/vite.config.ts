@@ -11,6 +11,7 @@ export default defineConfig({
       "@vsforce/next-kit/voice": resolve(__dirname, "../../packages/next-kit/src/voice/index.ts"),
       "@vsforce/next-kit/dev": resolve(__dirname, "../../packages/next-kit/src/dev/index.ts"),
       "@vsforce/next-kit/agent": resolve(__dirname, "../../packages/next-kit/src/agent/index.ts"),
+      "@vsforce/next-kit/overlay": resolve(__dirname, "../../packages/next-kit/src/overlay/index.ts"),
       "@vsforce/next-kit": resolve(__dirname, "../../packages/next-kit/src/index.ts"),
     },
   },

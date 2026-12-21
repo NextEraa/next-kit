@@ -7,6 +7,7 @@ export default defineConfig({
     "voice/index": "src/voice/index.ts",
     "dev/index": "src/dev/index.ts",
     "agent/index": "src/agent/index.ts",
+    "overlay/index": "src/overlay/index.ts",
   },
   format: ["esm", "cjs"],
   dts: true,

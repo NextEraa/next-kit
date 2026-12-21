@@ -2,14 +2,19 @@ import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
+  AICursorOverlay,
+  ActionConfirmationPill,
   AgentCard,
   AgentStatusBadge,
   AudioLevelBars,
   DesktopAssistantWidget,
   DiffViewer,
   FileExplorer,
+  FloatingControlBar,
   MarkdownRenderer,
   MicrophoneButton,
+  ScreenAnnotationOverlay,
+  ScreenContextPill,
   TaskProgress,
   TerminalPanel,
   ThinkingIndicator,
@@ -130,5 +135,27 @@ describe("@vsforce/next-kit component library", () => {
     expect(screen.getByText("1/2 · 50%")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Trigger/i }));
     expect(onSelectNode).toHaveBeenCalledOnce();
+  });
+
+  it("renders Skydive Desktop Overlay components (ControlBar, Cursor, Annotations, Confirmation, Context)", () => {
+    const onApprove = vi.fn();
+    const onDeny = vi.fn();
+    render(
+      <div>
+        <FloatingControlBar state="listening" mode="act" />
+        <ScreenContextPill windowTitle="VS Code" sharing />
+        <AICursorOverlay x={50} y={50} label="Clicking Save" />
+        <ScreenAnnotationOverlay
+          annotations={[{ id: "a1", x: 10, y: 10, width: 20, height: 10, label: "Click here", step: 1 }]}
+        />
+        <ActionConfirmationPill title="Delete file?" onApprove={onApprove} onDeny={onDeny} />
+      </div>
+    );
+
+    expect(screen.getByText("Viewing: VS Code")).toBeInTheDocument();
+    expect(screen.getByText("Clicking Save")).toBeInTheDocument();
+    expect(screen.getByText("Click here")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Allow/i }));
+    expect(onApprove).toHaveBeenCalledOnce();
   });
 });
