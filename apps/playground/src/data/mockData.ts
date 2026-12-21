@@ -97,35 +97,32 @@ export default function Home() {
         display: grid;
         place-items: center;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-        color: #f3f1fb;
-        background:
-          radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.16), transparent 58%),
-          #161326;
+        color: #f4f4f5;
+        background: #0f0f12;
       }
       .card {
         text-align: center;
         padding: 34px 28px;
         border-radius: 18px;
-        background: #1B182C;
-        border: 1px solid rgba(214, 206, 255, 0.1);
-        box-shadow: 0 12px 32px rgba(10, 8, 20, 0.35);
+        background: #16161a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
         max-width: 360px;
       }
       .logo {
         width: 44px; height: 44px; margin: 0 auto 14px;
         border-radius: 12px; display: grid; place-items: center;
         font-weight: 700; font-size: 20px;
-        background: linear-gradient(145deg, #9d74f8, #7c3aed);
-        box-shadow: 0 6px 18px rgba(139, 92, 246, 0.28);
+        color: #09090b;
+        background: #f4f4f5;
       }
       h1 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 8px; }
-      h1 span { color: #c4b5fd; }
-      p { font-size: 13px; color: #a8a2c4; margin-bottom: 18px; line-height: 1.55; }
+      h1 span { color: #a1a1aa; }
+      p { font-size: 13px; color: #8b8b96; margin-bottom: 18px; line-height: 1.55; }
       button {
-        padding: 9px 20px; border-radius: 10px; border: 0;
-        color: #fff; font-weight: 500; cursor: pointer;
-        background: #8B5CF6;
-        box-shadow: 0 4px 14px rgba(139, 92, 246, 0.25);
+        padding: 9px 20px; border-radius: 999px; border: 0;
+        color: #09090b; font-weight: 600; cursor: pointer;
+        background: #f4f4f5;
       }
     </style>
   </head>

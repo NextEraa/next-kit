@@ -84,7 +84,7 @@ export const WorkflowCanvas: React.FC<WorkflowCanvasProps> = ({
                   key={edge.id}
                   d={d}
                   fill="none"
-                  stroke={edge.active ? "#8B5CF6" : "rgba(167, 139, 250, 0.28)"}
+                  stroke={edge.active ? "var(--nk-text-primary)" : "var(--nk-border-default)"}
                   strokeWidth={edge.active ? 2.4 : 1.6}
                   className={edge.active ? "nk-edge-active" : undefined}
                 />

@@ -1,6 +1,6 @@
 # next-kit
 
-Modular React + TypeScript UI component library and interactive showcase built for **NextDive** — styled around **Deep Space (`#1B182C`)** and **Neon Purple (`#8B5CF6`)**.
+Modular React + TypeScript UI component library and interactive showcase built for **NextDive** — featuring soft monochrome **Light (`#FFFFFF`)** and **Dark (`#0B0B0D`)** themes (`data-nk-theme="light" | "dark"`).
 
 ## Packages
 

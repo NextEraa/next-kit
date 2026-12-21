@@ -97,7 +97,7 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
         style={{
           display: "flex",
           justifyContent: "center",
-          background: "#0b0916",
+          background: "var(--nk-bg-code)",
           padding: viewport === "desktop" ? 0 : "0.75rem",
         }}
       >
@@ -112,7 +112,7 @@ export const LivePreview: React.FC<LivePreviewProps> = ({
             height,
             border: viewport === "desktop" ? 0 : "1px solid var(--nk-border-default)",
             borderRadius: viewport === "desktop" ? 0 : "var(--nk-radius-md)",
-            background: "#1B182C",
+            background: "var(--nk-bg-base)",
             transition: "width 220ms ease",
           }}
         />

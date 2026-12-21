@@ -5,6 +5,7 @@ import {
   AgentCard,
   AgentStatusBadge,
   AudioLevelBars,
+  DesktopAssistantWidget,
   DiffViewer,
   FileExplorer,
   MarkdownRenderer,
@@ -49,10 +50,12 @@ describe("@vsforce/next-kit component library", () => {
         <VoiceStateBadge state="listening" liveMic />
         <MicrophoneButton state="listening" level={0.65} onClick={onClick} />
         <AudioLevelBars bands={[0.2, 0.5, 0.8, 0.4]} columns={8} rows={6} />
+        <DesktopAssistantWidget state="thinking" statusText="Connecting..." level={0.4} theme="light" />
       </div>
     );
 
     expect(screen.getByText("Listening (Live Mic)")).toBeInTheDocument();
+    expect(screen.getByText("Connecting...")).toBeInTheDocument();
     expect(screen.getByRole("meter", { name: "Audio level meter" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Toggle microphone" }));
     expect(onClick).toHaveBeenCalledOnce();

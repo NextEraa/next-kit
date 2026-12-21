@@ -1,13 +1,15 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bot,
   Code2,
   LayoutGrid,
   MessageSquare,
   Mic,
+  Moon,
   Play,
   RotateCcw,
   Sparkles,
+  Sun,
   Volume2,
 } from "lucide-react";
 import {
@@ -18,6 +20,7 @@ import {
   Badge,
   CodeEditor,
   CodeGenerationPanel,
+  DesktopAssistantWidget,
   DiffViewer,
   FileExplorer,
   LivePreview,
@@ -71,6 +74,11 @@ const NAV_ITEMS: Array<{ key: SectionKey; label: string; count: number; icon: Re
 
 export const App: React.FC = () => {
   const [section, setSection] = useState<SectionKey>("overview");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-nk-theme", theme);
+  }, [theme]);
 
   // Shared live Voice Engine (Real Mic + SpeechSynthesis + FFT bands!)
   const voice = useVoiceEngine({ bandCount: 24, sensitivity: 1.5, lang: "tr-TR" });
@@ -300,7 +308,7 @@ export function NextDivePanel() {
           <div className="pg-brand-mark" aria-hidden="true">N</div>
           <div>
             <div style={{ fontFamily: "var(--nk-font-display)", fontWeight: 700, fontSize: "1.02rem" }}>
-              NextDive <span style={{ color: "var(--nk-accent-bright)" }}>Kit</span>
+              NextDive <span style={{ color: "var(--nk-text-muted)" }}>Kit</span>
             </div>
             <div style={{ fontSize: "0.72rem", color: "var(--nk-text-muted)" }}>@vsforce/next-kit v0.1</div>
           </div>
@@ -329,28 +337,21 @@ export function NextDivePanel() {
 
         <div className="pg-swatch-row">
           <div style={{ fontWeight: 600, color: "var(--nk-text-primary)", marginBottom: "0.15rem" }}>
-            Brand Palette Tokens
+            Theme System
           </div>
           <div className="pg-swatch">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
-              <span className="pg-swatch-chip" style={{ background: "#8B5CF6" }} />
-              Neon Purple
+              <span className="pg-swatch-chip" style={{ background: "#0B0B0D" }} />
+              Soft Black
             </span>
-            <code style={{ fontFamily: "var(--nk-font-mono)", color: "var(--nk-purple-300)" }}>#8B5CF6</code>
+            <code style={{ fontFamily: "var(--nk-font-mono)", color: "var(--nk-text-muted)" }}>#0B0B0D</code>
           </div>
           <div className="pg-swatch">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
-              <span className="pg-swatch-chip" style={{ background: "#1B182C" }} />
-              Deep Space
+              <span className="pg-swatch-chip" style={{ background: "#FFFFFF" }} />
+              Soft White
             </span>
-            <code style={{ fontFamily: "var(--nk-font-mono)", color: "var(--nk-text-muted)" }}>#1B182C</code>
-          </div>
-          <div className="pg-swatch">
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
-              <span className="pg-swatch-chip" style={{ background: "#C4B5FD" }} />
-              Soft Lilac
-            </span>
-            <code style={{ fontFamily: "var(--nk-font-mono)", color: "var(--nk-purple-300)" }}>#C4B5FD</code>
+            <code style={{ fontFamily: "var(--nk-font-mono)", color: "var(--nk-text-muted)" }}>#FFFFFF</code>
           </div>
         </div>
       </aside>
@@ -375,6 +376,22 @@ export function NextDivePanel() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
+            <div className="pg-theme-toggle" role="group" aria-label="Theme switcher">
+              <button
+                type="button"
+                className={`pg-theme-btn ${theme === "light" ? "pg-theme-btn--active" : ""}`}
+                onClick={() => setTheme("light")}
+              >
+                <Sun size={13} /> Light
+              </button>
+              <button
+                type="button"
+                className={`pg-theme-btn ${theme === "dark" ? "pg-theme-btn--active" : ""}`}
+                onClick={() => setTheme("dark")}
+              >
+                <Moon size={13} /> Dark
+              </button>
+            </div>
             <VoiceStateBadge state={voice.state} liveMic={voice.micActive} />
             <button
               type="button"
@@ -390,6 +407,33 @@ export function NextDivePanel() {
         {/* ===================== OVERVIEW / FULL STUDIO ===================== */}
         {section === "overview" && (
           <>
+            <div>
+              <div className="pg-section-head">
+                <h2>Desktop Voice Assistant Overlay (Light &amp; Dark Side-by-Side)</h2>
+                <Badge tone="neutral">DesktopAssistantWidget</Badge>
+              </div>
+              <div className="pg-grid-2">
+                <div className="pg-desktop-stage" data-nk-theme="light">
+                  <DesktopAssistantWidget
+                    theme="light"
+                    state={voice.state}
+                    level={voice.level}
+                    statusText={voice.state === "idle" ? "Connecting..." : undefined}
+                    onToggle={() => void voice.toggleMic()}
+                  />
+                </div>
+                <div className="pg-desktop-stage" data-nk-theme="dark">
+                  <DesktopAssistantWidget
+                    theme="dark"
+                    state={voice.state}
+                    level={voice.level}
+                    statusText={voice.state === "idle" ? "Connecting..." : undefined}
+                    onToggle={() => void voice.toggleMic()}
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className="pg-grid-2">
               <AIChatInterface
                 messages={messages}
@@ -610,12 +654,31 @@ export function NextDivePanel() {
                     step={0.1}
                     value={voice.sensitivity}
                     onChange={(e) => voice.setSensitivity(Number(e.target.value))}
-                    style={{ accentColor: "#8B5CF6" }}
+                    style={{ accentColor: "var(--nk-accent)" }}
                   />
                   <Badge tone="info">{Math.round(voice.level * 100)}%</Badge>
                 </label>
               </div>
             </Panel>
+
+            <div className="pg-grid-2">
+              <div className="pg-desktop-stage" data-nk-theme="light">
+                <DesktopAssistantWidget
+                  theme="light"
+                  state={voice.state}
+                  level={voice.level}
+                  onToggle={() => void voice.toggleMic()}
+                />
+              </div>
+              <div className="pg-desktop-stage" data-nk-theme="dark">
+                <DesktopAssistantWidget
+                  theme="dark"
+                  state={voice.state}
+                  level={voice.level}
+                  onToggle={() => void voice.toggleMic()}
+                />
+              </div>
+            </div>
 
             <div className="pg-grid-2">
               <VoiceInteractionPanel engine={voice} avatarMode="orb" />

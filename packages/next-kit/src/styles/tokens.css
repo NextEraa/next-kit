@@ -1,76 +1,70 @@
 /* ==========================================================================
-   @vsforce/next-kit — Soft Dark Theme Token System
-   Brand Core: Deep Space (#1B182C) + Neon Purple (#8B5CF6)
+   @vsforce/next-kit — Soft Monochrome Dual-Theme Token System
+   Themes: Dark (Black) & Light (White) — Zero Purple, Pure Soft Craft
    ========================================================================== */
 
-:root {
-  /* Layer 1: Primitive Palette (Soft Matte Deep Space + Tonal Violet) */
-  --nk-space-950: #12101f;
-  --nk-space-900: #161326;
-  --nk-space-800: #1b182c; /* Deep Space — primary background */
-  --nk-space-750: #201c34;
-  --nk-space-700: #26223d;
-  --nk-space-600: #302b4b;
-  --nk-space-500: #433c66;
+:root,
+[data-nk-theme="dark"] {
+  color-scheme: dark;
 
-  --nk-purple-200: #ddd6fe;
-  --nk-purple-300: #c4b5fd;
-  --nk-purple-400: #a78bfa;
-  --nk-purple-500: #8b5cf6; /* Neon Purple — primary accent */
-  --nk-purple-600: #7c3aed;
+  /* Surfaces — Soft Matte Black */
+  --nk-bg-canvas: #0b0b0d;
+  --nk-bg-base: #131316;
+  --nk-bg-surface: #1a1a1f;
+  --nk-bg-elevated: #222228;
+  --nk-bg-code: #0f0f12;
+  --nk-bg-hover: rgba(255, 255, 255, 0.06);
+  --nk-bg-active: rgba(255, 255, 255, 0.11);
 
-  /* Soft muted semantic accents (calm, never harsh neon) */
-  --nk-mint-400: #6ee7b7;
-  --nk-amber-300: #fcd34d;
-  --nk-rose-300: #fda4af;
-  --nk-sky-300: #93c5fd;
+  /* Monochrome Primary Accent */
+  --nk-accent: #f4f4f5;
+  --nk-accent-fg: #09090b;
+  --nk-accent-bright: #ffffff;
+  --nk-accent-soft: #d4d4d8;
+  --nk-accent-muted: rgba(255, 255, 255, 0.1);
 
-  --nk-ink-50: #f3f1fb;
-  --nk-ink-200: #cfcae6;
-  --nk-ink-300: #a8a2c4;
-  --nk-ink-400: #827b9f;
-  --nk-ink-500: #5f597a;
+  /* Typography */
+  --nk-text-primary: #f4f4f5;
+  --nk-text-secondary: #d4d4d8;
+  --nk-text-muted: #8b8b96;
+  --nk-text-subtle: #5c5c66;
 
-  /* Layer 2: Semantic Tokens */
-  --nk-bg-canvas: var(--nk-space-950);
-  --nk-bg-base: var(--nk-space-800);
-  --nk-bg-surface: var(--nk-space-750);
-  --nk-bg-elevated: var(--nk-space-700);
-  --nk-bg-hover: rgba(167, 139, 250, 0.08);
-  --nk-bg-active: rgba(139, 92, 246, 0.16);
+  /* Hairline Borders */
+  --nk-border-subtle: rgba(255, 255, 255, 0.075);
+  --nk-border-default: rgba(255, 255, 255, 0.13);
+  --nk-border-accent: rgba(255, 255, 255, 0.28);
 
-  --nk-accent: var(--nk-purple-500);
-  --nk-accent-bright: var(--nk-purple-400);
-  --nk-accent-soft: var(--nk-purple-300);
-  --nk-accent-strong: var(--nk-purple-600);
-  --nk-accent-muted: rgba(139, 92, 246, 0.12);
-  --nk-accent-cyan: var(--nk-purple-300);
+  /* Soft Muted Semantic Statuses */
+  --nk-status-success: #4ade80;
+  --nk-status-warning: #fbbf24;
+  --nk-status-error: #f87171;
+  --nk-status-info: #93c5fd;
 
-  --nk-text-primary: var(--nk-ink-50);
-  --nk-text-secondary: var(--nk-ink-200);
-  --nk-text-muted: var(--nk-ink-400);
-  --nk-text-subtle: var(--nk-ink-500);
+  /* Audio / Voice Visualizer Tokens (Dark) */
+  --nk-wave-edge: rgba(255, 255, 255, 0.16);
+  --nk-wave-mid: rgba(228, 228, 231, 0.72);
+  --nk-wave-peak: #ffffff;
+  --nk-orb-fill-1: #27272e;
+  --nk-orb-fill-2: #16161a;
+  --nk-orb-stroke: rgba(255, 255, 255, 0.28);
+  --nk-orb-cloud-1: rgba(212, 218, 232, 0.24);
+  --nk-orb-cloud-2: rgba(148, 163, 184, 0.14);
+  --nk-eq-off: rgba(255, 255, 255, 0.08);
+  --nk-eq-low: rgba(255, 255, 255, 0.34);
+  --nk-eq-mid: rgba(255, 255, 255, 0.66);
+  --nk-eq-high: #ffffff;
 
-  --nk-border-subtle: rgba(214, 206, 255, 0.07);
-  --nk-border-default: rgba(214, 206, 255, 0.12);
-  --nk-border-accent: rgba(139, 92, 246, 0.34);
+  /* Soft Monochrome-Friendly Syntax Tokens (Dark) */
+  --nk-syn-keyword: #e4e4e7;
+  --nk-syn-string: #a7f3d0;
+  --nk-syn-number: #fde68a;
+  --nk-syn-function: #bfdbfe;
+  --nk-syn-type: #cbd5e1;
+  --nk-syn-comment: #6b6b76;
+  --nk-syn-operator: #d4d4d8;
+  --nk-syn-tag: #93c5fd;
 
-  --nk-status-success: var(--nk-mint-400);
-  --nk-status-warning: var(--nk-amber-300);
-  --nk-status-error: var(--nk-rose-300);
-  --nk-status-info: var(--nk-sky-300);
-
-  /* Soft Pastel-Dark Syntax Tokens */
-  --nk-syn-keyword: #c4b5fd;
-  --nk-syn-string: #93c5fd;
-  --nk-syn-number: #fcd34d;
-  --nk-syn-function: #a78bfa;
-  --nk-syn-type: #6ee7b7;
-  --nk-syn-comment: #666084;
-  --nk-syn-operator: #cfcae6;
-  --nk-syn-tag: #f0abfc;
-
-  /* Layer 3: Component & Layout Tokens */
+  /* Typography & Radii */
   --nk-font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --nk-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --nk-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -78,13 +72,78 @@
   --nk-radius-sm: 8px;
   --nk-radius-md: 12px;
   --nk-radius-lg: 16px;
-  --nk-radius-xl: 20px;
+  --nk-radius-xl: 22px;
   --nk-radius-full: 9999px;
 
-  --nk-shadow-panel: 0 8px 24px rgba(10, 8, 20, 0.28);
-  --nk-shadow-glow: 0 0 0 1px rgba(139, 92, 246, 0.22), 0 10px 28px rgba(10, 8, 20, 0.32);
-  --nk-shadow-glow-strong: 0 0 0 1px rgba(139, 92, 246, 0.35), 0 12px 32px rgba(139, 92, 246, 0.14);
+  --nk-shadow-panel: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --nk-shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.42);
+  --nk-shadow-pill: 0 8px 24px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
 
   --nk-transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
   --nk-transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-nk-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces — Soft Pure White */
+  --nk-bg-canvas: #f5f5f7;
+  --nk-bg-base: #ffffff;
+  --nk-bg-surface: #f4f4f6;
+  --nk-bg-elevated: #ececef;
+  --nk-bg-code: #f8f8fa;
+  --nk-bg-hover: rgba(0, 0, 0, 0.045);
+  --nk-bg-active: rgba(0, 0, 0, 0.08);
+
+  /* Monochrome Primary Accent */
+  --nk-accent: #18181b;
+  --nk-accent-fg: #ffffff;
+  --nk-accent-bright: #09090b;
+  --nk-accent-soft: #3f3f46;
+  --nk-accent-muted: rgba(24, 24, 27, 0.08);
+
+  /* Typography */
+  --nk-text-primary: #18181b;
+  --nk-text-secondary: #3f3f46;
+  --nk-text-muted: #71717a;
+  --nk-text-subtle: #a1a1aa;
+
+  /* Hairline Borders */
+  --nk-border-subtle: rgba(24, 24, 27, 0.08);
+  --nk-border-default: rgba(24, 24, 27, 0.14);
+  --nk-border-accent: rgba(24, 24, 27, 0.32);
+
+  /* Soft Semantic Statuses (Light-safe contrast) */
+  --nk-status-success: #16a34a;
+  --nk-status-warning: #d97706;
+  --nk-status-error: #dc2626;
+  --nk-status-info: #2563eb;
+
+  /* Audio / Voice Visualizer Tokens (Light) */
+  --nk-wave-edge: rgba(24, 24, 27, 0.12);
+  --nk-wave-mid: rgba(24, 24, 27, 0.55);
+  --nk-wave-peak: #18181b;
+  --nk-orb-fill-1: #ffffff;
+  --nk-orb-fill-2: #e4e7ef;
+  --nk-orb-stroke: rgba(24, 24, 27, 0.14);
+  --nk-orb-cloud-1: rgba(148, 163, 184, 0.45);
+  --nk-orb-cloud-2: rgba(203, 213, 225, 0.65);
+  --nk-eq-off: rgba(24, 24, 27, 0.08);
+  --nk-eq-low: rgba(24, 24, 27, 0.32);
+  --nk-eq-mid: rgba(24, 24, 27, 0.62);
+  --nk-eq-high: #18181b;
+
+  /* Clean Light Syntax Tokens */
+  --nk-syn-keyword: #18181b;
+  --nk-syn-string: #047857;
+  --nk-syn-number: #b45309;
+  --nk-syn-function: #1d4ed8;
+  --nk-syn-type: #475569;
+  --nk-syn-comment: #9ca3af;
+  --nk-syn-operator: #3f3f46;
+  --nk-syn-tag: #2563eb;
+
+  --nk-shadow-panel: 0 4px 20px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04);
+  --nk-shadow-glow: 0 0 0 1px rgba(24, 24, 27, 0.12), 0 10px 28px rgba(24, 24, 27, 0.08);
+  --nk-shadow-pill: 0 8px 24px rgba(24, 24, 27, 0.1), 0 1px 3px rgba(24, 24, 27, 0.06);
 }

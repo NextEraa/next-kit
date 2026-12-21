@@ -16,7 +16,7 @@ export const RealtimeWaveform: React.FC<RealtimeWaveformProps> = ({
   waveform,
   state = "idle",
   variant = "bars",
-  height = 64,
+  height = 60,
   className,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -28,6 +28,11 @@ export const RealtimeWaveform: React.FC<RealtimeWaveformProps> = ({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const styles = getComputedStyle(canvas);
+    const edgeColor = styles.getPropertyValue("--nk-wave-edge").trim() || "rgba(255,255,255,0.16)";
+    const midColor = styles.getPropertyValue("--nk-wave-mid").trim() || "rgba(228,228,231,0.7)";
+    const peakColor = styles.getPropertyValue("--nk-wave-peak").trim() || "#ffffff";
+
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = canvas.clientWidth || 320;
     canvas.width = width * dpr;
@@ -37,13 +42,12 @@ export const RealtimeWaveform: React.FC<RealtimeWaveformProps> = ({
     ctx.clearRect(0, 0, width, height);
     const midY = height / 2;
 
-    // Soft monochrome lavender-violet gradient (calm dark theme, no harsh neon cyan)
     const grad = ctx.createLinearGradient(0, 0, width, 0);
-    grad.addColorStop(0, "rgba(139, 92, 246, 0.18)");
-    grad.addColorStop(0.25, "rgba(139, 92, 246, 0.72)");
-    grad.addColorStop(0.5, "#C4B5FD");
-    grad.addColorStop(0.75, "rgba(139, 92, 246, 0.72)");
-    grad.addColorStop(1, "rgba(139, 92, 246, 0.18)");
+    grad.addColorStop(0, edgeColor);
+    grad.addColorStop(0.25, midColor);
+    grad.addColorStop(0.5, peakColor);
+    grad.addColorStop(0.75, midColor);
+    grad.addColorStop(1, edgeColor);
 
     if (variant === "line" && waveform && waveform.length > 0) {
       ctx.beginPath();
@@ -63,7 +67,7 @@ export const RealtimeWaveform: React.FC<RealtimeWaveformProps> = ({
       return;
     }
 
-    const barCount = 36;
+    const barCount = 34;
     const gap = 4;
     const barW = Math.max(2.5, (width - gap * (barCount - 1)) / barCount);
 

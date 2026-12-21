@@ -74,7 +74,7 @@ export const ToolExecutionTimeline: React.FC<ToolExecutionTimelineProps> = ({
                       <span style={{ fontSize: "0.7rem", color: "var(--nk-text-muted)", fontFamily: "var(--nk-font-mono)" }}>
                         {ev.timestamp}
                       </span>
-                      <div style={{ width: 90, height: 4, borderRadius: 99, background: "rgba(167,139,250,0.14)", overflow: "hidden" }}>
+                      <div style={{ width: 90, height: 4, borderRadius: 99, background: "var(--nk-bg-elevated)", overflow: "hidden" }}>
                         <div style={{ width: `${barPct}%`, height: "100%", background: ev.status === "error" ? "var(--nk-status-error)" : "var(--nk-accent)" }} />
                       </div>
                       {typeof ev.durationMs === "number" && (

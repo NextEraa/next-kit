@@ -8,18 +8,21 @@ export interface VoiceAvatarProps {
   /** Normalized 0..1 audio level */
   level?: number;
   size?: number;
+  /** Visual style: soft floating cloud blob (desktop) or minimal concentric rings */
+  variant?: "cloud" | "rings";
   onClick?: () => void;
   className?: string;
 }
 
 /**
- * Soft, damped orbital voice orb — strictly bounded inside its canvas so it
- * never clips or scatters even at peak microphone volume.
+ * Soft, monochrome Light/Dark-aware Voice AI Avatar.
+ * Strictly bounded inside its canvas with damped smoothing so it never clips or scatters.
  */
 export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
   state,
   level = 0,
-  size = 188,
+  size = 160,
+  variant = "cloud",
   onClick,
   className,
 }) => {
@@ -46,109 +49,136 @@ export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
       rafId = window.requestAnimationFrame(render);
       const t = now / 1000;
 
-      // Smooth exponential damping prevents jarring jumps / scattering when speaking
       const target = targetLevelRef.current;
       const rate = target > smoothLevelRef.current ? 0.16 : 0.08;
       smoothLevelRef.current += (target - smoothLevelRef.current) * rate;
       const lvl = smoothLevelRef.current;
       const st = stateRef.current;
 
+      // Detect active light/dark theme dynamically from DOM
+      const rootTheme =
+        canvas.closest("[data-nk-theme]")?.getAttribute("data-nk-theme") ??
+        document.documentElement.getAttribute("data-nk-theme") ??
+        "dark";
+      const isLight = rootTheme === "light";
+
       ctx.clearRect(0, 0, size, size);
       const cx = size / 2;
       const cy = size / 2;
+      const maxSafeR = size * 0.44;
 
-      // Strict safe geometry budget: outer stroke NEVER exceeds maxSafeR (45% of size)
-      const maxSafeR = size * 0.45;
-      const coreR = size * 0.235;
-      const baseWaveR = size * 0.315;
-      const maxAllowedWaveAmp = Math.max(4, maxSafeR - baseWaveR - 5);
+      if (variant === "cloud") {
+        // Soft frosted scalloped cloud-orb (inspired by modern desktop assistants)
+        const baseR = size * 0.31;
+        const speed = st === "thinking" ? 1.5 : st === "speaking" ? 1.25 : st === "listening" ? 1.0 : 0.42;
+        const lobeAmp = Math.min(maxSafeR - baseR - 2, (st === "idle" ? 3.5 : 5.5) + lvl * (size * 0.055));
 
-      // Soft ambient lavender bloom
-      const haloR = Math.min(size * 0.48, baseWaveR + 14 + lvl * 12);
-      const halo = ctx.createRadialGradient(cx, cy, coreR * 0.3, cx, cy, haloR);
-      halo.addColorStop(0, `rgba(139, 92, 246, ${(0.22 + lvl * 0.14).toFixed(3)})`);
-      halo.addColorStop(0.55, `rgba(139, 92, 246, ${(0.08 + lvl * 0.05).toFixed(3)})`);
-      halo.addColorStop(1, "rgba(27, 24, 44, 0)");
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
-      ctx.fill();
+        const drawScallop = (radiusOffset: number, phaseOffset: number, lobes: number) => {
+          ctx.beginPath();
+          const steps = 120;
+          for (let i = 0; i <= steps; i++) {
+            const theta = (i / steps) * Math.PI * 2;
+            const wave =
+              Math.sin(theta * lobes + t * speed + phaseOffset) * lobeAmp * 0.72 +
+              Math.cos(theta * (lobes - 2) - t * speed * 0.6 + phaseOffset) * lobeAmp * 0.28;
+            const r = Math.min(maxSafeR, baseR + radiusOffset + wave);
+            const x = cx + Math.cos(theta) * r;
+            const y = cy + Math.sin(theta) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+        };
 
-      // Delicate, soft tonal violet orbital waves (bounded & silk-smooth)
-      const strands = 7;
-      const speed =
-        st === "thinking" ? 1.55 : st === "speaking" ? 1.35 : st === "listening" ? 1.05 : 0.45;
-      const rawAmp =
-        st === "idle"
-          ? 2.2 + lvl * 3.5
-          : 3.5 + lvl * (maxAllowedWaveAmp * 0.82);
-      const amp = Math.min(maxAllowedWaveAmp * 0.85, rawAmp);
+        // Outer soft frosted mist cloud
+        drawScallop(4 + lvl * 4, 0, 7);
+        const outerGrad = ctx.createRadialGradient(
+          cx - baseR * 0.3,
+          cy - baseR * 0.35,
+          baseR * 0.1,
+          cx,
+          cy,
+          maxSafeR
+        );
+        if (isLight) {
+          outerGrad.addColorStop(0, "rgba(235, 241, 250, 0.96)");
+          outerGrad.addColorStop(0.6, "rgba(176, 196, 224, 0.85)");
+          outerGrad.addColorStop(1, "rgba(130, 152, 188, 0.55)");
+        } else {
+          outerGrad.addColorStop(0, "rgba(255, 255, 255, 0.28)");
+          outerGrad.addColorStop(0.55, "rgba(186, 198, 218, 0.18)");
+          outerGrad.addColorStop(1, "rgba(120, 132, 154, 0.08)");
+        }
+        ctx.fillStyle = outerGrad;
+        ctx.fill();
 
-      for (let s = 0; s < strands; s++) {
-        const frac = s / (strands - 1);
-        const phase = t * speed + s * 0.48;
-        const rSpread = (frac - 0.5) * 8;
+        // Second gentle counter-rotating cloud layer for depth
+        drawScallop(0, 1.4, 6);
+        const innerGrad = ctx.createRadialGradient(
+          cx - baseR * 0.2,
+          cy - baseR * 0.2,
+          2,
+          cx,
+          cy,
+          baseR + 6
+        );
+        if (isLight) {
+          innerGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+          innerGrad.addColorStop(0.65, "rgba(203, 216, 236, 0.88)");
+          innerGrad.addColorStop(1, "rgba(154, 174, 206, 0.72)");
+        } else {
+          innerGrad.addColorStop(0, "rgba(244, 244, 248, 0.26)");
+          innerGrad.addColorStop(0.65, "rgba(190, 200, 220, 0.16)");
+          innerGrad.addColorStop(1, "rgba(42, 42, 50, 0.55)");
+        }
+        ctx.fillStyle = innerGrad;
+        ctx.fill();
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = isLight ? "rgba(255, 255, 255, 0.75)" : "rgba(255, 255, 255, 0.22)";
+        ctx.stroke();
+        return;
+      }
 
+      // Minimal concentric soft rings mode (also strictly bounded!)
+      const coreR = size * 0.23;
+      const baseWaveR = size * 0.31;
+      const maxAmp = Math.max(4, maxSafeR - baseWaveR - 4);
+      const amp = Math.min(maxAmp * 0.85, (st === "idle" ? 2 : 3.5) + lvl * maxAmp * 0.8);
+      const speed = st === "thinking" ? 1.5 : st === "speaking" ? 1.25 : 0.95;
+
+      for (let s = 0; s < 5; s++) {
+        const frac = s / 4;
         ctx.beginPath();
-        const steps = 96;
-        for (let i = 0; i <= steps; i++) {
-          const theta = (i / steps) * Math.PI * 2;
-          const wave =
-            Math.sin(theta * 3 + phase) * amp * 0.65 +
-            Math.cos(theta * 2 - phase * 0.65) * amp * 0.35;
-          // Hard safety clamp so ribbons remain gracefully inside bounds
-          const r = Math.min(maxSafeR, Math.max(coreR + 4, baseWaveR + rSpread + wave));
+        for (let i = 0; i <= 96; i++) {
+          const theta = (i / 96) * Math.PI * 2;
+          const wave = Math.sin(theta * 3 + t * speed + s * 0.6) * amp;
+          const r = Math.min(maxSafeR, Math.max(coreR + 3, baseWaveR + (frac - 0.5) * 6 + wave));
           const x = cx + Math.cos(theta) * r;
           const y = cy + Math.sin(theta) * r;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.closePath();
-
-        const alpha = (0.14 + 0.34 * Math.sin(frac * Math.PI)) * (0.75 + lvl * 0.35);
-        ctx.strokeStyle =
-          s % 2 === 0
-            ? `rgba(196, 181, 253, ${Math.min(0.58, alpha).toFixed(3)})`
-            : `rgba(139, 92, 246, ${Math.min(0.65, alpha + 0.08).toFixed(3)})`;
-        ctx.lineWidth = 1.25;
+        const alpha = (0.14 + 0.26 * Math.sin(frac * Math.PI)) * (0.75 + lvl * 0.35);
+        ctx.strokeStyle = isLight
+          ? `rgba(24, 24, 27, ${alpha.toFixed(3)})`
+          : `rgba(244, 244, 245, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       }
 
-      // Soft matte core disc
-      const breatheR = coreR * (1 + lvl * 0.05);
-      const coreGrad = ctx.createRadialGradient(
-        cx - breatheR * 0.25,
-        cy - breatheR * 0.25,
-        2,
-        cx,
-        cy,
-        breatheR
-      );
-      coreGrad.addColorStop(0, "#2b2547");
-      coreGrad.addColorStop(1, "#19152b");
-
       ctx.beginPath();
-      ctx.arc(cx, cy, breatheR, 0, Math.PI * 2);
-      ctx.fillStyle = coreGrad;
+      ctx.arc(cx, cy, coreR * (1 + lvl * 0.05), 0, Math.PI * 2);
+      ctx.fillStyle = isLight ? "#ffffff" : "#1c1c21";
       ctx.fill();
-
-      const ringGrad = ctx.createLinearGradient(
-        cx - breatheR,
-        cy - breatheR,
-        cx + breatheR,
-        cy + breatheR
-      );
-      ringGrad.addColorStop(0, "rgba(196, 181, 253, 0.55)");
-      ringGrad.addColorStop(0.5, "rgba(139, 92, 246, 0.85)");
-      ringGrad.addColorStop(1, "rgba(167, 139, 250, 0.45)");
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = ringGrad;
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = isLight ? "rgba(24, 24, 27, 0.16)" : "rgba(255, 255, 255, 0.24)";
       ctx.stroke();
     };
 
     rafId = window.requestAnimationFrame(render);
     return () => window.cancelAnimationFrame(rafId);
-  }, [size]);
+  }, [size, variant]);
 
   return (
     <button
@@ -178,15 +208,15 @@ export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "#E9E5FF",
+          color: "var(--nk-text-primary)",
         }}
       >
         {state === "thinking" ? (
-          <Loader2 size={Math.round(size * 0.16)} className="nk-spin" />
+          <Loader2 size={Math.round(size * 0.17)} className="nk-spin" />
         ) : state === "speaking" ? (
-          <Volume2 size={Math.round(size * 0.16)} />
+          <Volume2 size={Math.round(size * 0.17)} />
         ) : (
-          <Mic size={Math.round(size * 0.16)} />
+          <Mic size={Math.round(size * 0.17)} />
         )}
       </span>
     </button>

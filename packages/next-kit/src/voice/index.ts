@@ -10,5 +10,7 @@ export { RealtimeWaveform } from "./RealtimeWaveform";
 export type { RealtimeWaveformProps } from "./RealtimeWaveform";
 export { VoiceAvatar } from "./VoiceAvatar";
 export type { VoiceAvatarProps } from "./VoiceAvatar";
+export { DesktopAssistantWidget } from "./DesktopAssistantWidget";
+export type { DesktopAssistantWidgetProps } from "./DesktopAssistantWidget";
 export { VoiceInteractionPanel } from "./VoiceInteractionPanel";
 export type { VoiceInteractionPanelProps } from "./VoiceInteractionPanel";

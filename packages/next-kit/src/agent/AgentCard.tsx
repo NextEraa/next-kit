@@ -44,12 +44,12 @@ export const AgentCard: React.FC<AgentCardProps> = ({
               width: 36,
               height: 36,
               borderRadius: "var(--nk-radius-md)",
-              background: "rgba(139, 92, 246, 0.18)",
-              border: "1px solid var(--nk-border-accent)",
+              background: "var(--nk-bg-elevated)",
+              border: "1px solid var(--nk-border-default)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "var(--nk-purple-300)",
+              color: "var(--nk-text-primary)",
               flexShrink: 0,
             }}
           >

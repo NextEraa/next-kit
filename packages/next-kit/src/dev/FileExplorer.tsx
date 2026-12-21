@@ -22,9 +22,9 @@ export interface FileExplorerProps {
 }
 
 function getFileIcon(name: string) {
-  if (name.endsWith(".json") || name.endsWith(".yml")) return <FileJson size={14} color="#fbbf24" />;
-  if (name.endsWith(".md")) return <FileText size={14} color="#38bdf8" />;
-  return <FileCode2 size={14} color="#a78bfa" />;
+  if (name.endsWith(".json") || name.endsWith(".yml")) return <FileJson size={14} color="var(--nk-status-warning)" />;
+  if (name.endsWith(".md")) return <FileText size={14} color="var(--nk-status-info)" />;
+  return <FileCode2 size={14} color="var(--nk-text-muted)" />;
 }
 
 function filterTree(nodes: FileNode[], query: string): FileNode[] {

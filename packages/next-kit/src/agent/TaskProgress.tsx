@@ -53,8 +53,8 @@ export const TaskProgress: React.FC<TaskProgressProps> = ({
               borderRadius: "var(--nk-radius-md)",
               background:
                 step.status === "running"
-                  ? "rgba(139, 92, 246, 0.14)"
-                  : "rgba(13, 11, 24, 0.45)",
+                  ? "var(--nk-bg-active)"
+                  : "var(--nk-bg-surface)",
               border:
                 step.status === "running"
                   ? "1px solid var(--nk-border-accent)"
