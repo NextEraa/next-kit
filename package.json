@@ -1,6 +1,7 @@
 {
   "name": "next-kit-workspace",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.1.0",
   "description": "NextDive UI Kit — Modular AI Chat, Voice Interaction, Developer IDE, and AI Agent React component library + interactive showcase.",
   "scripts": {

@@ -1,39 +1,76 @@
-# next-kit
+<p align="center">
+  <img src="apps/playground/public/images/logo.png" width="112" height="112" alt="NextDive logo" />
+</p>
 
-Modular React + TypeScript UI component library and interactive showcase built for **NextDive** — featuring soft monochrome **Light (`#FFFFFF`)** and **Dark (`#0B0B0D`)** themes (`data-nk-theme="light" | "dark"`).
+<h1 align="center">next-kit</h1>
 
-## Packages
+<p align="center">
+  <strong>Modular React + TypeScript UI component library &amp; interactive showcase for NextDive.</strong><br/>
+  Skydive-class Desktop Overlay · Real Web Audio Voice UI · Framer Motion Website Primitives · Soft Light &amp; Dark Themes
+</p>
 
-- **`packages/next-kit` (`@vsforce/next-kit`)** — Tree-shakeable component library with subpath exports (`./chat`, `./voice`, `./dev`, `./agent`, `./styles.css`) and three-layer CSS tokens (`tokens.css`).
-- **`apps/playground` (`@vsforce/next-kit-playground`)** — Interactive Vite + React showcase & testbed with mock AI streaming, real Web Audio API microphone testing, live code-to-preview editing, and agent pipeline simulation.
+<p align="center">
+  <a href="https://nexteraa.github.io/next-kit/"><strong>Live Interactive Playground</strong></a> ·
+  <a href="#modules">Modules</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="LICENSE">All Rights Reserved</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-18181B?style=flat-square" alt="All Rights Reserved" />
+  <img src="https://img.shields.io/badge/Themes-Soft%20Light%20%26%20Dark-3F3F46?style=flat-square" alt="Light & Dark Themes" />
+  <img src="https://img.shields.io/badge/React-19%20%2B%20TypeScript-52525B?style=flat-square" alt="React + TypeScript" />
+  <img src="https://img.shields.io/badge/Motion-Framer%20Motion-71717A?style=flat-square" alt="Framer Motion" />
+</p>
+
+<p align="center">
+  <img src="apps/playground/public/images/hero-desktop-dark.png" alt="NextDive Dark Desktop Overlay Showcase" width="100%" />
+</p>
+
+---
+
+## Visual Preview
+
+| Soft Black (Dark) | Soft White (Light) |
+| --- | --- |
+| ![Dark desktop](apps/playground/public/images/hero-desktop-dark.png) | ![Light desktop](apps/playground/public/images/hero-desktop-light.png) |
+
+<p align="center">
+  <img src="apps/playground/public/images/orb-studio.png" alt="NextDive Frosted Voice Orb" width="100%" />
+</p>
+
+---
 
 ## Modules
 
-1. **Skydive Desktop Overlay (`@vsforce/next-kit/overlay`)**: `FloatingControlBar`, `AICursorOverlay`, `ScreenAnnotationOverlay`, `ActionConfirmationPill`, `ScreenContextPill`, `LiveSteeringFeed`
-2. **Website Framer Motion (`@vsforce/next-kit/motion`)**: `MotionProvider` (`LazyMotion` + `domAnimation`), `BlurTextReveal`, `WordRotate`, `MagneticButton`, `SpotlightCard`, `AnimatedTabs`, `StaggerGrid`, `StaggerItem`, `ScrollProgressBar`, `InfiniteMarquee`
-3. **Typography & Font Pairings (`@vsforce/next-kit/typography`)**: `FONT_PRESETS` (5 curated pairings: Swiss Minimal, Editorial Tech, Geometric Studio, Soft Humanist, Neo Grotesque), `applyFontPreset`, `DisplayHeading`, `SectionHeading`, `LeadText`, `BodyText`, `MonoLabel`, `KbdShortcut`
-4. **Voice Interaction UI (`@vsforce/next-kit/voice`)**: `useVoiceEngine`, `DesktopAssistantWidget`, `AudioLevelBars`, `MicrophoneButton`, `VoiceStateBadge`, `RealtimeWaveform`, `VoiceAvatar`, `VoiceInteractionPanel`
-5. **AI Chat Interface (`@vsforce/next-kit/chat`)**: `AIChatInterface`, `ChatMessage`, `StreamingText`, `MarkdownRenderer`, `ToolCallCard`, `ThinkingIndicator`, `MessageActions`, `PromptComposer`
-6. **Developer Components (`@vsforce/next-kit/dev`)**: `FileExplorer`, `CodeEditor`, `TerminalPanel`, `DiffViewer`, `CodeGenerationPanel`, `LivePreview`
-7. **AI Agent Components (`@vsforce/next-kit/agent`)**: `AgentCard`, `AgentStatusBadge`, `WorkflowCanvas`, `TaskProgress`, `ToolExecutionTimeline`
+Every module is tree-shakeable with dedicated ESM/CJS subpath exports and `.d.ts` definitions:
 
-## Quick Start
+| Module | Subpath | Key Components |
+| --- | --- | --- |
+| **Skydive Desktop Overlay** | `@vsforce/next-kit/overlay` | `FloatingControlBar`, `AICursorOverlay`, `ScreenAnnotationOverlay`, `ActionConfirmationPill`, `ScreenContextPill`, `LiveSteeringFeed` |
+| **Voice Interaction UI** | `@vsforce/next-kit/voice` | `useVoiceEngine` (real Web Audio API mic + FFT), `DesktopAssistantWidget`, `VoiceAvatar` (live dual-layer 6-lobe morphing orb), `AudioLevelBars`, `MicrophoneButton`, `RealtimeWaveform`, `VoiceStateBadge`, `VoiceInteractionPanel` |
+| **Website Framer Motion** | `@vsforce/next-kit/motion` | `MotionProvider` (`LazyMotion` + `domAnimation`), `ScrollTiltShowcase`, `BeforeAfterSlider`, `StickyScrollShowcase`, `ParallaxImageCard`, `ImageRevealCurtain`, `BentoFeatureGrid`, `FloatingNavbar`, `BlurTextReveal`, `WordRotate`, `MagneticButton`, `SpotlightCard`, `AnimatedTabs`, `StaggerGrid`, `AnimatedCounter`, `PricingCards`, `AccordionFAQ`, `TestimonialGrid`, `CTASection`, `ScrollProgressBar`, `InfiniteMarquee` |
+| **Typography & Fonts** | `@vsforce/next-kit/typography` | `FONT_PRESETS` (5 curated pairings), `applyFontPreset`, `DisplayHeading`, `SectionHeading`, `LeadText`, `BodyText`, `MonoLabel`, `KbdShortcut` |
+| **AI Chat Interface** | `@vsforce/next-kit/chat` | `AIChatInterface`, `ChatMessage`, `StreamingText`, `MarkdownRenderer`, `ToolCallCard`, `ThinkingIndicator`, `MessageActions`, `PromptComposer` |
+| **Developer IDE** | `@vsforce/next-kit/dev` | `FileExplorer`, `CodeEditor`, `TerminalPanel`, `DiffViewer`, `CodeGenerationPanel`, `LivePreview` |
+| **AI Agents** | `@vsforce/next-kit/agent` | `AgentCard`, `AgentStatusBadge`, `WorkflowCanvas`, `TaskProgress`, `ToolExecutionTimeline` |
+
+---
+
+## Quick Start (Internal Development)
 
 ```bash
 pnpm install
-pnpm dev        # Launch interactive showcase playground
-pnpm build      # Build @vsforce/next-kit (ESM/CJS/d.ts/CSS) + playground
+pnpm dev        # Launch interactive showcase & component catalog
+pnpm typecheck  # Strict TypeScript check across library + playground
 pnpm test       # Run Vitest component suite
+pnpm build      # Build library (ESM/CJS/d.ts/CSS) + production playground
 ```
 
-## Usage
+---
 
-```tsx
-import "@vsforce/next-kit/styles.css";
-import { VoiceInteractionPanel, useVoiceEngine } from "@vsforce/next-kit/voice";
+## License & Copyright Notice
 
-export function VoiceDemo() {
-  const voice = useVoiceEngine({ sensitivity: 1.5 });
-  return <VoiceInteractionPanel engine={voice} avatarMode="orb" />;
-}
-```
+> [!CAUTION]
+> **Proprietary — All Rights Reserved.**  
+> Copyright © 2026 **NextEra (`NextEraa`)**. This repository and its hosted preview are made visible strictly for preview purposes prior to official product launch. **No permission or license is granted** to copy, modify, redistribute, or use any code, component, logo, or visual asset in any personal or commercial project without prior written authorization. See [LICENSE](LICENSE) for full legal terms.

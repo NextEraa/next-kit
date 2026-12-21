@@ -103,6 +103,8 @@ interface CatalogItem {
   render: () => React.ReactNode;
 }
 
+const ASSET = (name: string) => `${import.meta.env.BASE_URL}images/${name}`;
+
 interface AllComponentsCatalogProps {
   voice: VoiceEngineResult;
 }
@@ -848,7 +850,7 @@ const voice = useVoiceEngine();
 />`,
         render: () => (
           <ScrollTiltShowcase
-            src="/images/hero-desktop-dark.png"
+            src={ASSET("hero-desktop-dark.png")}
             alt="NextDive desktop dark render"
             caption="Scroll past this card to feel the 3D perspective tilt flatten smoothly"
           />
@@ -871,8 +873,8 @@ const voice = useVoiceEngine();
 />`,
         render: () => (
           <BeforeAfterSlider
-            beforeSrc="/images/hero-desktop-light.png"
-            afterSrc="/images/hero-desktop-dark.png"
+            beforeSrc={ASSET("hero-desktop-light.png")}
+            afterSrc={ASSET("hero-desktop-dark.png")}
             beforeLabel="Soft White (Light)"
             afterLabel="Soft Black (Dark)"
           />
@@ -895,7 +897,7 @@ const voice = useVoiceEngine();
 />`,
         render: () => (
           <ParallaxImageCard
-            src="/images/orb-studio.png"
+            src={ASSET("orb-studio.png")}
             alt="Frosted Cloud Orb"
             eyebrow="VOICE ENGINE"
             title="Damped Frosted Cloud Orb"
@@ -919,7 +921,7 @@ const voice = useVoiceEngine();
 />`,
         render: () => (
           <ImageRevealCurtain
-            src="/images/hero-desktop-light.png"
+            src={ASSET("hero-desktop-light.png")}
             alt="NextDive light workspace"
             caption="GPU clip-path curtain reveal"
           />
@@ -943,7 +945,7 @@ const voice = useVoiceEngine();
                 eyebrow: "Overlay",
                 title: "Soft Black Desktop Workspace",
                 description: "Whisper-quiet floating bar over native applications.",
-                imageSrc: "/images/hero-desktop-dark.png",
+                imageSrc: ASSET("hero-desktop-dark.png"),
                 imageAlt: "Dark desktop",
               },
               {
@@ -951,7 +953,7 @@ const voice = useVoiceEngine();
                 eyebrow: "Adaptive",
                 title: "Soft White Light Mode",
                 description: "Matches macOS & Windows light appearance automatically.",
-                imageSrc: "/images/hero-desktop-light.png",
+                imageSrc: ASSET("hero-desktop-light.png"),
                 imageAlt: "Light desktop",
               },
               {
@@ -959,7 +961,7 @@ const voice = useVoiceEngine();
                 eyebrow: "Acoustics",
                 title: "Frosted Cloud Orb",
                 description: "Smoothly responds to real microphone audio without clipping.",
-                imageSrc: "/images/orb-studio.png",
+                imageSrc: ASSET("orb-studio.png"),
                 imageAlt: "Frosted orb",
               },
             ]}
@@ -984,7 +986,7 @@ const voice = useVoiceEngine();
                 eyebrow: "01 · OVERLAY",
                 title: "Floating Desktop Control",
                 description: "Guide or act seamlessly across any open desktop window.",
-                imageSrc: "/images/hero-desktop-dark.png",
+                imageSrc: ASSET("hero-desktop-dark.png"),
                 span: 2,
               },
               {
@@ -992,7 +994,7 @@ const voice = useVoiceEngine();
                 eyebrow: "02 · VOICE",
                 title: "Damped Cloud Orb",
                 description: "Zero-clipping Web Audio FFT visualizer.",
-                imageSrc: "/images/orb-studio.png",
+                imageSrc: ASSET("orb-studio.png"),
                 span: 1,
               },
             ]}
@@ -1018,7 +1020,7 @@ const voice = useVoiceEngine();
           <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
             <FloatingNavbar
               brandName="NextDive"
-              logoSrc="/images/logo.png"
+              logoSrc={ASSET("logo.png")}
               activeId={demoTab}
               onSelect={setDemoTab}
               links={[

@@ -52,7 +52,7 @@ export const App: React.FC = () => {
         <aside className="pg-sidebar">
           <div className="pg-brand">
             <img
-              src="/images/logo.png"
+              src={`${import.meta.env.BASE_URL}images/logo.png`}
               alt="NextDive logo"
               style={{ width: 36, height: 36, objectFit: "contain" }}
             />

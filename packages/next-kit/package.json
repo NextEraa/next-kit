@@ -1,5 +1,7 @@
 {
   "name": "@vsforce/next-kit",
+  "private": true,
+  "license": "UNLICENSED",
   "version": "0.1.0",
   "description": "Modular React + TypeScript UI component library for AI IDEs: AI Chat, Voice Interaction, Developer Tools, and AI Agent workflows.",
   "type": "module",
