@@ -1,0 +1,21 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      "@vsforce/next-kit/styles.css": resolve(__dirname, "../../packages/next-kit/src/styles/index.css"),
+      "@vsforce/next-kit/chat": resolve(__dirname, "../../packages/next-kit/src/chat/index.ts"),
+      "@vsforce/next-kit/voice": resolve(__dirname, "../../packages/next-kit/src/voice/index.ts"),
+      "@vsforce/next-kit/dev": resolve(__dirname, "../../packages/next-kit/src/dev/index.ts"),
+      "@vsforce/next-kit/agent": resolve(__dirname, "../../packages/next-kit/src/agent/index.ts"),
+      "@vsforce/next-kit": resolve(__dirname, "../../packages/next-kit/src/index.ts"),
+    },
+  },
+  server: {
+    port: 5173,
+    strictPort: false,
+  },
+});

@@ -1,0 +1,16 @@
+{
+  "name": "next-kit-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NextDive UI Kit — Modular AI Chat, Voice Interaction, Developer IDE, and AI Agent React component library + interactive showcase.",
+  "scripts": {
+    "dev": "pnpm --filter @vsforce/next-kit-playground dev",
+    "build": "pnpm --filter @vsforce/next-kit build && pnpm --filter @vsforce/next-kit-playground build",
+    "build:lib": "pnpm --filter @vsforce/next-kit build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @vsforce/next-kit test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

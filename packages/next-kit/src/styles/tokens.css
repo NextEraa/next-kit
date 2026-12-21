@@ -1,0 +1,92 @@
+/* ==========================================================================
+   @vsforce/next-kit — Three-Layer Design Token Architecture
+   Brand Core: Deep Space (#1B182C) + Neon Purple (#8B5CF6)
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitive Palette */
+  --nk-space-950: #0d0b18;
+  --nk-space-900: #131122;
+  --nk-space-800: #1b182c; /* Deep Space — primary background */
+  --nk-space-750: #211d36;
+  --nk-space-700: #282342;
+  --nk-space-600: #342e54;
+  --nk-space-500: #494173;
+
+  --nk-purple-300: #c4b5fd;
+  --nk-purple-400: #a78bfa;
+  --nk-purple-500: #8b5cf6; /* Neon Purple — primary accent */
+  --nk-purple-600: #7c3aed;
+  --nk-purple-700: #6d28d9;
+
+  --nk-cyan-400: #38bdf8;
+  --nk-cyan-500: #22d3ee;
+
+  --nk-emerald-400: #34d399;
+  --nk-emerald-500: #22c55e;
+  --nk-amber-400: #fbbf24;
+  --nk-rose-400: #fb7185;
+  --nk-rose-500: #f43f5e;
+
+  --nk-ink-50: #f8f7ff;
+  --nk-ink-200: #d8d4f0;
+  --nk-ink-300: #b2accf;
+  --nk-ink-400: #8982ab;
+  --nk-ink-500: #655e86;
+
+  /* Layer 2: Semantic Tokens */
+  --nk-bg-canvas: var(--nk-space-950);
+  --nk-bg-base: var(--nk-space-800);
+  --nk-bg-surface: var(--nk-space-750);
+  --nk-bg-elevated: var(--nk-space-700);
+  --nk-bg-hover: rgba(139, 92, 246, 0.12);
+  --nk-bg-active: rgba(139, 92, 246, 0.22);
+
+  --nk-accent: var(--nk-purple-500);
+  --nk-accent-bright: var(--nk-purple-400);
+  --nk-accent-strong: var(--nk-purple-600);
+  --nk-accent-muted: rgba(139, 92, 246, 0.16);
+  --nk-accent-cyan: var(--nk-cyan-500);
+
+  --nk-text-primary: var(--nk-ink-50);
+  --nk-text-secondary: var(--nk-ink-200);
+  --nk-text-muted: var(--nk-ink-400);
+  --nk-text-subtle: var(--nk-ink-500);
+
+  --nk-border-subtle: rgba(167, 139, 250, 0.14);
+  --nk-border-default: rgba(167, 139, 250, 0.24);
+  --nk-border-accent: rgba(139, 92, 246, 0.58);
+
+  --nk-status-success: var(--nk-emerald-400);
+  --nk-status-warning: var(--nk-amber-400);
+  --nk-status-error: var(--nk-rose-400);
+  --nk-status-info: var(--nk-cyan-400);
+
+  /* Syntax Tokens */
+  --nk-syn-keyword: #c084fc;
+  --nk-syn-string: #7dd3fc;
+  --nk-syn-number: #fbbf24;
+  --nk-syn-function: #a78bfa;
+  --nk-syn-type: #34d399;
+  --nk-syn-comment: #6e6791;
+  --nk-syn-operator: #e2ddf8;
+  --nk-syn-tag: #f472b6;
+
+  /* Layer 3: Component & Layout Tokens */
+  --nk-font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --nk-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --nk-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --nk-radius-sm: 6px;
+  --nk-radius-md: 10px;
+  --nk-radius-lg: 14px;
+  --nk-radius-xl: 18px;
+  --nk-radius-full: 9999px;
+
+  --nk-shadow-panel: 0 12px 32px rgba(7, 5, 16, 0.55);
+  --nk-shadow-glow: 0 0 0 1px rgba(139, 92, 246, 0.35), 0 0 28px rgba(139, 92, 246, 0.22);
+  --nk-shadow-glow-strong: 0 0 0 1px rgba(167, 139, 250, 0.55), 0 0 36px rgba(139, 92, 246, 0.38);
+
+  --nk-transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nk-transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
