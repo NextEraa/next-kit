@@ -252,6 +252,7 @@ export const SkydiveDesktopDemo: React.FC<SkydiveDesktopDemoProps> = ({ voice })
           <DesktopAssistantWidget
             state={voice.state}
             level={voice.level}
+            metaLabel="Demo session"
             statusText={
               voice.state === "idle"
                 ? paused

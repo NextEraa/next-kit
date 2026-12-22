@@ -95,7 +95,11 @@ describe("@nextera/next-kit component library", () => {
           ]}
           onSelectFile={onSelect}
         />
-        <TerminalPanel />
+        <TerminalPanel
+          onExecuteCommand={(cmd) =>
+            cmd === "help" ? [{ id: "h1", kind: "info", text: "Available commands: help, clear" }] : null
+          }
+        />
         <DiffViewer fileName="Home.tsx" before="const a = 1;" after="const a = 2;" />
       </div>
     );

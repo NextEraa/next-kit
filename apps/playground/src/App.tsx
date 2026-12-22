@@ -35,7 +35,12 @@ export const App: React.FC = () => {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [activeFont, setActiveFont] = useState<FontPresetId>("swiss-minimal");
 
-  const voice = useVoiceEngine({ bandCount: 24, sensitivity: 1.5, lang: "tr-TR" });
+  const voice = useVoiceEngine({
+    bandCount: 24,
+    sensitivity: 1.5,
+    lang: "tr-TR",
+    initialTranscript: "NextEra, bir AI IDE projesi için modern bir tasarım öner...",
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-nk-theme", theme);
@@ -159,6 +164,7 @@ export const App: React.FC = () => {
                     state={voice.state}
                     level={voice.level}
                     statusText={voice.state === "idle" ? "Connecting..." : undefined}
+                    metaLabel="Demo · Light surface"
                     onToggle={() => void voice.toggleMic()}
                   />
                 </div>
@@ -168,6 +174,7 @@ export const App: React.FC = () => {
                     state={voice.state}
                     level={voice.level}
                     statusText={voice.state === "idle" ? "Connecting..." : undefined}
+                    metaLabel="Demo · Dark surface"
                     onToggle={() => void voice.toggleMic()}
                   />
                 </div>

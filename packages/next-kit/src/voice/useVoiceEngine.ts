@@ -6,6 +6,7 @@ export interface VoiceEngineOptions {
   bandCount?: number;
   sensitivity?: number;
   lang?: string;
+  initialTranscript?: string;
 }
 
 export interface VoiceEngineResult {
@@ -33,6 +34,17 @@ function makeZeroArray(len: number): number[] {
   return Array.from({ length: len }, () => 0);
 }
 
+function stopStreamTracks(stream: MediaStream | null | undefined): void {
+  if (!stream) return;
+  stream.getTracks().forEach((track) => {
+    try {
+      track.stop();
+    } catch {
+      // ignore track stop errors
+    }
+  });
+}
+
 interface SpeechRecognitionLike {
   continuous: boolean;
   interimResults: boolean;
@@ -53,9 +65,7 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
   const [level, setLevel] = useState(0);
   const [bands, setBands] = useState<number[]>(() => makeZeroArray(bandCount));
   const [waveform, setWaveform] = useState<number[]>(() => makeZeroArray(64));
-  const [transcript, setTranscript] = useState(
-    "NextEra, bir AI IDE projesi için modern bir tasarım öner..."
-  );
+  const [transcript, setTranscript] = useState(options.initialTranscript ?? "");
   const [sensitivity, setSensitivity] = useState(options.sensitivity ?? 1.4);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -63,15 +73,22 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
   const streamRef = useRef<MediaStream | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const rafRef = useRef<number | null>(null);
+  const mountedRef = useRef<boolean>(true);
+  const startingRef = useRef<boolean>(false);
+  const requestIdRef = useRef<number>(0);
   const stateRef = useRef<VoiceState>(state);
   const micActiveRef = useRef<boolean>(micActive);
   const sensitivityRef = useRef<number>(sensitivity);
+  const hasNonZeroMetersRef = useRef<boolean>(false);
 
   stateRef.current = state;
   micActiveRef.current = micActive;
   sensitivityRef.current = sensitivity;
 
   const stopMic = useCallback(() => {
+    requestIdRef.current += 1;
+    startingRef.current = false;
+
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
@@ -81,7 +98,7 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
       recognitionRef.current = null;
     }
     if (streamRef.current) {
-      streamRef.current.getTracks().forEach((t) => t.stop());
+      stopStreamTracks(streamRef.current);
       streamRef.current = null;
     }
     if (audioCtxRef.current) {
@@ -89,33 +106,65 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
       audioCtxRef.current = null;
     }
     analyserRef.current = null;
-    setMicActive(false);
-    setState((prev) => (prev === "listening" ? "idle" : prev));
+    micActiveRef.current = false;
+    if (mountedRef.current) {
+      setMicActive(false);
+      setState((prev) => (prev === "listening" ? "idle" : prev));
+    }
   }, []);
 
   const startMic = useCallback(async () => {
+    if (startingRef.current || micActiveRef.current) {
+      return;
+    }
     setMicError(null);
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
-      setMicError("Microphone API is unavailable in this browser context. Using simulated audio.");
-      setState("listening");
+      setMicError("Microphone API is unavailable in this browser context.");
+      setMicActive(false);
+      setState("idle");
       return;
     }
 
+    const requestId = ++requestIdRef.current;
+    startingRef.current = true;
+    let stream: MediaStream | null = null;
+    let ctx: AudioContext | null = null;
+
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+      // Component unmounted or stopMic()/new startMic() superseded this request while awaiting permission.
+      if (!mountedRef.current || requestId !== requestIdRef.current) {
+        stopStreamTracks(stream);
+        return;
+      }
+
       const AudioCtx =
         window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      const ctx = new AudioCtx();
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) {
+        throw new Error("AudioContext is unavailable in this browser.");
+      }
+
+      ctx = new AudioCtx();
       const source = ctx.createMediaStreamSource(stream);
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 256;
       analyser.smoothingTimeConstant = 0.78;
       source.connect(analyser);
 
+      // Re-check cancellation before committing refs/state.
+      if (!mountedRef.current || requestId !== requestIdRef.current) {
+        stopStreamTracks(stream);
+        ctx.close().catch(() => {});
+        return;
+      }
+
       streamRef.current = stream;
       audioCtxRef.current = ctx;
       analyserRef.current = analyser;
+      startingRef.current = false;
+      micActiveRef.current = true;
       setMicActive(true);
       setState("listening");
 
@@ -148,17 +197,26 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
         }
       }
     } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Microphone permission denied. Switched to demo signal.";
+      stopStreamTracks(stream);
+      if (ctx) {
+        ctx.close().catch(() => {});
+      }
+      if (requestId === requestIdRef.current) {
+        startingRef.current = false;
+      }
+      if (!mountedRef.current || requestId !== requestIdRef.current) {
+        return;
+      }
+      const msg = err instanceof Error ? err.message : "Microphone access failed.";
       setMicError(msg);
+      micActiveRef.current = false;
       setMicActive(false);
+      setState("idle");
     }
   }, [lang]);
 
   const toggleMic = useCallback(async () => {
-    if (micActiveRef.current) {
+    if (micActiveRef.current || startingRef.current) {
       stopMic();
     } else {
       await startMic();
@@ -192,14 +250,26 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
     [lang]
   );
 
+  // Run the animation loop ONLY when actively listening/thinking/speaking or capturing mic audio.
+  // While idle with mic off, zero frames and zero React re-renders are scheduled.
   useEffect(() => {
+    if (state === "idle" && !micActive) {
+      if (hasNonZeroMetersRef.current) {
+        hasNonZeroMetersRef.current = false;
+        setLevel(0);
+        setBands(makeZeroArray(bandCount));
+        setWaveform(makeZeroArray(64));
+      }
+      return;
+    }
+
     const freqData = new Uint8Array(128);
     const timeData = new Uint8Array(128);
     let lastCommit = 0;
 
     const tick = (now: number) => {
       rafRef.current = window.requestAnimationFrame(tick);
-      if (now - lastCommit < 32) return; // ~30fps React state sync for smooth UI without jank
+      if (now - lastCommit < 32) return;
       lastCommit = now;
 
       const curState = stateRef.current;
@@ -232,22 +302,20 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
           nextBands.push(Math.tanh((avg / (end - start)) * 1.15 * sens));
         }
 
+        hasNonZeroMetersRef.current = true;
         setLevel(rms);
         setBands(nextBands);
         setWaveform(nextWave);
         return;
       }
 
-      // Synthetic fluid audio signal for Listening (demo), Thinking, Speaking, or gentle Idle
       const t = now / 1000;
       const baseEnergy =
         curState === "speaking"
           ? 0.58 + 0.32 * Math.sin(t * 7.2) * Math.cos(t * 3.1)
           : curState === "listening"
             ? 0.42 + 0.28 * Math.sin(t * 5.4) * Math.sin(t * 2.3)
-            : curState === "thinking"
-              ? 0.24 + 0.14 * Math.sin(t * 4.0)
-              : 0.06 + 0.03 * Math.sin(t * 1.6);
+            : 0.24 + 0.14 * Math.sin(t * 4.0);
 
       const nextBands: number[] = [];
       for (let b = 0; b < bandCount; b++) {
@@ -257,10 +325,10 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
           0.55 +
           0.25 * Math.sin(t * (curState === "speaking" ? 9 : 5) + b * 0.65) +
           0.2 * Math.cos(t * 3.7 - b * 0.42);
-        const val =
-          curState === "idle"
-            ? 0.05 + 0.06 * bell * Math.abs(Math.sin(t * 1.8 + b * 0.35))
-            : Math.min(1, Math.max(0.06, baseEnergy * (0.35 + 0.85 * bell) * harmonic * Math.min(1.4, sens)));
+        const val = Math.min(
+          1,
+          Math.max(0.06, baseEnergy * (0.35 + 0.85 * bell) * harmonic * Math.min(1.4, sens))
+        );
         nextBands.push(val);
       }
 
@@ -275,6 +343,7 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
         nextWave.push(Math.max(-1, Math.min(1, v)));
       }
 
+      hasNonZeroMetersRef.current = true;
       setLevel(Math.max(0, Math.min(1, baseEnergy)));
       setBands(nextBands);
       setWaveform(nextWave);
@@ -282,12 +351,17 @@ export function useVoiceEngine(options: VoiceEngineOptions = {}): VoiceEngineRes
 
     rafRef.current = window.requestAnimationFrame(tick);
     return () => {
-      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
     };
-  }, [bandCount]);
+  }, [bandCount, state, micActive]);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       stopMic();
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();

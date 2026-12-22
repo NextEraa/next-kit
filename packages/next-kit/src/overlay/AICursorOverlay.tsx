@@ -25,12 +25,17 @@ export const AICursorOverlay: React.FC<AICursorOverlayProps> = ({
 }) => {
   if (!visible) return null;
 
+  const clampedX = Math.max(0, Math.min(100, x));
+  const clampedY = Math.max(0, Math.min(100, y));
+  const flipX = clampedX > 80;
+  const flipY = clampedY > 86;
+
   return (
     <div
       className={cn("nk-ai-cursor", className)}
       style={{
-        left: `${Math.max(2, Math.min(96, x))}%`,
-        top: `${Math.max(2, Math.min(94, y))}%`,
+        left: `${clampedX}%`,
+        top: `${clampedY}%`,
       }}
       aria-live="polite"
     >
@@ -51,7 +56,20 @@ export const AICursorOverlay: React.FC<AICursorOverlayProps> = ({
           strokeLinejoin="round"
         />
       </svg>
-      {label && <span className="nk-cursor-tag">{label}</span>}
+      {label && (
+        <span
+          className="nk-cursor-tag"
+          style={
+            flipX || flipY
+              ? {
+                  transform: `translate(${flipX ? "-100%" : "0"}, ${flipY ? "-100%" : "0"})`,
+                }
+              : undefined
+          }
+        >
+          {label}
+        </span>
+      )}
     </div>
   );
 };

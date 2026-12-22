@@ -35,7 +35,7 @@ export const DesktopAssistantWidget: React.FC<DesktopAssistantWidgetProps> = ({
   state,
   statusText,
   level = 0,
-  metaLabel = "Weekly limit · 88% left",
+  metaLabel,
   theme,
   logoSrc,
   onToggle,

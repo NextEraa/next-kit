@@ -147,6 +147,7 @@ export function OverlayOrb() {
             state={voice.state}
             level={voice.level}
             statusText={voice.state === "idle" ? "Connecting..." : undefined}
+            metaLabel="Demo · Playground"
             onToggle={() => void voice.toggleMic()}
           />
         ),
@@ -529,7 +530,18 @@ const voice = useVoiceEngine();
 <TerminalPanel cwd="~/NextEra" />`,
         render: () => (
           <div style={{ width: "100%" }}>
-            <TerminalPanel />
+            <TerminalPanel
+              cwd="~/NextEra"
+              initialLines={[
+                { id: "demo-1", kind: "info", text: "Playground demo terminal — type 'help' or 'clear'." },
+              ]}
+              onExecuteCommand={(cmd) => {
+                if (cmd === "help") {
+                  return [{ id: `${Date.now()}-h`, kind: "info", text: "Demo commands: help, clear" }];
+                }
+                return [{ id: `${Date.now()}-e`, kind: "error", text: `unknown demo command: ${cmd}` }];
+              }}
+            />
           </div>
         ),
       },
